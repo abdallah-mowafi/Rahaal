@@ -1,0 +1,400 @@
+@model StudyInEgyptMVC.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- Section Héros Premium -->
+<section class="hero-premium">
+  <div class="hero-background">
+    <img src="/images/students.png" alt="Étudiants" class="hero-bg-image"/>
+    <div class="hero-overlay"></div>
+  </div>
+  
+  <div class="container">
+    <div class="hero-content-center">
+      <!-- Contenu Texte du Héros -->
+      <div class="hero-text-content" data-animate="fade-down" data-animation-duration="1000">
+        <h1 class="hero-premium-title" id="heroTitle"></h1>
+        <h2 class="hero-premium-subtitle-large" id="heroSubtitle1"></h2>
+      </div>
+      
+      <!-- Cartes d'Inscription Premium -->
+      <div class="registration-cards stagger-container" data-stagger-delay="150">
+        <a href="@Url.Action("Create", "Admission")" class="reg-card neon-card" data-animate="scale-up">
+          <div class="card-icon">
+            <i class="bi bi-person-workspace"></i>
+          </div>
+          <h3 class="card-title">Étudiant Universitaire</h3>
+          <p class="card-desc">Inscrivez-vous maintenant pour l'admission dans les meilleures universités égyptiennes accréditées</p>
+          <div class="card-arrow">
+            <i class="bi bi-arrow-left"></i>
+          </div>
+          <div class="card-glow"></div>
+        </a>
+        
+        <a href="@Url.Action("Create", "Admission")" class="reg-card neon-card" data-animate="scale-up">
+          <div class="card-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <h3 class="card-title">Étudiant en Troisième Cycle</h3>
+          <p class="card-desc">Postulez dès maintenant pour un Master ou un Doctorat dans les universités égyptiennes</p>
+          <div class="card-arrow">
+            <i class="bi bi-arrow-left"></i>
+          </div>
+          <div class="card-glow"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Section Universités Modernes -->
+<section class="modern-universities-section">
+  <div class="container">
+    <div class="section-header-modern text-center" data-animate="fade-up">
+      <span class="section-tag">Universités en Vedette</span>
+      <h2 class="section-title-modern">Explorez les Meilleures Universités</h2>
+      <p class="section-subtitle-modern">Universités accréditées et reconnues internationalement</p>
+    </div>
+    
+    <div class="universities-modern-container">
+      <div class="universities-grid" id="adsSlider">
+        <!-- Les cartes universitaires seront générées dynamiquement -->
+      </div>
+
+      <!-- Contrôles de Navigation -->
+      <button class="nav-btn nav-prev" onclick="moveSlider(-1)" aria-label="Précédent">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+      <button class="nav-btn nav-next" onclick="moveSlider(1)" aria-label="Suivant">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </div>
+
+    <!-- Points de Navigation -->
+    <div class="nav-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- Section Témoignages Modernes -->
+<section class="modern-testimonials">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-animate="heading-reveal">
+      <span class="section-badge">Avis des Étudiants</span>
+      <h2 class="section-title">Ce que disent nos étudiants</h2>
+      <p class="section-description">Expériences réelles d'étudiants internationaux</p>
+    </div>
+
+    @if (Model.LatestTestimonials.Count == 0)
+    {
+      <div class="empty-state" data-animate="fade-up">
+        <div class="empty-icon">
+          <i class="bi bi-chat-quote"></i>
+        </div>
+        <h4>Pas encore d'avis</h4>
+        <p>Soyez le premier à partager votre expérience avec nous</p>
+      </div>
+    }
+    else
+    {
+      <div class="testimonials-modern-grid stagger-container" data-stagger-delay="100">
+        @foreach (var t in Model.LatestTestimonials)
+        {
+          <div class="testimonial-modern-card" data-animate="progressive-fade-up">
+            <div class="testimonial-header-section">
+              <div class="testimonial-avatar-section">
+                <div class="avatar-circle">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="author-details">
+                  <h5 class="author-name-modern">@t.Name</h5>
+                  <p class="author-role">Étudiant International</p>
+                </div>
+              </div>
+              
+              <div class="rating-stars">
+                @for (int i = 1; i <= 5; i++)
+                {
+                  <i class="bi @(i <= t.Rating ? "bi-star-fill" : "bi-star")"></i>
+                }
+              </div>
+            </div>
+
+            <div class="testimonial-body-section">
+              <div class="quote-mark">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p class="testimonial-text">@t.Content</p>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Section Statistiques Premium -->
+<section class="premium-statistics">
+  <div class="stats-animated-bg"></div>
+  <div class="container">
+    <div class="section-header text-center mb-5" data-animate="heading-reveal">
+      <span class="section-badge section-badge-light neon-glow">Statistiques</span>
+      <h2 class="section-title text-white">Nos Chiffres de Réussite</h2>
+      <p class="section-description text-white-50">Fiers de nos réalisations et résultats</p>
+    </div>
+
+    <div class="stats-premium-grid stagger-container" data-stagger-delay="120">
+      <div class="stat-premium-card neon-stat" data-animate="scale-up">
+        <div class="stat-premium-icon">
+          <div class="icon-circle icon-pulse">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <div class="icon-glow"></div>
+        </div>
+        <div class="stat-premium-content">
+          <div class="stat-premium-value counter" data-count="@Model.UsersCount">0</div>
+          <div class="stat-premium-label">Utilisateurs Actifs</div>
+          <div class="stat-premium-bar">
+            <div class="bar-fill bar-primary"></div>
+          </div>
+        </div>
+        <div class="stat-particles"></div>
+      </div>
+
+      <div class="stat-premium-card neon-stat" data-animate="scale-up">
+        <div class="stat-premium-icon">
+          <div class="icon-circle icon-pulse icon-danger">
+            <i class="bi bi-file-earmark-text-fill"></i>
+          </div>
+          <div class="icon-glow glow-danger"></div>
+        </div>
+        <div class="stat-premium-content">
+          <div class="stat-premium-value counter" data-count="@Model.ApplicationsCount">0</div>
+          <div class="stat-premium-label">Candidatures Soumises</div>
+          <div class="stat-premium-bar">
+            <div class="bar-fill bar-danger"></div>
+          </div>
+        </div>
+        <div class="stat-particles"></div>
+      </div>
+
+      <div class="stat-premium-card neon-stat" data-animate="scale-up">
+        <div class="stat-premium-icon">
+          <div class="icon-circle icon-pulse icon-warning">
+            <i class="bi bi-chat-quote-fill"></i>
+          </div>
+          <div class="icon-glow glow-warning"></div>
+        </div>
+        <div class="stat-premium-content">
+          <div class="stat-premium-value counter" data-count="@Model.ApprovedTestimonialsCount">0</div>
+          <div class="stat-premium-label">Avis Positifs</div>
+          <div class="stat-premium-bar">
+            <div class="bar-fill bar-warning"></div>
+          </div>
+        </div>
+        <div class="stat-particles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pied de Page Moderne -->
+<footer class="modern-footer">
+  <div class="footer-wave">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+    </svg>
+  </div>
+  
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4" data-animate="fade-up">
+        <div class="footer-brand">
+          <img src="/images/logo.svg" alt="Rahaal" class="footer-logo mb-3"/>
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-4" data-animate="fade-up" data-animation-delay="100">
+        <h5 class="footer-title">Liens Rapides</h5>
+        <ul class="footer-links">
+          <li><a href="@Url.Action("Index","Home")"><i class="bi bi-chevron-left me-2"></i>Accueil</a></li>
+          <li><a href="@Url.Action("Services","Home")"><i class="bi bi-chevron-left me-2"></i>Programmes</a></li>
+          <li><a href="@Url.Action("Index","Universities")"><i class="bi bi-chevron-left me-2"></i>Universités</a></li>
+          <li><a href="@Url.Action("Contact","Home")"><i class="bi bi-chevron-left me-2"></i>Contactez-nous</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-lg-4" data-animate="fade-up" data-animation-delay="200">
+        <h5 class="footer-title">Contactez-nous</h5>
+        <ul class="footer-contact">
+          <li>
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Zagazig - Place Al-Qawmiya<br/>Société Rahaal des Ressources Humaines</span>
+          </li>
+          <li>
+            <i class="bi bi-telephone-fill"></i>
+            <span>01205624242 / 01272145255</span>
+          </li>
+          <li>
+            <i class="bi bi-envelope-fill"></i>
+            <span>w@work-link-1.com</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; @DateTime.UtcNow.Year Code3. Tous droits réservés.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0">Fabriqué avec <i class="bi bi-heart-fill text-danger"></i> en Égypte</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/skeleton-loader.css" />
+    <style>
+        /* Modern Typography & Animations */
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@@300;400;500;600;700;800;900&family=Space+Grotesk:wght@@300;400;500;600;700&display=swap');
+        
+        .hero-text-content {
+          font-family: 'Inter', 'Space Grotesk', sans-serif;
+          animation: heroFloat 6s ease-in-out infinite;
+          max-width: 1000px;
+          margin: 0 auto;
+          text-align: center;
+          padding: 2rem 1.5rem;
+        }
+
+        @@keyframes heroFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-12px); }
+        }
+
+                /* Egyptian Flag Text Animation - Pure Text */
+        .egypt-flag-text {
+          font-weight: 800;
+          display: inline-block;
+          background: linear-gradient(90deg, #ce1126 0%, #ffffff 33%, #000000 66%, #ce1126 100%);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          color: transparent;
+          animation: egyptFlagFlow 3s linear infinite;
+          text-shadow: none !important;
+          padding: 0;
+          margin: 0;
+        }
+
+        @@keyframes egyptFlagFlow {
+          0% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+
+        .hero-premium-title {
+          font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+          font-weight: 700 !important;
+          letter-spacing: -2px;
+          margin-bottom: 1rem !important;
+          line-height: 1.1;
+          text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+          color: #ffffff;
+        }
+
+        .hero-premium-subtitle-large {
+          font-family: 'Inter', sans-serif;
+          font-size: 2.2rem;
+          font-weight: 500;
+          color: rgba(255, 255, 255, 0.95);
+          margin: 0.5rem 0 0 0;
+          min-height: 60px;
+          text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+          letter-spacing: -0.8px;
+          line-height: 1.3;
+        }
+
+        .typing-cursor {
+          display: inline-block;
+          width: 3px;
+          background: white;
+          margin-left: 5px;
+          animation: blink 0.7s infinite;
+        }
+
+        @@keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
+    </style>
+}
+
+<script src="~/js/skeleton-loader.js"></script>
+<script src="~/js/advanced-performance-loader.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const heroTitle = document.getElementById('heroTitle');
+        const heroSubtitle1 = document.getElementById('heroSubtitle1');
+
+        function typeText(el, text, speed = 50, keyword = 'Rahaal') {
+            el.textContent = '';
+            el.style.opacity = '1';
+            const cursor = document.createElement('span');
+            cursor.className = 'typing-cursor';
+            el.appendChild(cursor);
+            let i = 0;
+            function step() {
+                if (i < text.length) {
+                    cursor.insertAdjacentText('beforebegin', text[i]);
+                    i++;
+                    setTimeout(step, speed);
+                } else {
+                    el.removeChild(cursor);
+                    // Replaces the keyword with a span. 
+                    // Note: For French "Bienvenue chez Rahaal", we ensure proper spacing
+                    let finalHTML = el.textContent.replace(new RegExp(keyword, 'g'), '<span class="egypt-flag-text">'+keyword+'</span>');
+                    // Ensure non-breaking space if needed, though simple replace is usually fine locally
+                    el.innerHTML = finalHTML;
+                }
+            }
+            step();
+        }
+
+        setTimeout(() => {
+            // Updated text to plain string for consistent typing
+            typeText(heroTitle, 'Bienvenue chez Rahaal', 45);
+            setTimeout(() => {
+                typeText(heroSubtitle1, 'Votre voyage commence ici', 35);
+            }, 600);
+        }, 300);
+
+        // Initialize Skeleton Loader
+        const loader = new SkeletonLoader({
+            minDisplayTime: 1000
+        });
+    });
+</script>

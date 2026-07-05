@@ -1,0 +1,25 @@
+@model StudyInEgyptMVC.Models.ApplicationForm
+@{
+    ViewData["Title"] = "Apply";
+}
+<h2>Submit Application</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Student Name</label>
+        <input asp-for="StudentName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Program</label>
+        <input asp-for="Program" class="form-control" />
+    </div>
+    <input type="hidden" asp-for="UserType" value="@(User.Identity.IsAuthenticated ? (User.FindFirst("UserType")?.Value ?? "") : "")" />
+    <button class="btn btn-success">Submit</button>
+</form>

@@ -1,0 +1,73 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<StudyInEgyptMVC.Models.ApplicationUser> SignInManager
+@inject UserManager<StudyInEgyptMVC.Models.ApplicationUser> UserManager
+@{
+    var two = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = two == "ar";
+}
+<!DOCTYPE html>
+<html lang="@System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rahaal Admin - @ViewData["Title"]</title>
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/admin-dark.css?v=1.0" />
+</head>
+<body dir="@(isRtl ? "rtl" : "ltr")" class="admin-dark-body">
+    @if (SignInManager.IsSignedIn(User) && TempData["ShowWelcome"] != null)
+    {
+        var user = await UserManager.GetUserAsync(User);
+        var isFirstTime = TempData["IsFirstTime"] as bool? ?? false;
+        var culture = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+        @await Html.PartialAsync($"WelcomeScreen.{culture}", (user?.FullName ?? "User", isFirstTime, (string?)null))
+    }
+    <header>
+        <nav class="navbar navbar-expand-lg admin-navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center text-decoration-none" href="@Url.Action("Index","Admin")">
+                    <i class="bi bi-shield-lock-fill me-2"></i>
+                    <span class="brand-text">Admin</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Admin")">لوحة التحكم</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Users")">المستخدمون</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Applications","Admin")">الطلبات</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("ContactMessages","Admin")">الرسائل</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item"><form method="post" asp-controller="Account" asp-action="Logout"><button class="btn btn-outline-danger btn-sm">تسجيل الخروج</button></form></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-main">
+        @RenderBody()
+    </main>
+
+    <footer class="admin-footer text-center py-4 small">
+        <p class="mb-0">&copy; @DateTime.UtcNow.Year - Rahaal Admin</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

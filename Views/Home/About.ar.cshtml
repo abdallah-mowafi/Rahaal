@@ -1,0 +1,544 @@
+@model StudyInEgyptMVC.ViewModels.AboutViewModel
+@inject Microsoft.AspNetCore.Identity.SignInManager<StudyInEgyptMVC.Models.ApplicationUser> SignInManager
+@inject Microsoft.Extensions.Localization.IStringLocalizer<StudyInEgyptMVC.Resources.SharedResource> Localizer
+@{
+    ViewData["Title"] = Model?.Page?.Title ?? "من نحن";
+}
+
+@section Styles {
+    <!-- Unified About Page Styling -->
+    <link rel="stylesheet" href="~/css/about-enhanced-unified.css" />
+}
+
+
+<!-- Animated Background Container -->
+<div class="animated-background-container about-page">
+    <!-- Hero Section -->
+    <section class="hero-section py-5 content-section" id="main-content">
+        <!-- Hero Floating Background Elements -->
+        <div class="hero-floating-elements">
+            <div class="hero-floating-circle large"></div>
+            <div class="hero-floating-circle medium"></div>
+            <div class="hero-floating-circle small"></div>
+            <div class="hero-floating-square large"></div>
+            <div class="hero-floating-square small"></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="hero-content">
+                        <h1 class="hero-headline text-gradient hero-enhanced mb-4 animate-entrance animate-delay-1">مصر: وجهتك المثالية للتعليم العالي المتميز</h1>
+                        <p class="hero-subheading mb-4 animate-entrance animate-delay-2">منصة "رحال" هي بوابتك الموثوقة للالتحاق بأفضل الجامعات المصرية والحصول على تعليم عالي الجودة يؤهلك لمستقبل مهني ناجح في بيئة تعليمية عريقة تجمع بين الأصالة والحداثة</p>
+                        <a href="#services" class="btn btn-primary btn-lg btn-animated animate-entrance animate-delay-3">اكتشف خدماتنا</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section py-5 bg-light content-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title animate-entrance animate-delay-1">خدماتنا المتميزة</h2>
+                <p class="section-subtitle animate-entrance animate-delay-2">نقدم لك مجموعة شاملة من الخدمات لضمان رحلة تعليمية ناجحة</p>
+            </div>
+        
+        <div class="services-grid stagger-container" data-stagger-delay="100">
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="خدمة تسهيل القبول الجامعي"
+                 aria-describedby="service-desc-ar-1">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h4 class="service-title">تسهيل القبول الجامعي</h4>
+                    <p class="service-description" id="service-desc-ar-1">نساعدك في اختيار التخصص المناسب والجامعة الأنسب لطموحاتك الأكاديمية، مع توفير الإرشاد الكامل لمتطلبات القبول والتسجيل</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="خدمة معالجة الطلبات وإدارتها"
+                 aria-describedby="service-desc-ar-2">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </div>
+                    <h4 class="service-title">معالجة الطلبات وإدارتها</h4>
+                    <p class="service-description" id="service-desc-ar-2">نتولى جميع إجراءات تقديم طلبك الجامعي ومتابعته حتى الحصول على القبول، مع ضمان دقة المعلومات وسرعة الإنجاز</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="خدمة الدعم متعدد اللغات"
+                 aria-describedby="service-desc-ar-3">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <h4 class="service-title">الدعم متعدد اللغات</h4>
+                    <p class="service-description" id="service-desc-ar-3">منصتنا متاحة باللغات العربية والإنجليزية والفرنسية لضمان تواصل فعال مع الطلاب من مختلف الجنسيات والخلفيات الثقافية</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="خدمة الإرشاد والاستشارة الأكاديمية"
+                 aria-describedby="service-desc-ar-4">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <h4 class="service-title">الإرشاد والاستشارة الأكاديمية</h4>
+                    <p class="service-description" id="service-desc-ar-4">فريق من الخبراء الأكاديميين يقدم لك النصح والإرشاد في اختيار المسار التعليمي الأمثل وفقاً لاهتماماتك وقدراتك</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="خدمة التواصل مع الجامعات"
+                 aria-describedby="service-desc-ar-5">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <h4 class="service-title">التواصل مع الجامعات</h4>
+                    <p class="service-description" id="service-desc-ar-5">نسهل عليك التواصل المباشر مع ممثلي الجامعات المصرية للحصول على معلومات دقيقة ومحدثة حول البرامج الأكاديمية</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="خدمة ضمان الجودة والموثوقية"
+                 aria-describedby="service-desc-ar-6">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4 class="service-title">ضمان الجودة والموثوقية</h4>
+                    <p class="service-description" id="service-desc-ar-6">نضمن لك التعامل مع جامعات معتمدة ومعترف بها دولياً، مع توفير معلومات شفافة ودقيقة حول جميع البرامج والتكاليف</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+<section class="why-choose-us-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" data-animate="heading-reveal">لماذا تختار منصة "ادرس في مصر"؟</h2>
+            <p class="section-subtitle">نتميز بمجموعة من المزايا التي تجعلنا الخيار الأول للطلاب الدوليين</p>
+        </div>
+        
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="advantage-list stagger-container" data-stagger-delay="120">
+                    <div class="advantage-item advantage-glass glass-interactive" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>شبكة جامعات واسعة</h4>
+                            <p>نتعاون مع أكثر من 50 جامعة مصرية حكومية وخاصة معتمدة، مما يوفر لك خيارات متنوعة للتخصصات والبرامج الأكاديمية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item advantage-glass glass-interactive" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-lightning"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>عملية تقديم مبسطة</h4>
+                            <p>نوفر نظاماً إلكترونياً متطوراً يجعل عملية التقديم سهلة وسريعة، مع إمكانية متابعة حالة طلبك في أي وقت</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item advantage-glass glass-interactive" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>دعم فني متخصص</h4>
+                            <p>فريق دعم متاح على مدار الساعة لمساعدتك في جميع استفساراتك وحل أي مشاكل تقنية قد تواجهها</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="advantage-list stagger-container" data-stagger-delay="120">
+                    <div class="advantage-item advantage-glass glass-interactive" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>سجل حافل بالنجاحات</h4>
+                            <p>ساعدنا أكثر من 10,000 طالب دولي في الحصول على قبول جامعي في مصر خلال السنوات الماضية</p>
+                            <span class="highlight-stat">+10,000 طالب</span>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item advantage-glass glass-interactive" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>معدل نجاح عالي</h4>
+                            <p>نحقق معدل نجاح يصل إلى 95% في الحصول على القبولات الجامعية للطلاب المؤهلين</p>
+                            <span class="highlight-stat">95% معدل نجاح</span>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item advantage-glass glass-interactive" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>سرعة في الإنجاز</h4>
+                            <p>نضمن معالجة طلبك والحصول على رد من الجامعات خلال 7-14 يوم عمل كحد أقصى</p>
+                            <span class="highlight-stat">7-14 يوم</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 gallery-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">@Localizer["GalleryTitle"]</h2>
+            <p class="section-subtitle text-muted">@Localizer["GallerySubtitle"]</p>
+        </div>
+        
+        @if (Model!.Gallery.Count == 0)
+        {
+            <div class="gallery-empty-state">
+                <i class="bi bi-images empty-icon"></i>
+                <h4 class="mt-3 text-muted">@Localizer["GalleryEmpty"]</h4>
+                <p class="text-muted">@Localizer["GalleryEmptyDescription"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="gallery-grid stagger-container" id="galleryContainer" data-stagger-delay="100">
+                @foreach (var img in Model.Gallery.OrderBy(g => g.SortOrder).ThenByDescending(g => g.CreatedAt))
+                {
+                    <div class="gallery-item" data-animate="gallery-item">
+                        <div class="gallery-card gallery-card-glass glass-interactive">
+                            <div class="image-container">
+                                <img src="@(img.ThumbnailPath ?? img.ImagePath)" 
+                                     alt="@img.Caption" 
+                                     class="gallery-image"
+                                     data-full-src="@img.ImagePath"
+                                     tabindex="0"
+                                     role="button"
+                                     aria-label="@Localizer["GalleryViewImage"]: @img.Caption"
+                                     onclick="openLightbox('@img.ImagePath', '@Html.Raw(Html.Encode(img.Caption))', @Model.Gallery.ToList().IndexOf(img))"
+                                     onkeydown="if(event.key==='Enter'||event.key===' ') openLightbox('@img.ImagePath', '@Html.Raw(Html.Encode(img.Caption))', @Model.Gallery.ToList().IndexOf(img))" />
+                                
+                                <div class="image-overlay gallery-overlay-glass">
+                                    <div class="overlay-content">
+                                        <i class="bi bi-zoom-in"></i>
+                                        <span>@Localizer["GalleryViewImage"]</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            @if (!string.IsNullOrEmpty(img.Caption))
+                            {
+                                <div class="gallery-caption">
+                                    <p class="mb-0">@img.Caption</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body p-0 position-relative">
+                <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-index-high" 
+                        data-bs-dismiss="modal" aria-label="@Localizer["GalleryCloseModal"]"></button>
+                
+                <div class="lightbox-container">
+                    <img id="lightboxImage" src="" alt="" class="img-fluid w-100 h-auto">
+                    
+                    <!-- Navigation Arrows -->
+                    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="@Localizer["GalleryPreviousImage"]">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="@Localizer["GalleryNextImage"]">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Caption -->
+                    <div class="lightbox-caption">
+                        <p id="lightboxCaption" class="mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <!-- Cross-Browser Compatibility and Testing System -->
+    <script src="~/js/browser-compatibility.js"></script>
+    <script src="~/js/animation-performance-tester.js"></script>
+    <script src="~/js/network-condition-optimizer.js"></script>
+    <script src="~/js/mobile-browser-optimizer.js"></script>
+    
+    <!-- Comprehensive Performance Testing and Validation -->
+    <script src="~/js/accessibility-tester.js"></script>
+    <script src="~/js/user-experience-validator.js"></script>
+    <script src="~/js/comprehensive-performance-tester.js"></script>
+    
+    <!-- Particle System for Dynamic Background Effects -->
+    <script src="~/js/particle-system.js"></script>
+    <script src="~/js/particle-performance-monitor.js"></script>
+    <script src="~/js/about-particle-manager.js"></script>
+    
+    <!-- Animated Background System -->
+    <script src="~/js/about-background-animations.js"></script>
+    
+    <!-- Service Card Entrance Animations -->
+    <script src="~/js/service-card-animations.js"></script>
+    
+    <!-- Enhanced 3D Card Animations -->
+    <script src="~/js/about-card-animations.js"></script>
+    
+    <!-- Interactive Animation System for Buttons and Forms -->
+    <script src="~/js/interactive-animations.js"></script>
+    
+    <!-- Essential Gallery Functionality -->
+    <script src="~/js/gallery.js"></script>
+    
+    <!-- Theme Switching for Classic Professional Design -->
+    <script src="~/js/theme-switcher.js"></script>
+    
+    <!-- Performance and Responsive Utilities -->
+    <script src="~/js/performance-optimizer.js"></script>
+    <script src="~/js/responsive-utils.js"></script>
+    
+    <!-- Keyboard Navigation Support -->
+    <!-- <script src="~/js/glass-keyboard-navigation.js"></script> -->
+    
+    <!-- Ads Slider Functionality -->
+    <script src="~/js/about-ads-slider.js"></script>
+    
+    <!-- Optional Enhancement Scripts (commented out to avoid conflicts) -->
+    <!-- <script src="~/js/responsive-enhancements.js"></script> -->
+    <!-- <script src="~/js/typing-animation.js"></script> -->
+    <!-- <script src="~/js/about-enhanced.js"></script> -->
+    <!-- <script src="~/js/about-professional.js"></script> -->
+    <!-- Theme Synchronization Script -->
+    <script>
+        (function() {
+            function syncTheme() {
+                const storedTheme = localStorage.getItem('theme') || 'light';
+                const html = document.documentElement;
+                
+                // Apple global theme attributes
+                html.setAttribute('data-bs-theme', storedTheme);
+                html.setAttribute('data-theme', storedTheme);
+                
+                // Add/Remove body class for specific About page styles
+                if (storedTheme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+            }
+
+            // Sync on load
+            syncTheme();
+
+            // Listen for storage changes (if toggled in another tab/window)
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'theme') {
+                    syncTheme();
+                }
+            });
+
+            // Listen for custom theme change events if any
+            window.addEventListener('themeChanged', syncTheme);
+            
+            // Remove any specific About page toggle buttons if they exist
+            document.addEventListener('DOMContentLoaded', () => {
+                const specificToggle = document.querySelector('.about-theme-toggle');
+                if(specificToggle) specificToggle.remove();
+            });
+        })();
+    </script>
+}
+
+<!-- Recent Ads Section -->
+<section class="ads-section">
+  <div class="ads-container">
+    <h2 class="ads-title">الإعلانات المميزة</h2>
+    
+    <div class="ads-slider-wrapper">
+      <div class="ads-slider" id="aboutAdsSlider">
+        <!-- Ad Cards will be dynamically generated -->
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="slider-nav prev-btn" onclick="moveAboutSlider(-1)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </div>
+      <div class="slider-nav next-btn" onclick="moveAboutSlider(1)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Dots Indicator -->
+    <div class="slider-dots" id="aboutSliderDots"></div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="testimonials-header">
+            <h2 class="section-title">آراء الطلاب</h2>
+            <p class="section-subtitle">ماذا يقول طلابنا عن تجربتهم معنا</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <!-- Left Column: Testimonials List -->
+            <div class="testimonials-list">
+                <h3 class="h4 mb-3">@Localizer["Comments"]</h3>
+                @if (Model!.Testimonials.Count == 0)
+                {
+                    <div class="text-muted">@Localizer["TestimonialsEmpty"]</div>
+                }
+                else
+                {
+                    <div class="stagger-container" data-stagger-delay="100">
+                @foreach (var t in Model.Testimonials)
+                    {
+                        <div class="testimonial-card" 
+                             data-animate="progressive-fade-up" 
+                             role="article" 
+                             aria-label="شهادة من @t.Name"
+                             tabindex="0">
+                            <div class="testimonial-header">
+                                <h4 class="testimonial-author">@t.Name</h4>
+                                <div class="testimonial-rating" role="img" aria-label="التقييم: @t.Rating من 5 نجوم">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        @if (i <= t.Rating)
+                                        {
+                                            <i class="bi bi-star-fill" style="color: #fbbf24;" aria-hidden="true"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star" style="color: #fbbf24;" aria-hidden="true"></i>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <p class="testimonial-content">@t.Content</p>
+                        </div>
+                    }
+                </div>
+                }
+            </div>
+            
+            <!-- Right Column: Testimonial Form -->
+            <div class="testimonial-form-container">
+                <h3 class="h5 mb-3">@Localizer["AddTestimonial"]</h3>
+                @if (!SignInManager.IsSignedIn(User))
+                {
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        @Localizer["TestimonialsLoginRequired"] <a href="@Url.Action("Login", "Account")" class="alert-link">@Localizer["Login"]</a>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="SubmitTestimonial" method="post" class="testimonial-form" data-aos="fade-left" aria-label="نموذج إرسال الشهادة">
+                        <div class="form-input-animated">
+                            <input class="form-control" 
+                                   id="testimonial-name-ar" 
+                                   name="Name" 
+                                   value="@(ViewBag.UserFullName ?? "User")" 
+                                   readonly 
+                                   required 
+                                   placeholder=" " 
+                                   aria-readonly="true" 
+                                   aria-describedby="name-help-ar" />
+                            <label class="form-label" for="testimonial-name-ar">الاسم</label>
+                            <small id="name-help-ar" class="text-muted">الاسم مأخوذ من حسابك ولا يمكن تعديله</small>
+                        </div>
+                        <div class="mb-3">
+                            <label id="rating-label-ar" class="form-label">التقييم</label>
+                            <div class="star-rating" role="radiogroup" aria-labelledby="rating-label-ar" aria-required="true">
+                                <input type="radio" id="star5-ar" name="Rating" value="5" required aria-label="5 نجوم" />
+                                <label for="star5-ar" title="5 نجوم" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star4-ar" name="Rating" value="4" aria-label="4 نجوم" />
+                                <label for="star4-ar" title="4 نجوم" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star3-ar" name="Rating" value="3" aria-label="3 نجوم" />
+                                <label for="star3-ar" title="3 نجوم" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star2-ar" name="Rating" value="2" aria-label="2 نجوم" />
+                                <label for="star2-ar" title="2 نجوم" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star1-ar" name="Rating" value="1" aria-label="نجمة واحدة" />
+                                <label for="star1-ar" title="نجمة واحدة" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                            </div>
+                            <span id="rating-error-ar" class="error-message" role="alert" aria-live="polite" style="display: none; color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+                        </div>
+                        <div class="form-input-animated">
+                            <textarea class="form-control" 
+                                      id="testimonial-content-ar" 
+                                      name="Content" 
+                                      rows="3" 
+                                      required 
+                                      placeholder=" " 
+                                      aria-required="true" 
+                                      aria-describedby="content-error-ar"></textarea>
+                            <label class="form-label" for="testimonial-content-ar">التعليق</label>
+                            <span id="content-error-ar" class="error-message" role="alert" aria-live="polite" style="display: none; color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+                        </div>
+                        <button type="submit" class="testimonial-submit-btn" aria-label="إرسال الشهادة">
+                            <span class="btn-icon" aria-hidden="true">📝</span>
+                            إرسال
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+</div>
+<!-- End Animated Background Container -->

@@ -1,0 +1,561 @@
+/* Test Utilities CSS */
+/* Visual indicators and debugging tools for testing */
+
+/* Test mode styles - only active when .test-mode class is added to body */
+.test-mode {
+    position: relative;
+}
+
+/* Visual grid overlay for testing responsive breakpoints */
+.test-mode::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(to right, rgba(255, 0, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 0, 0, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+}
+
+/* Breakpoint indicators */
+.test-mode::after {
+    content: 'XS (< 576px)';
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: monospace;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+@media (min-width: 576px) {
+    .test-mode::after {
+        content: 'SM (≥ 576px)';
+        background: rgba(0, 128, 0, 0.8);
+    }
+}
+
+@media (min-width: 768px) {
+    .test-mode::after {
+        content: 'MD (≥ 768px)';
+        background: rgba(0, 0, 255, 0.8);
+    }
+}
+
+@media (min-width: 992px) {
+    .test-mode::after {
+        content: 'LG (≥ 992px)';
+        background: rgba(255, 165, 0, 0.8);
+    }
+}
+
+@media (min-width: 1200px) {
+    .test-mode::after {
+        content: 'XL (≥ 1200px)';
+        background: rgba(128, 0, 128, 0.8);
+    }
+}
+
+@media (min-width: 1400px) {
+    .test-mode::after {
+        content: 'XXL (≥ 1400px)';
+        background: rgba(255, 20, 147, 0.8);
+    }
+}
+
+/* Test element highlighting */
+.test-mode .service-card {
+    outline: 2px dashed rgba(0, 255, 0, 0.5);
+    outline-offset: 2px;
+}
+
+.test-mode .advantage-item {
+    outline: 2px dashed rgba(0, 0, 255, 0.5);
+    outline-offset: 2px;
+}
+
+.test-mode .hero-section {
+    outline: 3px solid rgba(255, 0, 0, 0.5);
+    outline-offset: -3px;
+}
+
+.test-mode .services-section {
+    outline: 3px solid rgba(0, 255, 0, 0.5);
+    outline-offset: -3px;
+}
+
+.test-mode .why-choose-us-section {
+    outline: 3px solid rgba(0, 0, 255, 0.5);
+    outline-offset: -3px;
+}
+
+/* Test labels for sections */
+.test-mode .hero-section::before {
+    content: 'HERO SECTION';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 1000;
+    border-radius: 2px;
+}
+
+.test-mode .services-section::before {
+    content: 'SERVICES SECTION';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(0, 255, 0, 0.8);
+    color: black;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 1000;
+    border-radius: 2px;
+}
+
+.test-mode .why-choose-us-section::before {
+    content: 'WHY CHOOSE US SECTION';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(0, 0, 255, 0.8);
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 1000;
+    border-radius: 2px;
+}
+
+/* Test error indicators */
+.test-error {
+    outline: 3px solid red !important;
+    background: rgba(255, 0, 0, 0.1) !important;
+}
+
+.test-error::after {
+    content: 'TEST ERROR';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: red;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 10001;
+}
+
+/* Test success indicators */
+.test-success {
+    outline: 3px solid green !important;
+    background: rgba(0, 255, 0, 0.1) !important;
+}
+
+.test-success::after {
+    content: 'TEST PASSED';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: green;
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 10001;
+}
+
+/* Test warning indicators */
+.test-warning {
+    outline: 3px solid orange !important;
+    background: rgba(255, 165, 0, 0.1) !important;
+}
+
+.test-warning::after {
+    content: 'TEST WARNING';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: orange;
+    color: black;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 10001;
+}
+
+/* Accessibility test indicators */
+.test-mode [tabindex] {
+    box-shadow: 0 0 0 2px rgba(255, 255, 0, 0.5);
+}
+
+.test-mode [aria-label]::before {
+    content: 'ARIA';
+    position: absolute;
+    top: -15px;
+    left: 0;
+    background: rgba(255, 255, 0, 0.8);
+    color: black;
+    padding: 1px 4px;
+    font-size: 8px;
+    font-family: monospace;
+    z-index: 1000;
+    border-radius: 2px;
+}
+
+/* Focus test indicators */
+.test-mode *:focus {
+    outline: 3px solid #667eea !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.2) !important;
+}
+
+/* Grid test overlay */
+.test-grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9998;
+    background-image: 
+        linear-gradient(to right, rgba(255, 0, 0, 0.2) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    opacity: 0.5;
+}
+
+/* Responsive test indicators */
+@media (max-width: 575px) {
+    .test-mode .container {
+        outline: 2px solid red;
+    }
+    .test-mode .container::before {
+        content: 'XS Container';
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: red;
+        color: white;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-family: monospace;
+    }
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .test-mode .container {
+        outline: 2px solid green;
+    }
+    .test-mode .container::before {
+        content: 'SM Container';
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: green;
+        color: white;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-family: monospace;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .test-mode .container {
+        outline: 2px solid blue;
+    }
+    .test-mode .container::before {
+        content: 'MD Container';
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: blue;
+        color: white;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-family: monospace;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .test-mode .container {
+        outline: 2px solid orange;
+    }
+    .test-mode .container::before {
+        content: 'LG Container';
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: orange;
+        color: black;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-family: monospace;
+    }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .test-mode .container {
+        outline: 2px solid purple;
+    }
+    .test-mode .container::before {
+        content: 'XL Container';
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: purple;
+        color: white;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-family: monospace;
+    }
+}
+
+@media (min-width: 1400px) {
+    .test-mode .container {
+        outline: 2px solid hotpink;
+    }
+    .test-mode .container::before {
+        content: 'XXL Container';
+        position: absolute;
+        top: -20px;
+        left: 0;
+        background: hotpink;
+        color: black;
+        padding: 2px 6px;
+        font-size: 10px;
+        font-family: monospace;
+    }
+}
+
+/* Test results panel */
+.test-results-panel {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 12px;
+    z-index: 10002;
+    max-width: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.test-results-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #667eea;
+}
+
+.test-results-panel .test-stat {
+    margin: 5px 0;
+}
+
+.test-results-panel .test-passed {
+    color: #4CAF50;
+}
+
+.test-results-panel .test-failed {
+    color: #F44336;
+}
+
+.test-results-panel .test-warning {
+    color: #FF9800;
+}
+
+.test-results-panel .close-btn {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.test-results-panel .close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+/* Performance test indicators */
+.test-mode .slow-element {
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+/* Content validation indicators */
+.test-mode .empty-content {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 0, 0, 0.1),
+        rgba(255, 0, 0, 0.1) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+.test-mode .short-content {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 165, 0, 0.1),
+        rgba(255, 165, 0, 0.1) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+/* Print test styles */
+@media print {
+    .test-mode::before,
+    .test-mode::after,
+    .test-results-panel,
+    .test-grid-overlay {
+        display: none !important;
+    }
+    
+    .test-error,
+    .test-success,
+    .test-warning {
+        outline: none !important;
+        background: none !important;
+    }
+    
+    .test-error::after,
+    .test-success::after,
+    .test-warning::after {
+        display: none !important;
+    }
+}
+
+/* High contrast test mode */
+@media (prefers-contrast: high) {
+    .test-mode::before {
+        background-image: 
+            linear-gradient(to right, rgba(0, 0, 0, 0.3) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 1px, transparent 1px);
+    }
+    
+    .test-mode::after {
+        background: #000 !important;
+        color: #fff !important;
+        border: 2px solid #fff;
+    }
+}
+
+/* Reduced motion test mode */
+@media (prefers-reduced-motion: reduce) {
+    .test-mode .slow-element {
+        animation: none;
+        outline: 3px solid red;
+    }
+}
+
+/* Test utilities for JavaScript */
+.js-test-hidden {
+    display: none !important;
+}
+
+.js-test-visible {
+    display: block !important;
+}
+
+.js-test-highlight {
+    background: yellow !important;
+    color: black !important;
+}
+
+/* Debugging utilities */
+.debug-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: monospace;
+    z-index: 10000;
+    border-radius: 0 0 4px 0;
+    pointer-events: none;
+}
+
+/* Test mode toggle button */
+.test-mode-toggle {
+    position: fixed;
+    top: 50px;
+    right: 10px;
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 10001;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.test-mode-toggle:hover {
+    background: #5a6fd8;
+}
+
+.test-mode-toggle.active {
+    background: #4CAF50;
+}
+
+/* Responsive test grid */
+.test-responsive-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9997;
+    background-image: 
+        linear-gradient(to right, rgba(102, 126, 234, 0.1) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    opacity: 0.3;
+}
+
+/* Hide test utilities in production */
+body:not(.test-mode) .test-results-panel,
+body:not(.test-mode) .test-mode-toggle,
+body:not(.test-mode) .test-grid-overlay,
+body:not(.test-mode) .test-responsive-grid {
+    display: none !important;
+}

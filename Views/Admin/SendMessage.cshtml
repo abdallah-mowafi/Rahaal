@@ -1,0 +1,151 @@
+@{
+    ViewData["Title"] = "Send Message to Student";
+}
+
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <!-- Header -->
+      <div class="mb-4">
+        <h2 class="h3">
+          <i class="bi bi-envelope-paper me-2 text-primary"></i>
+          Send Message to Student
+        </h2>
+        <p class="text-muted">
+          Send a direct message to <strong>@ViewBag.StudentName</strong> (@ViewBag.StudentEmail)
+        </p>
+      </div>
+
+      <!-- Message Form -->
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <form asp-action="SendMessage" method="post">
+            <input type="hidden" name="applicationId" value="@ViewBag.ApplicationId" />
+            
+            <!-- Message Type -->
+            <div class="mb-4">
+              <label for="type" class="form-label fw-semibold">
+                <i class="bi bi-tag-fill me-1"></i>
+                Message Type
+              </label>
+              <select class="form-select" id="type" name="type" required>
+                <option value="Info" selected>Info - معلومات</option>
+                <option value="Success">Success - نجاح</option>
+                <option value="Warning">Warning - تحذير</option>
+                <option value="Important">Important - مهم</option>
+              </select>
+            </div>
+
+            <!-- Title -->
+            <div class="mb-4">
+              <label for="title" class="form-label fw-semibold">
+                <i class="bi bi-card-heading me-1"></i>
+                Message Title
+              </label>
+              <input type="text" 
+                     class="form-control" 
+                     id="title" 
+                     name="title" 
+                     placeholder="Enter message title..." 
+                     required 
+                     maxlength="200">
+              <div class="form-text">Maximum 200 characters</div>
+            </div>
+
+            <!-- Content -->
+            <div class="mb-4">
+              <label for="content" class="form-label fw-semibold">
+                <i class="bi bi-chat-text me-1"></i>
+                Message Content
+              </label>
+              <textarea class="form-control" 
+                        id="content" 
+                        name="content" 
+                        rows="8" 
+                        placeholder="Type your message here..." 
+                        required 
+                        maxlength="2000"></textarea>
+              <div class="form-text">Maximum 2000 characters</div>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="alert alert-light border" role="alert">
+              <h6 class="alert-heading">
+                <i class="bi bi-eye me-1"></i>
+                Message Preview
+              </h6>
+              <hr>
+              <div id="preview">
+                <strong id="previewTitle" class="text-muted">Title will appear here...</strong>
+                <p id="previewContent" class="mb-0 mt-2 text-muted">Content will appear here...</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex gap-2 justify-content-end">
+              <a asp-action="Applications" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i>
+                Cancel
+              </a>
+              <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send-fill me-1"></i>
+                Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.card {
+  border-radius: 12px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+#preview {
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+}
+</style>
+
+<script>
+// Live Preview
+document.getElementById('title')?.addEventListener('input', function() {
+  const title = this.value || 'Title will appear here...';
+  document.getElementById('previewTitle').textContent = title;
+  document.getElementById('previewTitle').classList.toggle('text-muted', !this.value);
+});
+
+document.getElementById('content')?.addEventListener('input', function() {
+  const content = this.value || 'Content will appear here...';
+  document.getElementById('previewContent').textContent = content;
+  document.getElementById('previewContent').classList.toggle('text-muted', !this.value);
+});
+
+document.getElementById('type')?.addEventListener('change', function() {
+  const preview = document.getElementById('preview').closest('.alert');
+  preview.className = 'alert border';
+  
+  switch(this.value) {
+    case 'Success':
+      preview.classList.add('alert-success');
+      break;
+    case 'Warning':
+      preview.classList.add('alert-warning');
+      break;
+    case 'Important':
+      preview.classList.add('alert-danger');
+      break;
+    default:
+      preview.classList.add('alert-light');
+  }
+});
+</script>

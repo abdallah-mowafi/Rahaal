@@ -1,0 +1,432 @@
+@model StudyInEgyptMVC.Models.ContactMessage
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container py-5">
+  <div class="text-center mb-5" data-animate="heading-reveal">
+    <h1 class="display-4 fw-bold mb-3">
+      <i class="bi bi-envelope-heart text-primary me-2"></i>
+      Contact Us
+    </h1>
+    <p class="lead text-muted">We are here to answer your questions and assist you in your academic journey</p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-lg-7" data-animate="fade-up">
+      <div class="card glow-border shadow-sm h-100">
+        <div class="card-body p-4">
+          <h3 class="mb-4">
+            <i class="bi bi-chat-left-dots text-primary me-2"></i>
+            Send Us a Message
+          </h3>
+          
+          @if(TempData["Message"] != null){
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              @TempData["Message"]
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          }
+          
+          <form asp-action="Contact" method="post" id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">
+                  <i class="bi bi-person me-1"></i>
+                  Full Name
+                </label>
+                <input asp-for="Name" class="form-control focus-glow" placeholder="Your full name" required />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+              </div>
+              
+              <div class="col-md-6">
+                <label class="form-label fw-bold">
+                  <i class="bi bi-envelope me-1"></i>
+                  Email
+                </label>
+                <input asp-for="Email" type="email" class="form-control focus-glow" placeholder="email@example.com" required />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+              </div>
+              
+              <div class="col-12">
+                <label class="form-label fw-bold">
+                  <i class="bi bi-telephone me-1"></i>
+                  Phone Number
+                </label>
+                <input asp-for="Phone" type="tel" class="form-control focus-glow" placeholder="+20 XXX XXX XXXX" required />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+              </div>
+              
+              <div class="col-12">
+                <label class="form-label fw-bold">
+                  <i class="bi bi-chat-text me-1"></i>
+                  Message
+                </label>
+                <textarea asp-for="Message" class="form-control focus-glow" rows="6" placeholder="Write your message here..." required></textarea>
+                <span asp-validation-for="Message" class="text-danger small"></span>
+              </div>
+              
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg w-100 animated-btn">
+                  <i class="bi bi-send-fill me-2"></i>
+                  Send
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5" data-animate="fade-up" data-animation-delay="100">
+      <div class="card shimmer-effect shadow-sm mb-4">
+        <div class="card-body p-4">
+          <h4 class="mb-4">
+            <i class="bi bi-info-circle text-primary me-2"></i>
+            Contact Information
+          </h4>
+          
+          <div class="contact-info-item mb-3">
+            <div class="d-flex align-items-start">
+              <div class="contact-icon text-white">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="mb-1">Address</h6>
+                <p class="text-muted mb-0">Zagazig - Al-Qawmiya Square - Rahaal Human Resources Company above Vodafone branch</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-item mb-3">
+            <div class="d-flex align-items-start">
+              <div class="contact-icon text-white">
+                <i class="bi bi-telephone-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="mb-1">Phone</h6>
+                <p class="text-muted mb-0">
+                  <a href="tel:+201205624242" class="text-decoration-none text-muted">01205624242</a>
+                  <br />
+                  <a href="tel:+201272145255" class="text-decoration-none text-muted">01272145255</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-item mb-3">
+            <div class="d-flex align-items-start">
+              <div class="contact-icon text-white">
+                <i class="bi bi-envelope-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="mb-1">Email</h6>
+                <p class="text-muted mb-0">
+                  <a href="mailto:w@work-link-1.com" class="text-decoration-none text-muted">w@work-link-1.com</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="d-flex align-items-start">
+              <div class="contact-icon text-white">
+                <i class="bi bi-clock-fill"></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="mb-1">Working Hours</h6>
+                <p class="text-muted mb-0">Saturday - Thursday: 9:00 AM - 5:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card animated-card shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="mb-4">
+            <i class="bi bi-share text-primary me-2"></i>
+            Follow Us On
+          </h4>
+          
+          <div class="row g-3">
+            <div class="col-6">
+              <a href="#" class="social-link facebook text-decoration-none">
+                <div class="social-card p-3 text-center rounded">
+                  <i class="bi bi-facebook fs-1 mb-2"></i>
+                  <h6 class="mb-0">Facebook</h6>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-6">
+              <a href="#" class="social-link twitter text-decoration-none">
+                <div class="social-card p-3 text-center rounded">
+                  <i class="bi bi-twitter fs-1 mb-2"></i>
+                  <h6 class="mb-0">Twitter</h6>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-6">
+              <a href="#" class="social-link instagram text-decoration-none">
+                <div class="social-card p-3 text-center rounded">
+                  <i class="bi bi-instagram fs-1 mb-2"></i>
+                  <h6 class="mb-0">Instagram</h6>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-6">
+              <a href="#" class="social-link linkedin text-decoration-none">
+                <div class="social-card p-3 text-center rounded">
+                  <i class="bi bi-linkedin fs-1 mb-2"></i>
+                  <h6 class="mb-0">LinkedIn</h6>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-6">
+              <a href="https://wa.me/201205624242" target="_blank" class="social-link whatsapp text-decoration-none">
+                <div class="social-card p-3 text-center rounded">
+                  <i class="bi bi-whatsapp fs-1 mb-2"></i>
+                  <h6 class="mb-0">WhatsApp</h6>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-6">
+              <a href="#" class="social-link youtube text-decoration-none">
+                <div class="social-card p-3 text-center rounded">
+                  <i class="bi bi-youtube fs-1 mb-2"></i>
+                  <h6 class="mb-0">YouTube</h6>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card glow-border shadow-sm">
+    <div class="card-body p-0">
+      <div class="map-header p-4 bg-light">
+        <h3 class="mb-2">
+          <i class="bi bi-map text-primary me-2"></i>
+          Our Location on Map
+        </h3>
+        <p class="text-muted mb-0">
+          <i class="bi bi-geo-alt me-1"></i>
+          Zagazig - Al-Qawmiya Square - Rahaal Human Resources Company above Vodafone branch
+        </p>
+      </div>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3418.5!2d31.511!3d30.587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDM1JzEzLjIiTiAzMcKwMzAnNDAuMCJF!5e0!3m2!1sen!2seg!4v1234567890" 
+          width="100%" 
+          height="450" 
+          style="border:0; display:block;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div class="map-footer p-3 bg-light text-center">
+        <a href="https://www.google.com/maps/search/?api=1&query=الزقازيق+ميدان+القومية+شركة+رحال+للكوادر" 
+           target="_blank" 
+           class="btn btn-primary animated-btn">
+          <i class="bi bi-arrow-up-right-square me-2"></i>
+          Open in Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #ce1126, #000000) !important;
+  animation: icon-glow 2s ease-in-out infinite;
+}
+
+@@keyframes icon-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(206, 17, 38, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(206, 17, 38, 0.8);
+  }
+}
+
+.contact-info-item {
+  padding: 1rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.contact-info-item:hover {
+  background: rgba(206, 17, 38, 0.05);
+  transform: translateX(-5px);
+}
+
+.social-card {
+  background: white;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.social-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(206, 17, 38, 0.3);
+  border-color: #ce1126;
+}
+
+/* Dark Mode Enhancements */
+html[data-theme="dark"] .form-label {
+  color: #e5e7eb !important;
+  font-weight: 500;
+}
+
+html[data-theme="dark"] .form-control {
+  background-color: #1e293b !important;
+  color: #f3f4f6 !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .form-control:focus {
+  background-color: #1e293b !important;
+  color: #f3f4f6 !important;
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 0.2rem rgba(129, 140, 248, 0.25) !important;
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+  color: #6b7280 !important;
+}
+
+html[data-theme="dark"] .contact-info-item h6 {
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .contact-info-item .text-muted {
+  color: #9ca3af !important;
+}
+
+html[data-theme="dark"] .contact-info-item a.text-muted {
+  color: #9ca3af !important;
+}
+
+html[data-theme="dark"] .contact-info-item a.text-muted:hover {
+  color: #818cf8 !important;
+}
+
+html[data-theme="dark"] .contact-info-item:hover {
+  background: rgba(129, 140, 248, 0.1) !important;
+}
+
+html[data-theme="dark"] .social-card {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .social-card h6 {
+  color: #f3f4f6 !important;
+}
+
+/* Enhanced Social Cards with Colors in Dark Mode */
+html[data-theme="dark"] .social-link.facebook:hover .social-card {
+  background: linear-gradient(135deg, #1877f2, #0d5fcc) !important;
+  border-color: #1877f2 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(24, 119, 242, 0.4) !important;
+}
+
+html[data-theme="dark"] .social-link.facebook:hover .social-card h6,
+html[data-theme="dark"] .social-link.facebook:hover .social-card i {
+  color: white !important;
+}
+
+html[data-theme="dark"] .social-link.twitter:hover .social-card {
+  background: linear-gradient(135deg, #1da1f2, #0c85d0) !important;
+  border-color: #1da1f2 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(29, 161, 242, 0.4) !important;
+}
+
+html[data-theme="dark"] .social-link.twitter:hover .social-card h6,
+html[data-theme="dark"] .social-link.twitter:hover .social-card i {
+  color: white !important;
+}
+
+html[data-theme="dark"] .social-link.instagram:hover .social-card {
+  background: linear-gradient(135deg, #e1306c, #c13584, #833ab4) !important;
+  border-color: #e1306c !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(225, 48, 108, 0.4) !important;
+}
+
+html[data-theme="dark"] .social-link.instagram:hover .social-card h6,
+html[data-theme="dark"] .social-link.instagram:hover .social-card i {
+  color: white !important;
+}
+
+html[data-theme="dark"] .social-link.linkedin:hover .social-card {
+  background: linear-gradient(135deg, #0077b5, #005582) !important;
+  border-color: #0077b5 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(0, 119, 181, 0.4) !important;
+}
+
+html[data-theme="dark"] .social-link.linkedin:hover .social-card h6,
+html[data-theme="dark"] .social-link.linkedin:hover .social-card i {
+  color: white !important;
+}
+
+html[data-theme="dark"] .social-link.whatsapp:hover .social-card {
+  background: linear-gradient(135deg, #25d366, #1da851) !important;
+  border-color: #25d366 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4) !important;
+}
+
+html[data-theme="dark"] .social-link.whatsapp:hover .social-card h6,
+html[data-theme="dark"] .social-link.whatsapp:hover .social-card i {
+  color: white !important;
+}
+
+html[data-theme="dark"] .social-link.youtube:hover .social-card {
+  background: linear-gradient(135deg, #ff0000, #cc0000) !important;
+  border-color: #ff0000 !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .social-link.youtube:hover .social-card h6,
+html[data-theme="dark"] .social-link.youtube:hover .social-card i {
+  color: white !important;
+}
+
+html[data-theme="dark"] .map-header,
+html[data-theme="dark"] .map-footer {
+  background: #1e293b !important;
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .map-header h3,
+html[data-theme="dark"] .map-header .text-muted {
+  color: #f3f4f6 !important;
+}
+</style>
+

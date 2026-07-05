@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" aria-label="Rahaal Logo">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b0f19"/>
+      <stop offset="1" stop-color="#0d6efd"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="transparent"/>
+  <!-- Stylized R using Egypt flag accents -->
+  <path d="M60 40 Q120 36 140 64 Q160 92 132 116 Q116 130 92 134 L60 138" fill="none" stroke="#1b1f5a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M60 138 Q94 140 118 156 Q142 172 150 200" fill="none" stroke="#ce1126" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="60" cy="40" r="3" fill="#cfa00a"/>
+</svg>

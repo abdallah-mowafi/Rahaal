@@ -1,0 +1,509 @@
+@model StudyInEgyptMVC.Models.AdmissionRequest
+@{
+    ViewData["Title"] = "Request Details";
+    // Format phone for WhatsApp: digits only, international format without '+'
+    var whatsappDigits = new string((Model.PhoneNumber ?? "").Where(char.IsDigit).ToArray());
+    if (whatsappDigits.StartsWith("00"))
+    {
+        whatsappDigits = whatsappDigits.Substring(2);
+    }
+    var whatsappMessage = $"Hello {Model.FullName}, I'm contacting you regarding your admission request submitted on {Model.CreatedAt:MMM dd, yyyy}.";
+    var whatsappUrl = $"https://wa.me/{whatsappDigits}?text={Uri.EscapeDataString(whatsappMessage)}";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.request-detail-container {
+  min-height: 100vh;
+  padding: 40px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: white;
+  color: #6c757d;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #ce1126;
+  color: white;
+  transform: translateX(-5px);
+}
+
+.detail-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #ce1126, #a00d1e);
+  padding: 40px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+  border-radius: 50%;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+
+.student-info h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.student-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  opacity: 0.95;
+}
+
+.meta-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge-large {
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.card-body {
+  padding: 40px;
+}
+
+.detail-section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title i {
+  color: #ce1126;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.detail-item {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #ce1126;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  font-size: 1.1rem;
+  color: #1a1a2e;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.message-box {
+  background: linear-gradient(135deg, rgba(206, 17, 38, 0.05), rgba(206, 17, 38, 0.02));
+  border: 2px solid rgba(206, 17, 38, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.message-text {
+  color: #495057;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.action-section {
+  background: #f8f9fa;
+  padding: 30px 40px;
+  border-top: 1px solid #dee2e6;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-action-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  color: white;
+}
+
+.btn-approve {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.btn-approve:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-reject {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.btn-reject:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-reviewed {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+.btn-reviewed:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-delete {
+  background: white;
+  color: #6c757d;
+  border: 2px solid #dee2e6;
+}
+
+.btn-delete:hover {
+  background: #f8f9fa;
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.notes-section {
+  margin-top: 24px;
+}
+
+.notes-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #dee2e6;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 100px;
+  transition: all 0.3s ease;
+}
+
+.notes-input:focus {
+  outline: none;
+  border-color: #ce1126;
+  box-shadow: 0 0 0 4px rgba(206, 17, 38, 0.1);
+}
+
+@@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+  }
+  
+  .card-header,
+  .card-body,
+  .action-section {
+    padding: 24px;
+  }
+  
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-action-large {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+
+<div class="request-detail-container">
+  <div class="container">
+    <a href="@Url.Action("AdminIndex")" class="back-btn">
+      <i class="bi bi-arrow-right"></i>
+      Back to Requests
+    </a>
+
+    <div class="detail-card" data-aos="fade-up">
+      <!-- Header -->
+      <div class="card-header">
+        <div class="header-content">
+          <div class="student-info">
+            <h1>@Model.FullName</h1>
+            <div class="student-meta">
+              <div class="meta-item-header">
+                <i class="bi bi-calendar-fill"></i>
+                <span>Submitted: @Model.CreatedAt.ToString("MMM dd, yyyy 'at' hh:mm tt")</span>
+              </div>
+              @if (Model.ReviewedAt.HasValue)
+              {
+                <div class="meta-item-header">
+                  <i class="bi bi-eye-fill"></i>
+                  <span>Reviewed: @Model.ReviewedAt.Value.ToString("MMM dd, yyyy")</span>
+                </div>
+              }
+            </div>
+          </div>
+          <span class="status-badge-large">@Model.Status</span>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body">
+        <!-- Personal Information -->
+        <div class="detail-section">
+          <h3 class="section-title">
+            <i class="bi bi-person-fill"></i>
+            Personal Information
+          </h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Full Name</div>
+              <div class="detail-value">@Model.FullName</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Email</div>
+              <div class="detail-value">
+                <i class="bi bi-envelope-fill"></i>
+                @Model.Email
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Phone Number</div>
+              <div class="detail-value">
+                <i class="bi bi-telephone-fill"></i>
+                @Model.PhoneNumber
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Passport Number</div>
+              <div class="detail-value">
+                <i class="bi bi-card-text"></i>
+                @Model.PassportNumber
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Gender</div>
+              <div class="detail-value">
+                <i class="bi bi-gender-@(Model.Gender?.ToLower())"></i>
+                @Model.Gender
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Study Level</div>
+              <div class="detail-value">
+                <i class="bi bi-mortarboard-fill"></i>
+                @Model.StudyLevel
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Selected Package</div>
+              <div class="detail-value">
+                @if (!string.IsNullOrEmpty(Model.SelectedPackage))
+                {
+                  <i class="bi bi-gift-fill" style="color: #667eea;"></i>
+                  <span style="color: #667eea; font-weight: 700;">@Model.SelectedPackage</span>
+                }
+                else
+                {
+                  <i class="bi bi-dash-circle" style="color: #6c757d;"></i>
+                  <span style="color: #6c757d;">No Package Selected</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message -->
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+          <div class="detail-section">
+            <h3 class="section-title">
+              <i class="bi bi-chat-dots-fill"></i>
+              Student Message
+            </h3>
+            <div class="message-box">
+              <p class="message-text">@Model.Message</p>
+            </div>
+          </div>
+        }
+
+        <!-- Admin Notes -->
+        @if (!string.IsNullOrEmpty(Model.AdminNotes))
+        {
+          <div class="detail-section">
+            <h3 class="section-title">
+              <i class="bi bi-file-text-fill"></i>
+              Admin Notes
+            </h3>
+            <div class="message-box">
+              <p class="message-text">@Model.AdminNotes</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Actions -->
+      <div class="action-section">
+        <div class="action-buttons">
+          <!-- WhatsApp Button -->
+          <a href="@whatsappUrl" target="_blank" class="btn-action-large btn-whatsapp">
+            <i class="bi bi-whatsapp"></i>
+            Contact via WhatsApp
+          </a>
+
+          <!-- Send Message Button -->
+          <a href="@Url.Action("AdminSendMessage", new { id = Model.Id })" class="btn-action-large" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+            <i class="bi bi-send-fill"></i>
+            Send Message
+          </a>
+
+          <!-- Status Update Buttons -->
+          @if (Model.Status != "Approved")
+          {
+            <form asp-action="UpdateStatus" method="post" style="display: inline;">
+              <input type="hidden" name="id" value="@Model.Id" />
+              <input type="hidden" name="status" value="Approved" />
+              <button type="submit" class="btn-action-large btn-approve" onclick="return confirm('Approve this request?')">
+                <i class="bi bi-check-circle-fill"></i>
+                Approve
+              </button>
+            </form>
+          }
+
+          @if (Model.Status != "Reviewed")
+          {
+            <form asp-action="UpdateStatus" method="post" style="display: inline;">
+              <input type="hidden" name="id" value="@Model.Id" />
+              <input type="hidden" name="status" value="Reviewed" />
+              <button type="submit" class="btn-action-large btn-reviewed">
+                <i class="bi bi-eye-fill"></i>
+                Mark as Reviewed
+              </button>
+            </form>
+          }
+
+          @if (Model.Status != "Rejected")
+          {
+            <form asp-action="UpdateStatus" method="post" style="display: inline;">
+              <input type="hidden" name="id" value="@Model.Id" />
+              <input type="hidden" name="status" value="Rejected" />
+              <button type="submit" class="btn-action-large btn-reject" onclick="return confirm('Reject this request?')">
+                <i class="bi bi-x-circle-fill"></i>
+                Reject
+              </button>
+            </form>
+          }
+
+          <!-- Delete Button -->
+          <form asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this request?')">
+            <button type="submit" class="btn-action-large btn-delete">
+              <i class="bi bi-trash-fill"></i>
+              Delete
+            </button>
+          </form>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="notes-section">
+          <form asp-action="UpdateStatus" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="status" value="@Model.Status" />
+            <label for="notes" style="font-weight: 600; color: #495057; margin-bottom: 8px; display: block;">
+              <i class="bi bi-sticky-fill"></i> Add/Update Admin Notes:
+            </label>
+            <textarea name="notes" id="notes" class="notes-input" placeholder="Add notes about this request...">@Model.AdminNotes</textarea>
+            <button type="submit" class="btn-action-large btn-reviewed" style="margin-top: 12px;">
+              <i class="bi bi-save-fill"></i>
+              Save Notes
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

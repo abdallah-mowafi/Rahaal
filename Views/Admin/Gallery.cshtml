@@ -1,0 +1,574 @@
+@model List<StudyInEgyptMVC.Models.GalleryImage>
+@{
+    ViewData["Title"] = "إدارة معرض الصور";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>إدارة معرض الصور</h2>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                    <i class="bi bi-plus-circle"></i> إضافة صور
+                </button>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["Warning"] != null)
+            {
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    @TempData["Warning"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Bulk Actions -->
+            <div class="card mb-4" id="bulkActions" style="display: none;">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span id="selectedCount">0 صورة محددة</span>
+                        <div>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="bulkDelete()">
+                                <i class="bi bi-trash"></i> حذف المحدد
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="clearSelection()">
+                                إلغاء التحديد
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            @if (Model.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-images" style="font-size: 4rem; color: #ccc;"></i>
+                    <h4 class="mt-3 text-muted">لا توجد صور في المعرض</h4>
+                    <p class="text-muted">ابدأ بإضافة صور جديدة للمعرض</p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-3" id="galleryGrid">
+                    @foreach (var image in Model)
+                    {
+                        <div class="col-6 col-md-4 col-lg-3" data-image-id="@image.Id">
+                            <div class="card gallery-item">
+                                <div class="position-relative">
+                                    <img src="@(image.ThumbnailPath ?? image.ImagePath)" 
+                                         alt="@image.Caption" 
+                                         class="card-img-top gallery-thumbnail"
+                                         style="height: 200px; object-fit: cover;">
+                                    
+                                    <!-- Selection Checkbox -->
+                                    <div class="position-absolute top-0 start-0 p-2">
+                                        <input type="checkbox" class="form-check-input image-select" 
+                                               value="@image.Id" onchange="updateSelection()">
+                                    </div>
+                                    
+                                    <!-- Actions -->
+                                    <div class="position-absolute top-0 end-0 p-2">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-light" type="button" 
+                                                    data-bs-toggle="dropdown">
+                                                <i class="bi bi-three-dots-vertical"></i>
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <a class="dropdown-item" href="@image.ImagePath" target="_blank">
+                                                        <i class="bi bi-eye"></i> عرض
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <button class="dropdown-item" onclick="editCaption(@image.Id, '@Html.Raw(Html.Encode(image.Caption))')">
+                                                        <i class="bi bi-pencil"></i> تعديل التعليق
+                                                    </button>
+                                                </li>
+                                                <li><hr class="dropdown-divider"></li>
+                                                <li>
+                                                    <button class="dropdown-item text-danger" onclick="deleteImage(@image.Id)">
+                                                        <i class="bi bi-trash"></i> حذف
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Drag Handle -->
+                                    <div class="position-absolute bottom-0 end-0 p-2">
+                                        <i class="bi bi-grip-vertical text-white bg-dark rounded px-1 drag-handle" 
+                                           style="cursor: move;"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="card-body p-2">
+                                    <small class="text-muted d-block">
+                                        @if (!string.IsNullOrEmpty(image.Caption))
+                                        {
+                                            @image.Caption
+                                        }
+                                        else
+                                        {
+                                            <em>بدون تعليق</em>
+                                        }
+                                    </small>
+                                    <small class="text-muted">
+                                        @if (image.Width > 0 && image.Height > 0)
+                                        {
+                                            <span>@image.Width × @image.Height</span>
+                                        }
+                                        @if (image.FileSize > 0)
+                                        {
+                                            <span class="ms-2">@((image.FileSize / 1024.0 / 1024.0).ToString("F1")) MB</span>
+                                        }
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Pagination -->
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                            {
+                                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                                    <a class="page-link" href="?page=@i">@i</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">إضافة صور جديدة</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="UploadImages" method="post" enctype="multipart/form-data" id="uploadForm">
+                <div class="modal-body">
+                    <!-- Drag & Drop Area -->
+                    <div class="upload-area border-2 border-dashed rounded p-4 text-center mb-3" 
+                         id="uploadArea">
+                        <i class="bi bi-cloud-upload" style="font-size: 3rem; color: #007bff;"></i>
+                        <h5 class="mt-2">اسحب الصور هنا أو انقر للاختيار</h5>
+                        <p class="text-muted">يمكنك رفع عدة صور في نفس الوقت</p>
+                        <p class="text-info"><i class="bi bi-info-circle"></i> الحد الأقصى لحجم الملف: 50 ميجابايت</p>
+                        <input type="file" name="files" id="fileInput" multiple 
+                               accept="image/*" class="d-none">
+                    </div>
+                    
+                    <!-- Selected Files Preview -->
+                    <div id="filePreview" class="row g-2 mb-3" style="display: none;"></div>
+                    
+                    <!-- Caption Input -->
+                    <div class="mb-3">
+                        <label for="caption" class="form-label">تعليق (اختياري)</label>
+                        <input type="text" class="form-control" name="caption" id="caption" 
+                               placeholder="أدخل تعليق للصور">
+                        <small class="form-text text-muted">سيتم تطبيق هذا التعليق على جميع الصور المرفوعة</small>
+                    </div>
+                    
+                    <!-- Upload Progress -->
+                    <div id="uploadProgress" style="display: none;">
+                        <div class="progress mb-2">
+                            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">جاري رفع الصور...</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="uploadBtn" disabled>
+                        <i class="bi bi-upload"></i> رفع الصور
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Caption Modal -->
+<div class="modal fade" id="editCaptionModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">تعديل التعليق</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="editCaption" class="form-label">التعليق</label>
+                    <input type="text" class="form-control" id="editCaption" maxlength="200">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-primary" onclick="saveCaption()">حفظ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.gallery-item {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.gallery-thumbnail {
+    transition: transform 0.2s;
+}
+
+.gallery-item:hover .gallery-thumbnail {
+    transform: scale(1.05);
+}
+
+.upload-area {
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.upload-area:hover {
+    border-color: #007bff !important;
+    background-color: #f8f9fa;
+}
+
+.upload-area.dragover {
+    border-color: #007bff !important;
+    background-color: #e3f2fd;
+}
+
+.drag-handle {
+    opacity: 0.7;
+}
+
+.drag-handle:hover {
+    opacity: 1;
+}
+
+.sortable-ghost {
+    opacity: 0.5;
+}
+
+.file-preview-item {
+    position: relative;
+}
+
+.file-preview-remove {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.file-preview-item.border-danger {
+    border: 2px dashed #dc3545 !important;
+}
+
+.upload-area.dragover {
+    background-color: #f8f9fa;
+    border-color: #007bff;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script>
+let selectedImages = [];
+let currentEditingId = null;
+
+// Initialize drag and drop upload
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    
+    // Click to select files
+    uploadArea.addEventListener('click', () => fileInput.click());
+    
+    // Drag and drop events
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        handleFiles(files);
+    });
+    
+    // File input change
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+    });
+    
+    // Initialize sortable
+    if (document.getElementById('galleryGrid')) {
+        new Sortable(document.getElementById('galleryGrid'), {
+            animation: 150,
+            handle: '.drag-handle',
+            onEnd: function(evt) {
+                updateImageOrder();
+            }
+        });
+    }
+});
+
+function handleFiles(files) {
+    const filePreview = document.getElementById('filePreview');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const maxFileSize = 50 * 1024 * 1024; // 50MB in bytes
+    
+    if (files.length > 0) {
+        filePreview.style.display = 'block';
+        filePreview.innerHTML = '';
+        
+        let hasValidFiles = false;
+        let hasInvalidFiles = false;
+        
+        Array.from(files).forEach((file, index) => {
+            if (file.type.startsWith('image/')) {
+                // Check file size
+                if (file.size > maxFileSize) {
+                    hasInvalidFiles = true;
+                    const col = document.createElement('div');
+                    col.className = 'col-6 col-md-3';
+                    col.innerHTML = `
+                        <div class="file-preview-item border-danger">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="bi bi-exclamation-triangle text-danger" style="font-size: 2rem;"></i>
+                                <small class="d-block text-danger mt-1">${file.name}</small>
+                                <small class="d-block text-danger">حجم كبير جداً (${(file.size / (1024 * 1024)).toFixed(1)} MB)</small>
+                                <small class="d-block text-muted">الحد الأقصى: 50 MB</small>
+                            </div>
+                        </div>
+                    `;
+                    filePreview.appendChild(col);
+                    return;
+                }
+                
+                hasValidFiles = true;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const col = document.createElement('div');
+                    col.className = 'col-6 col-md-3';
+                    col.innerHTML = `
+                        <div class="file-preview-item">
+                            <img src="${e.target.result}" class="img-fluid rounded" style="height: 100px; object-fit: cover; width: 100%;">
+                            <button type="button" class="file-preview-remove btn btn-sm btn-danger" onclick="removeFile(${index})">
+                                <i class="bi bi-x"></i>
+                            </button>
+                            <small class="d-block text-center mt-1">${file.name}</small>
+                            <small class="d-block text-center text-muted">${(file.size / (1024 * 1024)).toFixed(1)} MB</small>
+                        </div>
+                    `;
+                    filePreview.appendChild(col);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Enable/disable upload button based on validation
+        uploadBtn.disabled = !hasValidFiles;
+        
+        // Show warning if there are invalid files
+        if (hasInvalidFiles) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-warning mt-2';
+            alertDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> بعض الملفات تتجاوز الحد الأقصى المسموح (50 MB) ولن يتم رفعها.';
+            filePreview.appendChild(alertDiv);
+        }
+    } else {
+        filePreview.style.display = 'none';
+        uploadBtn.disabled = true;
+    }
+}
+
+function removeFile(index) {
+    const fileInput = document.getElementById('fileInput');
+    const dt = new DataTransfer();
+    const files = Array.from(fileInput.files);
+    
+    files.splice(index, 1);
+    files.forEach(file => dt.items.add(file));
+    
+    fileInput.files = dt.files;
+    handleFiles(fileInput.files);
+}
+
+function updateSelection() {
+    const checkboxes = document.querySelectorAll('.image-select:checked');
+    selectedImages = Array.from(checkboxes).map(cb => parseInt(cb.value));
+    
+    const bulkActions = document.getElementById('bulkActions');
+    const selectedCount = document.getElementById('selectedCount');
+    
+    if (selectedImages.length > 0) {
+        bulkActions.style.display = 'block';
+        selectedCount.textContent = `${selectedImages.length} صورة محددة`;
+    } else {
+        bulkActions.style.display = 'none';
+    }
+}
+
+function clearSelection() {
+    document.querySelectorAll('.image-select').forEach(cb => cb.checked = false);
+    updateSelection();
+}
+
+function bulkDelete() {
+    if (selectedImages.length === 0) return;
+    
+    if (confirm(`هل أنت متأكد من حذف ${selectedImages.length} صورة؟`)) {
+        fetch('/Admin/BulkDeleteImages', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]')?.value
+            },
+            body: JSON.stringify(selectedImages)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('حدث خطأ: ' + data.message);
+            }
+        })
+        .catch(error => {
+            alert('حدث خطأ في الاتصال');
+        });
+    }
+}
+
+function deleteImage(id) {
+    if (confirm('هل أنت متأكد من حذف هذه الصورة؟')) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/Admin/DeleteImage';
+        
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'id';
+        input.value = id;
+        
+        form.appendChild(input);
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+
+function editCaption(id, currentCaption) {
+    currentEditingId = id;
+    document.getElementById('editCaption').value = currentCaption || '';
+    new bootstrap.Modal(document.getElementById('editCaptionModal')).show();
+}
+
+function saveCaption() {
+    const newCaption = document.getElementById('editCaption').value;
+    
+    fetch('/Admin/UpdateImageCaption', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `id=${currentEditingId}&caption=${encodeURIComponent(newCaption)}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert('حدث خطأ: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('حدث خطأ في الاتصال');
+    });
+}
+
+function updateImageOrder() {
+    const items = document.querySelectorAll('#galleryGrid [data-image-id]');
+    const imageIds = Array.from(items).map(item => parseInt(item.dataset.imageId));
+    
+    fetch('/Admin/UpdateImageOrder', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(imageIds)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (!data.success) {
+            console.error('Failed to update order:', data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error updating order:', error);
+    });
+}
+
+// Upload form submission with progress
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    const uploadProgress = document.getElementById('uploadProgress');
+    const uploadBtn = document.getElementById('uploadBtn');
+    
+    uploadProgress.style.display = 'block';
+    uploadBtn.disabled = true;
+    
+    // Note: For real progress tracking, you'd need to implement server-side progress reporting
+    // This is a simple simulation
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += 10;
+        document.querySelector('.progress-bar').style.width = progress + '%';
+        if (progress >= 90) {
+            clearInterval(interval);
+        }
+    }, 200);
+});
+</script>

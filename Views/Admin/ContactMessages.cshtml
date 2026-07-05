@@ -1,0 +1,407 @@
+@model IEnumerable<StudyInEgyptMVC.Models.ContactMessage>
+@{
+    ViewData["Title"] = "رسائل التواصل";
+}
+
+<div class="container py-5">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="display-5 fw-bold mb-2">
+        <i class="bi bi-envelope-fill text-primary me-2"></i>
+        رسائل التواصل
+      </h1>
+      <span class="badge bg-primary fs-6">
+        <i class="bi bi-envelope-open me-1"></i>
+        @Model.Count() رسالة
+      </span>
+    </div>
+    <div>
+      <a href="@Url.Action("Index","Admin")" class="btn btn-outline-secondary animated-btn">
+        <i class="bi bi-arrow-right me-1"></i>
+        العودة للوحة التحكم
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card bg-gradient-primary text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">إجمالي الرسائل</div>
+              <div class="stats-value">@Model.Count()</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-envelope-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-gradient-success text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">اليوم</div>
+              <div class="stats-value">@Model.Count(m => m.CreatedAt.Date == DateTime.UtcNow.Date)</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-calendar-check-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-gradient-info text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">هذا الأسبوع</div>
+              <div class="stats-value">@Model.Count(m => m.CreatedAt >= DateTime.UtcNow.AddDays(-7))</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-calendar-week-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters & Search -->
+  <div class="card mb-4 glow-border">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" id="searchInput" class="form-control focus-glow" placeholder="البحث بالاسم، البريد، أو الهاتف...">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select id="dateFilter" class="form-select">
+            <option value="">كل الفترات</option>
+            <option value="today">اليوم</option>
+            <option value="week">هذا الأسبوع</option>
+            <option value="month">هذا الشهر</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+            <i class="bi bi-arrow-clockwise me-1"></i>
+            إعادة تعيين
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages Table -->
+  <div class="card shimmer-effect">
+    <div class="card-body p-0">
+      @if (!Model.Any())
+      {
+        <div class="text-center py-5">
+          <i class="bi bi-inbox display-1 text-muted"></i>
+          <p class="text-muted mt-3">لا توجد رسائل بعد</p>
+        </div>
+      }
+      else
+      {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th width="5%">#</th>
+                <th width="15%">الاسم</th>
+                <th width="18%">البريد الإلكتروني</th>
+                <th width="12%">الهاتف</th>
+                <th width="30%">الرسالة</th>
+                <th width="15%">التاريخ</th>
+                <th width="5%">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="messagesTable">
+              @foreach (var msg in Model.OrderByDescending(m => m.CreatedAt))
+              {
+                <tr data-message-id="@msg.Id" 
+                    data-name="@msg.Name" 
+                    data-email="@msg.Email"
+                    data-phone="@msg.Phone"
+                    data-date="@msg.CreatedAt.ToString("yyyy-MM-dd")">
+                  <td>
+                    <span class="badge bg-secondary">#@msg.Id</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="avatar-circle bg-primary text-white me-2">
+                        @msg.Name?.Substring(0, 1).ToUpper()
+                      </div>
+                      <div>
+                        <strong>@msg.Name</strong>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <a href="mailto:@msg.Email" class="text-decoration-none">
+                      <i class="bi bi-envelope me-1"></i>
+                      @msg.Email
+                    </a>
+                  </td>
+                  <td>
+                    <a href="tel:@msg.Phone" class="text-decoration-none">
+                      <i class="bi bi-telephone me-1"></i>
+                      @msg.Phone
+                    </a>
+                  </td>
+                  <td>
+                    <div class="message-preview">
+                      @(msg.Message?.Length > 100 ? msg.Message.Substring(0, 100) + "..." : msg.Message)
+                    </div>
+                  </td>
+                  <td>
+                    <small class="text-muted">
+                      <i class="bi bi-calendar3 me-1"></i>
+                      @msg.CreatedAt.ToString("dd/MM/yyyy")
+                      <br>
+                      <i class="bi bi-clock me-1"></i>
+                      @msg.CreatedAt.ToString("HH:mm")
+                    </small>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary animated-btn" 
+                            data-bs-toggle="modal" 
+                            data-bs-target="#viewMessageModal"
+                            onclick="viewMessage('@msg.Id', '@msg.Name', '@msg.Email', '@msg.Phone', `@Html.Raw(msg.Message?.Replace("`", "\\`"))`, '@msg.CreatedAt')"
+                            title="عرض التفاصيل">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- View Message Modal -->
+<div class="modal fade" id="viewMessageModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="bi bi-envelope-open me-2"></i>
+          تفاصيل الرسالة
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-person me-1"></i>
+              الاسم
+            </label>
+            <p id="modalName" class="form-control-plaintext"></p>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-envelope me-1"></i>
+              البريد الإلكتروني
+            </label>
+            <p id="modalEmail" class="form-control-plaintext"></p>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-telephone me-1"></i>
+              رقم الهاتف
+            </label>
+            <p id="modalPhone" class="form-control-plaintext"></p>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-calendar me-1"></i>
+              تاريخ الإرسال
+            </label>
+            <p id="modalDate" class="form-control-plaintext"></p>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">
+              <i class="bi bi-chat-text me-1"></i>
+              الرسالة
+            </label>
+            <div id="modalMessage" class="border rounded p-3 bg-light" style="white-space: pre-wrap;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="replyEmail" href="#" class="btn btn-primary">
+          <i class="bi bi-reply-fill me-1"></i>
+          الرد عبر البريد
+        </a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-gradient-info {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+}
+
+.stats-label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-bottom: 0.5rem;
+}
+
+.stats-value {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.stats-icon {
+  font-size: 3rem;
+  opacity: 0.3;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.message-preview {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .card {
+  background: #1f2937;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+[data-theme="dark"] .table {
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .table-light {
+  background: #374151 !important;
+  color: #f3f4f6 !important;
+}
+
+[data-theme="dark"] .table-hover tbody tr:hover {
+  background: #374151;
+}
+
+[data-theme="dark"] .message-preview {
+  color: #9ca3af;
+}
+
+[data-theme="dark"] .modal-content {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .bg-light {
+  background: #374151 !important;
+  color: #f3f4f6 !important;
+  border-color: #4b5563 !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: #9ca3af !important;
+}
+</style>
+
+<script>
+function viewMessage(id, name, email, phone, message, date) {
+  document.getElementById('modalName').textContent = name;
+  document.getElementById('modalEmail').textContent = email;
+  document.getElementById('modalPhone').textContent = phone;
+  document.getElementById('modalMessage').textContent = message;
+  document.getElementById('modalDate').textContent = new Date(date).toLocaleString('ar-EG');
+  document.getElementById('replyEmail').href = `mailto:${email}?subject=رد على رسالتك`;
+}
+
+// Search Functionality
+document.getElementById('searchInput').addEventListener('input', function(e) {
+  const searchTerm = e.target.value.toLowerCase();
+  const rows = document.querySelectorAll('#messagesTable tr');
+  
+  rows.forEach(row => {
+    const name = row.dataset.name?.toLowerCase() || '';
+    const email = row.dataset.email?.toLowerCase() || '';
+    const phone = row.dataset.phone?.toLowerCase() || '';
+    
+    if (name.includes(searchTerm) || email.includes(searchTerm) || phone.includes(searchTerm)) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  });
+});
+
+// Date Filter
+document.getElementById('dateFilter').addEventListener('change', function(e) {
+  const filter = e.target.value;
+  const rows = document.querySelectorAll('#messagesTable tr');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  rows.forEach(row => {
+    const dateStr = row.dataset.date;
+    const rowDate = new Date(dateStr);
+    rowDate.setHours(0, 0, 0, 0);
+    
+    let show = true;
+    
+    if (filter === 'today') {
+      show = rowDate.getTime() === today.getTime();
+    } else if (filter === 'week') {
+      const weekAgo = new Date(today);
+      weekAgo.setDate(weekAgo.getDate() - 7);
+      show = rowDate >= weekAgo;
+    } else if (filter === 'month') {
+      const monthAgo = new Date(today);
+      monthAgo.setMonth(monthAgo.getMonth() - 1);
+      show = rowDate >= monthAgo;
+    }
+    
+    row.style.display = show ? '' : 'none';
+  });
+});
+
+function resetFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('dateFilter').value = '';
+  document.querySelectorAll('#messagesTable tr').forEach(row => {
+    row.style.display = '';
+  });
+}
+</script>

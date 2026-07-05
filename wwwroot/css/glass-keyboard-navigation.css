@@ -1,0 +1,651 @@
+/* ===== KEYBOARD NAVIGATION SUPPORT ===== */
+/* Enhanced focus states, keyboard-accessible interaction patterns, and ARIA accessibility enhancements */
+
+/* ===== ENHANCED FOCUS STATES ===== */
+
+/* Base focus state for all interactive glass elements */
+.glass-interactive:focus,
+.glass-interactive:focus-visible,
+.service-card-glass:focus,
+.service-card-glass:focus-visible,
+.advantage-item:focus,
+.advantage-item:focus-visible,
+.gallery-card:focus,
+.gallery-card:focus-visible,
+.comment-card:focus,
+.comment-card:focus-visible,
+.action-card:focus,
+.action-card:focus-visible {
+  outline: none;
+  position: relative;
+  z-index: 10;
+}
+
+/* Enhanced focus ring with glass morphism styling */
+.glass-interactive:focus-visible::before,
+.service-card-glass:focus-visible::before,
+.advantage-item:focus-visible::before,
+.gallery-card:focus-visible::before,
+.comment-card:focus-visible::before,
+.action-card:focus-visible::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 3px solid var(--glass-border-accent);
+  border-radius: calc(inherit + 4px);
+  background: var(--glass-bg-accent);
+  opacity: 0.3;
+  z-index: -1;
+  animation: focusGlow 0.3s ease-out;
+  box-shadow: 
+    0 0 0 2px rgba(255, 255, 255, 0.8),
+    0 0 20px var(--glass-glow-accent),
+    inset 0 0 20px rgba(220, 20, 60, 0.1);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-interactive:focus-visible::before,
+  .service-card-glass:focus-visible::before,
+  .advantage-item:focus-visible::before,
+  .gallery-card:focus-visible::before,
+  .comment-card:focus-visible::before,
+  .action-card:focus-visible::before {
+    backdrop-filter: blur(8px) saturate(150%);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+  }
+}
+
+/* Focus glow animation */
+@keyframes focusGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+/* Enhanced focus state for service cards */
+.service-card-glass:focus-visible {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-accent);
+  box-shadow: 
+    var(--glass-shadow-heavy), 
+    var(--glass-shadow-colored),
+    0 0 30px rgba(220, 20, 60, 0.4);
+  transform: translateY(-8px) scale(1.02);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+/* Enhanced focus state for advantage items */
+.advantage-item:focus-visible {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-accent);
+  box-shadow: 
+    var(--glass-shadow-medium),
+    0 0 25px rgba(220, 20, 60, 0.3);
+  transform: translateX(12px) scale(1.01);
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Enhanced focus state for gallery cards */
+.gallery-card:focus-visible {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-accent);
+  box-shadow: 
+    var(--glass-shadow-medium),
+    0 0 20px rgba(220, 20, 60, 0.25);
+  transform: translateY(-6px) scale(1.01);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+/* Enhanced focus state for comment cards */
+.comment-card:focus-visible {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-accent);
+  box-shadow: 
+    var(--glass-shadow-light),
+    0 0 15px rgba(220, 20, 60, 0.2);
+  transform: scale(1.01);
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* ===== KEYBOARD-ACCESSIBLE INTERACTION PATTERNS ===== */
+
+/* Make glass elements keyboard focusable */
+.glass-interactive,
+.service-card-glass,
+.advantage-item,
+.gallery-card,
+.comment-card {
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Ensure proper tab order and keyboard navigation */
+.service-card-glass,
+.advantage-item,
+.gallery-card,
+.comment-card {
+  position: relative;
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Active state for keyboard activation (Enter/Space) */
+.glass-interactive:active,
+.glass-interactive.keyboard-active,
+.service-card-glass:active,
+.service-card-glass.keyboard-active,
+.advantage-item:active,
+.advantage-item.keyboard-active,
+.gallery-card:active,
+.gallery-card.keyboard-active,
+.comment-card:active,
+.comment-card.keyboard-active {
+  transform: scale(0.98);
+  box-shadow: var(--glass-shadow-light);
+  transition: all 0.1s ease-out;
+}
+
+/* Keyboard activation animation */
+.keyboard-activated {
+  animation: keyboardPress 0.2s ease-out;
+}
+
+@keyframes keyboardPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== FORM ELEMENTS KEYBOARD NAVIGATION ===== */
+
+/* Enhanced focus states for form inputs */
+.testimonial-input:focus,
+.testimonial-input:focus-visible,
+.testimonial-textarea:focus,
+.testimonial-textarea:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 2px solid var(--glass-border-accent) !important;
+  box-shadow: 
+    0 0 0 3px rgba(220, 20, 60, 0.15),
+    0 0 20px rgba(220, 20, 60, 0.2),
+    inset 0 0 10px rgba(255, 255, 255, 0.1) !important;
+  transform: scale(1.01);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+[data-bs-theme="dark"] .testimonial-input:focus,
+[data-bs-theme="dark"] .testimonial-input:focus-visible,
+[data-bs-theme="dark"] .testimonial-textarea:focus,
+[data-bs-theme="dark"] .testimonial-textarea:focus-visible,
+[data-theme="dark"] .testimonial-input:focus,
+[data-theme="dark"] .testimonial-input:focus-visible,
+[data-theme="dark"] .testimonial-textarea:focus,
+[data-theme="dark"] .testimonial-textarea:focus-visible {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 2px solid var(--glass-border-accent) !important;
+  box-shadow: 
+    0 0 0 3px rgba(248, 113, 113, 0.2),
+    0 0 25px rgba(248, 113, 113, 0.3),
+    inset 0 0 15px rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Star rating keyboard navigation */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.star-rating input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.star-rating label {
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: #d1d5db;
+  transition: all var(--glass-timing-fast) var(--glass-easing-smooth);
+  padding: 0.25rem;
+  border-radius: 4px;
+  position: relative;
+}
+
+.star-rating label:hover,
+.star-rating label:focus-visible {
+  color: var(--glass-text-accent);
+  transform: scale(1.1);
+  outline: none;
+}
+
+.star-rating label:focus-visible {
+  box-shadow: 
+    0 0 0 2px var(--glass-border-accent),
+    0 0 10px rgba(220, 20, 60, 0.3);
+  background: rgba(220, 20, 60, 0.1);
+}
+
+.star-rating input[type="radio"]:checked ~ label,
+.star-rating label:hover ~ label {
+  color: var(--glass-text-accent);
+}
+
+/* Button focus states */
+.btn:focus,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(220, 20, 60, 0.25),
+    0 0 20px rgba(220, 20, 60, 0.2),
+    var(--glass-shadow-medium);
+  transform: translateY(-2px) scale(1.02);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+/* ===== GALLERY KEYBOARD NAVIGATION ===== */
+
+/* Gallery image focus states */
+.gallery-image:focus,
+.gallery-image:focus-visible {
+  outline: none;
+}
+
+.gallery-image:focus-visible {
+  box-shadow: 
+    0 0 0 3px var(--glass-border-accent),
+    0 0 25px rgba(220, 20, 60, 0.4);
+  transform: scale(1.02);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+/* Lightbox navigation keyboard support */
+.lightbox-nav:focus,
+.lightbox-nav:focus-visible {
+  outline: none;
+  background: rgba(220, 20, 60, 0.8) !important;
+  color: white !important;
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(220, 20, 60, 0.6);
+  transform: scale(1.1);
+  transition: all var(--glass-timing-fast) var(--glass-easing-ios);
+}
+
+.btn-close:focus,
+.btn-close:focus-visible {
+  outline: none;
+  background: rgba(220, 20, 60, 0.8) !important;
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(220, 20, 60, 0.6);
+  transform: scale(1.1);
+  transition: all var(--glass-timing-fast) var(--glass-easing-ios);
+}
+
+/* ===== ADS SLIDER KEYBOARD NAVIGATION ===== */
+
+/* Slider navigation focus states */
+.slider-nav:focus,
+.slider-nav:focus-visible {
+  outline: none;
+  background: var(--glass-bg-accent) !important;
+  border: 2px solid var(--glass-border-accent) !important;
+  box-shadow: 
+    0 0 0 3px rgba(220, 20, 60, 0.2),
+    0 0 20px rgba(220, 20, 60, 0.3),
+    var(--glass-shadow-medium);
+  transform: scale(1.1);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .slider-nav:focus-visible {
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+  }
+}
+
+/* Slider dots keyboard navigation */
+.slider-dots .dot:focus,
+.slider-dots .dot:focus-visible {
+  outline: none;
+  background: var(--glass-text-accent) !important;
+  box-shadow: 
+    0 0 0 3px rgba(220, 20, 60, 0.3),
+    0 0 15px rgba(220, 20, 60, 0.4);
+  transform: scale(1.3);
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+/* ===== SKIP LINKS AND ACCESSIBILITY HELPERS ===== */
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--glass-bg-primary);
+  color: var(--glass-text-primary);
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 2px solid var(--glass-border-accent);
+  box-shadow: var(--glass-shadow-medium);
+  z-index: 1000;
+  transition: all var(--glass-timing-fast) var(--glass-easing-smooth);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .skip-link {
+    backdrop-filter: blur(10px) saturate(150%);
+    -webkit-backdrop-filter: blur(10px) saturate(150%);
+  }
+}
+
+.skip-link:focus {
+  top: 6px;
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(220, 20, 60, 0.3),
+    var(--glass-shadow-heavy);
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.25rem 0.5rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--glass-bg-primary);
+  color: var(--glass-text-primary);
+  border: 2px solid var(--glass-border-accent);
+  border-radius: 4px;
+}
+
+/* ===== ARIA LIVE REGIONS ===== */
+
+/* Announcement region for dynamic content */
+.aria-live-region {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Status messages */
+.status-message {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-medium);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: var(--glass-text-primary);
+  box-shadow: var(--glass-shadow-light);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .status-message {
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+  }
+}
+
+.status-message.success {
+  border-color: rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.status-message.error {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.status-message.info {
+  border-color: var(--glass-border-accent);
+  background: var(--glass-bg-accent);
+}
+
+/* ===== RESPONSIVE KEYBOARD NAVIGATION ===== */
+
+/* Mobile keyboard navigation optimizations */
+@media (max-width: 768px) {
+  .glass-interactive:focus-visible::before,
+  .service-card-glass:focus-visible::before,
+  .advantage-item:focus-visible::before,
+  .gallery-card:focus-visible::before,
+  .comment-card:focus-visible::before,
+  .action-card:focus-visible::before {
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-width: 2px;
+  }
+  
+  .service-card-glass:focus-visible {
+    transform: translateY(-4px) scale(1.01);
+  }
+  
+  .advantage-item:focus-visible {
+    transform: translateX(8px) scale(1.005);
+  }
+  
+  .gallery-card:focus-visible {
+    transform: translateY(-3px) scale(1.005);
+  }
+  
+  .star-rating label {
+    font-size: 1.25rem;
+    padding: 0.5rem;
+  }
+  
+  .btn:focus-visible {
+    transform: translateY(-1px) scale(1.01);
+  }
+}
+
+/* Tablet keyboard navigation optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .service-card-glass:focus-visible {
+    transform: translateY(-6px) scale(1.015);
+  }
+  
+  .advantage-item:focus-visible {
+    transform: translateX(10px) scale(1.008);
+  }
+  
+  .gallery-card:focus-visible {
+    transform: translateY(-5px) scale(1.008);
+  }
+}
+
+/* ===== HIGH CONTRAST MODE SUPPORT ===== */
+
+@media (prefers-contrast: high) {
+  .glass-interactive:focus-visible::before,
+  .service-card-glass:focus-visible::before,
+  .advantage-item:focus-visible::before,
+  .gallery-card:focus-visible::before,
+  .comment-card:focus-visible::before,
+  .action-card:focus-visible::before {
+    background: transparent;
+    border: 4px solid var(--text-primary, #000000);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  
+  .testimonial-input:focus-visible,
+  .testimonial-textarea:focus-visible {
+    background: var(--bg-primary, #ffffff) !important;
+    border: 3px solid var(--text-primary, #000000) !important;
+    box-shadow: none !important;
+  }
+  
+  .btn:focus-visible {
+    box-shadow: 0 0 0 4px var(--text-primary, #000000);
+    background: var(--bg-primary, #ffffff);
+    color: var(--text-primary, #000000);
+  }
+  
+  .star-rating label:focus-visible {
+    box-shadow: 0 0 0 3px var(--text-primary, #000000);
+    background: var(--bg-primary, #ffffff);
+  }
+}
+
+/* ===== REDUCED MOTION SUPPORT ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-interactive:focus-visible::before,
+  .service-card-glass:focus-visible::before,
+  .advantage-item:focus-visible::before,
+  .gallery-card:focus-visible::before,
+  .comment-card:focus-visible::before,
+  .action-card:focus-visible::before {
+    animation: none;
+    transition: none;
+  }
+  
+  .service-card-glass:focus-visible,
+  .advantage-item:focus-visible,
+  .gallery-card:focus-visible,
+  .comment-card:focus-visible,
+  .testimonial-input:focus-visible,
+  .testimonial-textarea:focus-visible,
+  .btn:focus-visible,
+  .star-rating label:focus-visible,
+  .gallery-image:focus-visible,
+  .lightbox-nav:focus-visible,
+  .btn-close:focus-visible,
+  .slider-nav:focus-visible,
+  .slider-dots .dot:focus-visible {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  
+  .keyboard-activated {
+    animation: none;
+  }
+  
+  @keyframes focusGlow {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes keyboardPress {
+    0%, 100% {
+      transform: scale(1);
+    }
+  }
+}
+
+/* ===== FOCUS MANAGEMENT UTILITIES ===== */
+
+/* Focus trap for modals */
+.focus-trap {
+  position: relative;
+}
+
+.focus-trap-start,
+.focus-trap-end {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Focus restoration helper */
+.focus-restore {
+  outline: none;
+}
+
+/* Keyboard navigation indicators */
+.keyboard-navigation-active .glass-interactive,
+.keyboard-navigation-active .service-card-glass,
+.keyboard-navigation-active .advantage-item,
+.keyboard-navigation-active .gallery-card,
+.keyboard-navigation-active .comment-card {
+  position: relative;
+}
+
+.keyboard-navigation-active .glass-interactive::after,
+.keyboard-navigation-active .service-card-glass::after,
+.keyboard-navigation-active .advantage-item::after,
+.keyboard-navigation-active .gallery-card::after,
+.keyboard-navigation-active .comment-card::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--glass-text-accent);
+  border-radius: 50%;
+  opacity: 0.6;
+  z-index: 5;
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+  .glass-interactive:focus-visible::before,
+  .service-card-glass:focus-visible::before,
+  .advantage-item:focus-visible::before,
+  .gallery-card:focus-visible::before,
+  .comment-card:focus-visible::before,
+  .action-card:focus-visible::before {
+    display: none;
+  }
+  
+  .skip-link,
+  .aria-live-region,
+  .sr-only {
+    display: none;
+  }
+}

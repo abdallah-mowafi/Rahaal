@@ -1,0 +1,387 @@
+/* ============================================
+   PROFESSIONAL SKELETON LOADER STYLES
+   Pure CSS Skeleton Screens
+   ============================================ */
+
+/* Base Skeleton Styles */
+.skeleton {
+    background: linear-gradient(90deg,
+            #f0f0f0 0%,
+            #f8f8f8 50%,
+            #f0f0f0 100%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+    border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Dark Mode Skeleton */
+[data-theme="dark"] .skeleton {
+    background: linear-gradient(90deg,
+            #2a2a2a 0%,
+            #3a3a3a 50%,
+            #2a2a2a 100%);
+    background-size: 200% 100%;
+}
+
+/* Skeleton Container */
+.skeleton-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton-container.hidden {
+    display: none;
+}
+
+/* University Card Skeleton */
+.skeleton-university-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-university-image {
+    width: 100%;
+    height: 220px;
+    background: linear-gradient(90deg,
+            #e0e0e0 0%,
+            #f0f0f0 50%,
+            #e0e0e0 100%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-university-body {
+    padding: 1.5rem;
+}
+
+.skeleton-university-title {
+    height: 24px;
+    width: 70%;
+    margin-bottom: 1rem;
+}
+
+.skeleton-university-text {
+    height: 16px;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.skeleton-university-text:last-of-type {
+    width: 80%;
+}
+
+.skeleton-university-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.skeleton-badge {
+    height: 28px;
+    width: 80px;
+    border-radius: 14px;
+}
+
+.skeleton-university-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.skeleton-button {
+    height: 36px;
+    flex: 1;
+    border-radius: 8px;
+}
+
+/* Testimonial Card Skeleton */
+.skeleton-testimonial-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-testimonial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-testimonial-avatar-section {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.skeleton Avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.skeleton-testimonial-name {
+    height: 18px;
+    width: 120px;
+    margin-bottom: 0.5rem;
+}
+
+.skeleton-testimonial-role {
+    height: 14px;
+    width: 80px;
+}
+
+.skeleton-rating-stars {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.skeleton-star {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+}
+
+.skeleton-testimonial-text {
+    height: 14px;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.skeleton-testimonial-text:nth-child(2) {
+    width: 95%;
+}
+
+.skeleton-testimonial-text:last-child {
+    width: 60%;
+}
+
+/* Statistics Card Skeleton */
+.skeleton-stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-stat-value {
+    height: 48px;
+    width: 100px;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-stat-title {
+    height: 20px;
+    width: 150px;
+    margin-bottom: 1rem;
+    background: rgba(255, 255, 255, 0.25);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-stat-progress {
+    height: 6px;
+    width: 100%;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+/* Gallery Item Skeleton */
+.skeleton-gallery-item {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-gallery-image {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(90deg,
+            #e0e0e0 0%,
+            #f0f0f0 50%,
+            #e0e0e0 100%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-gallery-caption {
+    padding: 1rem;
+}
+
+.skeleton-gallery-text {
+    height: 16px;
+    width: 80%;
+}
+
+/* Hero Section Skeleton */
+.skeleton-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(206, 17, 38, 0.5) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.skeleton-hero-content {
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.skeleton-hero-title {
+    height: 72px;
+    width: 100%;
+    margin: 0 auto 1.5rem;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.2);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.skeleton-hero-subtitle {
+    height: 48px;
+    width: 90%;
+    margin: 0 auto 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+    border-radius: 8px;
+}
+
+.skeleton-hero-cards {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.skeleton-hero-card {
+    width: 300px;
+    height: 180px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+/* Service Card Skeleton */
+.skeleton-service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-service-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+}
+
+.skeleton-service-title {
+    height: 24px;
+    width: 70%;
+    margin: 0 auto 1rem;
+}
+
+.skeleton-service-description {
+    height: 14px;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.skeleton-service-description:nth-child(2) {
+    width: 95%;
+}
+
+.skeleton-service-description:last-child {
+    width: 80%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .skeleton-university-image {
+        height: 200px;
+    }
+
+    .skeleton-hero-title {
+        height: 48px;
+    }
+
+    .skeleton-hero-subtitle {
+        height: 32px;
+    }
+
+    .skeleton-hero-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* Loading Transition */
+.content-loaded {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide actual content while loading */
+.loading .actual-content {
+    display: none;
+}
+
+.loading .skeleton-container {
+    display: block;
+}
+
+/* Show content when loaded */
+.loaded .skeleton-container {
+    display: none;
+}
+
+.loaded .actual-content {
+    display: block;
+}

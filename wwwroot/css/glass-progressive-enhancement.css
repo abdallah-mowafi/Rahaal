@@ -1,0 +1,307 @@
+/* ===== PROGRESSIVE ENHANCEMENT FRAMEWORK ===== */
+/* Feature detection and graceful fallbacks for glass morphism effects */
+
+/* ===== FEATURE DETECTION UTILITIES ===== */
+
+/* Base class for progressive enhancement */
+.progressive-glass {
+  position: relative;
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow-light);
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Enhanced glass with backdrop-filter support */
+@supports (backdrop-filter: blur(1px)) {
+  .progressive-glass {
+    backdrop-filter: var(--glass-blur-medium) saturate(180%);
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(180%);
+  }
+  
+  .progressive-glass.enhanced {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  [data-bs-theme="dark"] .progressive-glass.enhanced,
+  [data-theme="dark"] .progressive-glass.enhanced {
+    background: rgba(45, 55, 72, 0.15);
+  }
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .progressive-glass {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--glass-border-medium);
+  }
+  
+  [data-bs-theme="dark"] .progressive-glass,
+  [data-theme="dark"] .progressive-glass {
+    background: rgba(45, 55, 72, 0.9);
+  }
+  
+  .progressive-glass.enhanced {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--glass-shadow-medium), var(--glass-shadow-heavy);
+  }
+  
+  [data-bs-theme="dark"] .progressive-glass.enhanced,
+  [data-theme="dark"] .progressive-glass.enhanced {
+    background: rgba(45, 55, 72, 0.95);
+  }
+}
+
+/* ===== CSS GRID AND FLEXBOX FEATURE DETECTION ===== */
+
+/* Fallback layout for older browsers */
+.glass-grid-fallback {
+  display: block;
+}
+
+.glass-grid-fallback > * {
+  margin-bottom: 1rem;
+}
+
+/* Enhanced layout with CSS Grid support */
+@supports (display: grid) {
+  .glass-grid-enhanced {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .glass-grid-fallback {
+    display: none;
+  }
+}
+
+/* ===== TRANSFORM AND ANIMATION FEATURE DETECTION ===== */
+
+/* Base interactive state without transforms */
+.glass-interactive-fallback {
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-smooth),
+              border-color var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+.glass-interactive-fallback:hover {
+  box-shadow: var(--glass-shadow-medium);
+  border-color: var(--egyptian-red);
+}
+
+/* Enhanced interactive state with transform support */
+@supports (transform: translateY(-4px)) {
+  .glass-interactive-enhanced {
+    transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+  }
+  
+  .glass-interactive-enhanced:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glass-shadow-heavy);
+  }
+  
+  .glass-interactive-enhanced:active {
+    transform: translateY(-1px);
+  }
+  
+  .glass-interactive-fallback {
+    display: none;
+  }
+}
+
+/* ===== CUSTOM PROPERTIES FEATURE DETECTION ===== */
+
+/* Fallback colors for browsers without custom properties */
+.glass-colors-fallback {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced colors with custom properties support */
+@supports (color: var(--glass-bg-primary)) {
+  .glass-colors-enhanced {
+    background: var(--glass-bg-primary);
+    border: 1px solid var(--glass-border-light);
+    box-shadow: var(--glass-shadow-light);
+  }
+  
+  .glass-colors-fallback {
+    display: none;
+  }
+}
+
+/* ===== ACCESSIBILITY ENHANCEMENTS ===== */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .progressive-glass,
+  .glass-morphism,
+  .glass-morphism-card {
+    background: var(--bg-primary, #ffffff);
+    border: 3px solid var(--text-primary, #000000);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  
+  [data-bs-theme="dark"] .progressive-glass,
+  [data-bs-theme="dark"] .glass-morphism,
+  [data-bs-theme="dark"] .glass-morphism-card,
+  [data-theme="dark"] .progressive-glass,
+  [data-theme="dark"] .glass-morphism,
+  [data-theme="dark"] .glass-morphism-card {
+    background: var(--bg-primary, #000000);
+    border: 3px solid var(--text-primary, #ffffff);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .progressive-glass,
+  .glass-morphism,
+  .glass-morphism-card,
+  .glass-interactive-enhanced,
+  .glass-interactive-fallback {
+    transition: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  
+  .glass-interactive-enhanced:hover,
+  .glass-interactive-enhanced:active {
+    transform: none;
+  }
+  
+  /* Remove all pseudo-element animations */
+  .glass-gradient-light::after,
+  .glass-gradient-accent::after,
+  .glass-gradient-interactive::after,
+  .glass-highlight::before,
+  .glass-highlight-accent::before {
+    display: none;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+  .progressive-glass,
+  .glass-morphism,
+  .glass-morphism-card {
+    background: transparent !important;
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  .glass-gradient-light::after,
+  .glass-gradient-accent::after,
+  .glass-gradient-interactive::after,
+  .glass-highlight::before,
+  .glass-highlight-accent::before {
+    display: none !important;
+  }
+}
+
+/* ===== JAVASCRIPT ENHANCEMENT DETECTION ===== */
+
+/* Base styles when JavaScript is disabled */
+.no-js .glass-morphism,
+.no-js .progressive-glass {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.no-js [data-bs-theme="dark"] .glass-morphism,
+.no-js [data-bs-theme="dark"] .progressive-glass,
+.no-js [data-theme="dark"] .glass-morphism,
+.no-js [data-theme="dark"] .progressive-glass {
+  background: rgba(45, 55, 72, 0.95);
+}
+
+/* Enhanced styles when JavaScript is available */
+.js .glass-morphism.js-enhanced,
+.js .progressive-glass.js-enhanced {
+  background: var(--glass-bg-primary);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .js .glass-morphism.js-enhanced,
+  .js .progressive-glass.js-enhanced {
+    backdrop-filter: var(--glass-blur-medium) saturate(180%);
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(180%);
+  }
+}
+
+/* ===== BROWSER-SPECIFIC ENHANCEMENTS ===== */
+
+/* Safari-specific optimizations */
+@supports (-webkit-backdrop-filter: blur(1px)) and (not (backdrop-filter: blur(1px))) {
+  .glass-morphism,
+  .progressive-glass {
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(180%);
+  }
+}
+
+/* Firefox-specific fallbacks */
+@-moz-document url-prefix() {
+  .glass-morphism,
+  .progressive-glass {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  
+  [data-bs-theme="dark"] .glass-morphism,
+  [data-bs-theme="dark"] .progressive-glass,
+  [data-theme="dark"] .glass-morphism,
+  [data-theme="dark"] .progressive-glass {
+    background: rgba(45, 55, 72, 0.9);
+  }
+}
+
+/* ===== UTILITY CLASSES FOR PROGRESSIVE ENHANCEMENT ===== */
+
+/* Feature detection utility classes */
+.supports-backdrop-filter {
+  display: none;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .supports-backdrop-filter {
+    display: block;
+  }
+  
+  .no-backdrop-filter {
+    display: none;
+  }
+}
+
+.supports-transforms {
+  display: none;
+}
+
+@supports (transform: translateY(-4px)) {
+  .supports-transforms {
+    display: block;
+  }
+  
+  .no-transforms {
+    display: none;
+  }
+}
+
+.supports-custom-properties {
+  display: none;
+}
+
+@supports (color: var(--test)) {
+  .supports-custom-properties {
+    display: block;
+  }
+  
+  .no-custom-properties {
+    display: none;
+  }
+}

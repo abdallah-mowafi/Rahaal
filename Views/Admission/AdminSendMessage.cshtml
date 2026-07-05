@@ -1,0 +1,332 @@
+@model StudyInEgyptMVC.Models.AdmissionRequest
+@{
+    ViewData["Title"] = "Send Message to Student";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.send-message-container {
+  min-height: 100vh;
+  padding: 40px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: white;
+  color: #6c757d;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #ce1126;
+  color: white;
+  transform: translateX(-5px);
+}
+
+.message-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 40px;
+  color: white;
+  text-align: center;
+}
+
+.card-header i {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.card-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.card-header p {
+  opacity: 0.9;
+  margin: 0;
+}
+
+.card-body {
+  padding: 40px;
+}
+
+.student-info {
+  background: linear-gradient(135deg, rgba(206, 17, 38, 0.05), rgba(206, 17, 38, 0.02));
+  border: 2px solid rgba(206, 17, 38, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.student-info h3 {
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 16px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6c757d;
+  font-size: 0.95rem;
+}
+
+.info-item i {
+  color: #ce1126;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+.required {
+  color: #ce1126;
+}
+
+.form-control-modern {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #dee2e6;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-control-modern:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+textarea.form-control-modern {
+  min-height: 200px;
+  resize: vertical;
+}
+
+.message-type-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.type-option {
+  position: relative;
+}
+
+.type-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+
+.type-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: #f8f9fa;
+  border: 2px solid #dee2e6;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.type-option input[type="radio"]:checked + .type-label {
+  border-color: #667eea;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.type-label i {
+  font-size: 1.5rem;
+}
+
+.type-label span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.type-info { color: #667eea; }
+.type-success { color: #10b981; }
+.type-warning { color: #f59e0b; }
+.type-error { color: #ef4444; }
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+}
+
+@@media (max-width: 768px) {
+  .message-type-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card-header,
+  .card-body {
+    padding: 24px;
+  }
+}
+</style>
+
+<div class="send-message-container">
+  <div class="container">
+    <a href="@Url.Action("AdminDetails", new { id = Model.Id })" class="back-btn">
+      <i class="bi bi-arrow-right"></i>
+      Back to Request Details
+    </a>
+
+    <div class="message-card" data-aos="fade-up">
+      <div class="card-header">
+        <i class="bi bi-send-fill"></i>
+        <h1>Send Message to Student</h1>
+        <p>Compose and send a message regarding the admission request</p>
+      </div>
+
+      <div class="card-body">
+        <!-- Student Info -->
+        <div class="student-info">
+          <h3>Student Information</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <i class="bi bi-person-fill"></i>
+              <span>@Model.FullName</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-envelope-fill"></i>
+              <span>@Model.Email</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-telephone-fill"></i>
+              <span>@Model.PhoneNumber</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-calendar-fill"></i>
+              <span>@Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Form -->
+        <form asp-controller="Messages" asp-action="SendToStudent" method="post">
+          <input type="hidden" name="recipientId" value="@Model.UserId" />
+          <input type="hidden" name="recipientName" value="@Model.FullName" />
+          <input type="hidden" name="recipientEmail" value="@Model.Email" />
+
+          <!-- Message Type -->
+          <div class="form-group">
+            <label class="form-label">
+              Message Type <span class="required">*</span>
+            </label>
+            <div class="message-type-selector">
+              <div class="type-option">
+                <input type="radio" name="type" value="Info" id="typeInfo" checked />
+                <label for="typeInfo" class="type-label">
+                  <i class="bi bi-info-circle-fill type-info"></i>
+                  <span>Information</span>
+                </label>
+              </div>
+              <div class="type-option">
+                <input type="radio" name="type" value="Success" id="typeSuccess" />
+                <label for="typeSuccess" class="type-label">
+                  <i class="bi bi-check-circle-fill type-success"></i>
+                  <span>Approved</span>
+                </label>
+              </div>
+              <div class="type-option">
+                <input type="radio" name="type" value="Warning" id="typeWarning" />
+                <label for="typeWarning" class="type-label">
+                  <i class="bi bi-exclamation-triangle-fill type-warning"></i>
+                  <span>Needs Action</span>
+                </label>
+              </div>
+              <div class="type-option">
+                <input type="radio" name="type" value="Error" id="typeError" />
+                <label for="typeError" class="type-label">
+                  <i class="bi bi-x-circle-fill type-error"></i>
+                  <span>Rejected</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Title -->
+          <div class="form-group">
+            <label for="title" class="form-label">
+              Message Title <span class="required">*</span>
+            </label>
+            <input type="text" id="title" name="title" class="form-control-modern" 
+                   placeholder="Enter message title..." required maxlength="200" />
+          </div>
+
+          <!-- Message Content -->
+          <div class="form-group">
+            <label for="content" class="form-label">
+              Message Content <span class="required">*</span>
+            </label>
+            <textarea id="content" name="content" class="form-control-modern" 
+                      placeholder="Write your message here..." required maxlength="2000"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn">
+            <i class="bi bi-send-fill"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

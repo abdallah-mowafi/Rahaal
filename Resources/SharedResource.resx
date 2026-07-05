@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Brand" xml:space="preserve"><value>Rahaal</value></data>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="About" xml:space="preserve"><value>About Us</value></data>
+  <data name="Contact" xml:space="preserve"><value>Contact</value></data>
+  <data name="Services" xml:space="preserve"><value>Services</value></data>
+  <data name="Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Register" xml:space="preserve"><value>Register</value></data>
+  <data name="AdminEmail" xml:space="preserve"><value>Admin Email</value></data>
+  <data name="ToggleTheme" xml:space="preserve"><value>Theme</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>Your new educational adventure that makes all the difference. We make it easy to access all higher-education entities in Egypt and even ease your boarding through a comprehensive set of services. Stay connected and get your educational offers now!</value></data>
+  <data name="UniversitiesRegistration" xml:space="preserve"><value>Universities Registration</value></data>
+  <data name="UniversitiesRegistrationDesc" xml:space="preserve"><value>Apply for undergraduate programs in Egyptian universities.</value></data>
+  <data name="PostgradRegistration" xml:space="preserve"><value>Postgraduate Registration (Master's and PhD)</value></data>
+  <data name="PostgradRegistrationDesc" xml:space="preserve"><value>Apply for master's and PhD programs.</value></data>
+  <data name="ContactUs" xml:space="preserve"><value>Contact Us</value></data>
+  <data name="StatsUsers" xml:space="preserve"><value>Total Users</value></data>
+  <data name="StatsApplications" xml:space="preserve"><value>Applications Submitted</value></data>
+  <data name="StatsTestimonials" xml:space="preserve"><value>Positive Testimonials</value></data>
+  <data name="Testimonials" xml:space="preserve"><value>Testimonials</value></data>
+  <data name="NoTestimonials" xml:space="preserve"><value>No testimonials yet.</value></data>
+  <data name="FeatureQuality" xml:space="preserve"><value>Quality Education</value></data>
+  <data name="FeatureQualityDesc" xml:space="preserve"><value>Leading institutions and accredited programs.</value></data>
+  <data name="FeaturePartners" xml:space="preserve"><value>Partner Universities</value></data>
+  <data name="FeaturePartnersDesc" xml:space="preserve"><value>Broad network across Egypt.</value></data>
+  <data name="FeatureSupport" xml:space="preserve"><value>Application Support</value></data>
+  <data name="FeatureSupportDesc" xml:space="preserve"><value>Step-by-step guidance.</value></data>
+  <data name="FeatureFollowUp" xml:space="preserve"><value>Secure Follow-up</value></data>
+  <data name="FeatureFollowUpDesc" xml:space="preserve"><value>Track your status in real-time.</value></data>
+  <data name="AdminPanel" xml:space="preserve"><value>Admin Panel</value></data>
+  <data name="Statistics" xml:space="preserve"><value>Statistics</value></data>
+  <data name="FullName" xml:space="preserve"><value>Full Name</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>Confirm Password</value></data>
+  <data name="UserType" xml:space="preserve"><value>User Type</value></data>
+  <data name="University" xml:space="preserve"><value>University Student</value></data>
+  <data name="PostGraduate" xml:space="preserve"><value>Postgraduate Student</value></data>
+  <data name="Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Send" xml:space="preserve"><value>Send</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="AdminLoginTitle" xml:space="preserve"><value>Admin Login</value></data>
+  <data name="AdminLoginBtn" xml:space="preserve"><value>Login as Admin</value></data>
+  <data name="Service1Title" xml:space="preserve"><value>Program Guidance</value></data>
+  <data name="Service1Desc" xml:space="preserve"><value>We guide you to the best programs across Egyptian universities.</value></data>
+  <data name="Service2Title" xml:space="preserve"><value>Application Support</value></data>
+  <data name="Service2Desc" xml:space="preserve"><value>Help completing applications and required documents.</value></data>
+  <data name="Service3Title" xml:space="preserve"><value>Follow-up</value></data>
+  <data name="Service3Desc" xml:space="preserve"><value>Track your application status securely.</value></data>
+  <data name="Universities" xml:space="preserve"><value>Universities</value></data>
+  <data name="AdmissionsProcess" xml:space="preserve"><value>Admissions Process</value></data>
+  <data name="Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Applications" xml:space="preserve"><value>Applications</value></data>
+  <data name="QuickLinks" xml:space="preserve"><value>Quick Links</value></data>
+  <data name="Programs" xml:space="preserve"><value>Programs</value></data>
+  <data name="AboutBlurb" xml:space="preserve"><value>Study in Egypt: Your gateway to Egyptian universities. We simplify your educational journey step by step.</value></data>
+  <data name="Address" xml:space="preserve"><value>Address</value></data>
+  <data name="Ibrahim" xml:space="preserve"><value>Dr. Ibrahim</value></data>
+  <data name="AbuElNaga" xml:space="preserve"><value>Abu El Naga</value></data>
+  <data name="NasrCity" xml:space="preserve"><value>Nasr City</value></data>
+  <data name="Cairo" xml:space="preserve"><value>Cairo</value></data>
+  <data name="Hotline" xml:space="preserve"><value>Hotline</value></data>
+  <data name="Fax" xml:space="preserve"><value>Fax</value></data>
+  <data name="AboutPage" xml:space="preserve"><value>About Us</value></data>
+  <data name="AboutNotFound" xml:space="preserve"><value>The "About Us" page has not been set up yet. You can add it from the admin panel (Pages) with slug = about.</value></data>
+  <data name="Gallery" xml:space="preserve"><value>Photo Gallery</value></data>
+  <data name="NoImages" xml:space="preserve"><value>No images currently.</value></data>
+  <data name="TestimonialsTitle" xml:space="preserve"><value>User Reviews</value></data>
+  <data name="AddTestimonial" xml:space="preserve"><value>Add Your Review</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="Submit" xml:space="preserve"><value>Submit</value></data>
+  <data name="LanguageArabic" xml:space="preserve"><value>Arabic</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="LanguageFrench" xml:space="preserve"><value>French</value></data>
+  <data name="Comments" xml:space="preserve"><value>Comments</value></data>
+  <data name="NoCommentsYet" xml:space="preserve"><value>No comments yet</value></data>
+  <data name="AddComment" xml:space="preserve"><value>Add Comment</value></data>
+  <data name="PleaseLoginToComment" xml:space="preserve"><value>Please login to add a comment.</value></data>
+  <data name="Rating" xml:space="preserve"><value>Rating</value></data>
+  <data name="SelectCountry" xml:space="preserve"><value>Select Country</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>Phone Number</value></data>
+  <data name="ChooseCountryHint" xml:space="preserve"><value>Choose country first, then enter the number without leading zero</value></data>
+  <data name="Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="EgyptianUniversities" xml:space="preserve"><value>Egyptian Universities</value></data>
+  <data name="LeadingEgyptianUniversities" xml:space="preserve"><value>Leading Egyptian Universities</value></data>
+  <data name="DiscoverBestEgyptianUniversities" xml:space="preserve"><value>Discover the best Egyptian universities and their outstanding academic programs</value></data>
+  <data name="AllUniversities" xml:space="preserve"><value>All Universities</value></data>
+  <data name="AllEgyptianUniversities" xml:space="preserve"><value>All Egyptian Universities</value></data>
+</root>

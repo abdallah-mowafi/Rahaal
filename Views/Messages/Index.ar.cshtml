@@ -1,0 +1,438 @@
+@model IEnumerable<StudyInEgyptMVC.Models.StudentMessage>
+@{
+    ViewData["Title"] = "رسائلي";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.messages-container {
+  min-height: 100vh;
+  padding: 40px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+html[data-theme="dark"] .messages-container {
+  background: var(--bg);
+}
+
+.messages-header {
+  background: linear-gradient(135deg, #ce1126, #a00d1e);
+  padding: 60px 0;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 20px rgba(206, 17, 38, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .messages-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  box-shadow: 0 10px 40px rgba(129, 140, 248, 0.3);
+}
+
+.messages-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+  border-radius: 50%;
+}
+
+.messages-header h1 {
+  color: white;
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: 'Cairo', sans-serif;
+}
+
+.messages-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px 24px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  color: white;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .stat-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.messages-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 5px;
+  border-radius: 50px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+html[data-theme="dark"] .filter-tabs {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.filter-tab {
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: none;
+  background: transparent;
+  color: #6c757d;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+}
+
+html[data-theme="dark"] .filter-tab {
+  color: var(--muted);
+}
+
+.filter-tab.active {
+  background: linear-gradient(135deg, #ce1126, #a00d1e);
+  color: white;
+}
+
+html[data-theme="dark"] .filter-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.btn-mark-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+}
+
+.messages-list {
+  display: grid;
+  gap: 20px;
+}
+
+.message-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  border-right: 4px solid transparent;
+  position: relative;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .message-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.message-card.unread {
+  background: linear-gradient(135deg, rgba(206, 17, 38, 0.02), rgba(206, 17, 38, 0.01));
+  border-right-color: #ce1126;
+}
+
+html[data-theme="dark"] .message-card.unread {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.08), rgba(129, 140, 248, 0.04));
+  border-right-color: var(--primary);
+}
+
+.message-card.unread::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 12px;
+  height: 12px;
+  background: #ce1126;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .message-card.unread::after {
+  background: var(--primary);
+}
+
+@@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.message-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+html[data-theme="dark"] .message-card:hover {
+  box-shadow: 0 12px 40px rgba(129, 140, 248, 0.2);
+}
+
+.message-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.message-type.info { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+.message-type.success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+.message-type.warning { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+.message-type.error { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+
+.message-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+html[data-theme="dark"] .message-time { color: var(--muted); }
+
+.message-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 10px;
+  font-family: 'Cairo', sans-serif;
+}
+
+html[data-theme="dark"] .message-title { color: var(--fg); }
+
+.message-content {
+  color: #6c757d;
+  line-height: 1.8;
+  margin: 0 0 20px;
+  font-family: 'Cairo', sans-serif;
+}
+
+html[data-theme="dark"] .message-content { color: var(--muted); }
+
+.message-admin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6c757d;
+}
+
+html[data-theme="dark"] .message-admin { color: var(--muted); }
+
+.admin-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ce1126, #a00d1e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .admin-avatar {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.btn-action {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f8f9fa;
+  color: #6c757d;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+html[data-theme="dark"] .btn-action {
+  background: rgba(129, 140, 248, 0.1);
+  color: var(--muted);
+  border: 1px solid var(--card-border);
+}
+
+.btn-action:hover { background: #ce1126; color: white; transform: scale(1.1); }
+html[data-theme="dark"] .btn-action:hover { background: var(--primary); }
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 16px;
+}
+
+html[data-theme="dark"] .empty-state {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.empty-state i { font-size: 5rem; color: #dee2e6; margin-bottom: 20px; }
+html[data-theme="dark"] .empty-state i { color: var(--muted); opacity: 0.3; }
+
+.empty-state h3 {
+  font-family: 'Cairo', sans-serif;
+  color: #6c757d;
+}
+
+html[data-theme="dark"] .empty-state h3 { color: var(--fg); }
+
+.empty-state p { color: #adb5bd; font-family: 'Cairo', sans-serif; }
+html[data-theme="dark"] .empty-state p { color: var(--muted); }
+
+@@media (max-width: 768px) {
+  .messages-header h1 { font-size: 2rem; }
+  .messages-stats { flex-direction: column; gap: 15px; }
+}
+</style>
+
+<div class="messages-container">
+  <div class="messages-header">
+    <div class="container">
+      <h1><i class="bi bi-inbox-fill"></i> رسائلي</h1>
+      <div class="messages-stats">
+        <div class="stat-item">
+          <i class="bi bi-envelope-fill"></i>
+          <span>الإجمالي: @ViewBag.TotalCount</span>
+        </div>
+        <div class="stat-item">
+          <i class="bi bi-envelope-open-fill"></i>
+          <span>غير مقروءة: @ViewBag.UnreadCount</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="messages-actions">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">جميع الرسائل</button>
+        <button class="filter-tab" data-filter="unread">غير مقروءة</button>
+        <button class="filter-tab" data-filter="read">مقروءة</button>
+      </div>
+      @if (ViewBag.UnreadCount > 0)
+      {
+        <form asp-action="MarkAllAsRead" method="post" style="display: inline;">
+          <button type="submit" class="btn-mark-all">
+            <i class="bi bi-check2-all"></i> تعليم الكل كمقروء
+          </button>
+        </form>
+      }
+    </div>
+
+    <div class="messages-list">
+      @if (Model.Any())
+      {
+        foreach (var message in Model)
+        {
+          <div class="message-card @(message.IsRead ? "read" : "unread")" data-status="@(message.IsRead ? "read" : "unread")" onclick="window.location.href='@Url.Action("Details", new { id = message.Id })'">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+              <span class="message-type @(message.Type?.ToLower() ?? "info")">
+                <i class="bi bi-@(message.Type?.ToLower() switch {
+                  "success" => "check-circle-fill",
+                  "warning" => "exclamation-triangle-fill",
+                  "error" => "x-circle-fill",
+                  _ => "info-circle-fill"
+                })"></i>
+                @(message.Type?.ToLower() switch {
+                  "success" => "نجاح",
+                  "warning" => "تحذير",
+                  "error" => "خطأ",
+                  _ => "معلومة"
+                })
+              </span>
+              <div class="message-time">
+                <i class="bi bi-clock"></i>
+                <span>@message.CreatedAt.ToString("dd/MM/yyyy")</span>
+              </div>
+            </div>
+
+            <h3 class="message-title">@message.Title</h3>
+            <p class="message-content" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">@message.Content</p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid #e5e7eb;">
+              <div class="message-admin">
+                <div class="admin-avatar">@(message.Admin?.FullName?.Substring(0, 1).ToUpper() ?? "أ")</div>
+                <span>من: @(message.Admin?.FullName ?? "الإدارة")</span>
+              </div>
+
+              <div style="display: flex; gap: 10px;" onclick="event.stopPropagation()">
+                @if (!message.IsRead)
+                {
+                  <form asp-action="MarkAsRead" asp-route-id="@message.Id" method="post" style="display: inline;">
+                    <button type="submit" class="btn-action" title="تعليم كمقروء">
+                      <i class="bi bi-check2"></i>
+                    </button>
+                  </form>
+                }
+                <form asp-action="Delete" asp-route-id="@message.Id" method="post" style="display: inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذه الرسالة؟')">
+                  <button type="submit" class="btn-action" title="حذف">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        }
+      }
+      else
+      {
+        <div class="empty-state">
+          <i class="bi bi-inbox"></i>
+          <h3>لا توجد رسائل بعد</h3>
+          <p>ليس لديك أي رسائل من الإدارة في الوقت الحالي.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.filter-tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    const filter = this.getAttribute('data-filter');
+    document.querySelectorAll('.message-card').forEach(message => {
+      const status = message.getAttribute('data-status');
+      message.style.display = (filter === 'all' || filter === status) ? 'block' : 'none';
+    });
+  });
+});
+</script>

@@ -1,0 +1,930 @@
+/* ============================================
+   COMPREHENSIVE ANIMATION SYSTEM
+   Task 8: Complete animation framework
+   ============================================ */
+
+/* ============================================
+   1. ENTRANCE ANIMATIONS - INTERSECTION OBSERVER
+   ============================================ */
+
+/* Base state for elements before they enter viewport */
+.service-card:not(.in-view),
+.advantage-item:not(.in-view),
+.gallery-card:not(.in-view),
+.testimonial-card:not(.in-view) {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Triggered when element enters viewport */
+.service-card.in-view,
+.advantage-item.in-view,
+.gallery-card.in-view,
+.testimonial-card.in-view {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+/* Section title entrance animations */
+.section-title,
+.about-section h2,
+.about-section .heading {
+  opacity: 0;
+  animation: fade-in-down 0.8s ease-out forwards;
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section subtitle entrance animations */
+.section-subtitle,
+.about-section .subtitle,
+.about-section .lead {
+  opacity: 0;
+  animation: fade-in-up 0.8s ease-out 0.2s forwards;
+}
+
+/* ============================================
+   2. HOVER ANIMATIONS - INTERACTIVE ELEMENTS
+   ============================================ */
+
+/* Universal hover lift for cards */
+.about-card,
+.service-card,
+.advantage-item,
+.gallery-card,
+.testimonial-card,
+.ad-card-inner {
+  will-change: transform, box-shadow;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Remove will-change after hover completes */
+.about-card:not(:hover),
+.service-card:not(:hover),
+.advantage-item:not(:hover),
+.gallery-card:not(:hover),
+.testimonial-card:not(:hover) {
+  will-change: auto;
+}
+
+/* Link hover animations */
+a:not(.btn-submit):not(.form-submit):not(.submit-button) {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+
+a:not(.btn-submit):not(.form-submit):not(.submit-button)::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--about-primary, #ce1126);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:not(.btn-submit):not(.form-submit):not(.submit-button):hover::after {
+  width: 100%;
+}
+
+/* Button hover glow effect */
+.btn-primary,
+.btn-submit,
+.form-submit,
+.submit-button,
+button[type="submit"],
+.hero-cta {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary::after,
+.btn-submit::after,
+.form-submit::after,
+.submit-button::after,
+button[type="submit"]::after,
+.hero-cta::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease-out;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.btn-submit:hover::after,
+.form-submit:hover::after,
+.submit-button:hover::after,
+button[type="submit"]:hover::after,
+.hero-cta:hover::after {
+  transform: translate(-50%, -50%) scale(2);
+}
+
+/* ============================================
+   3. MICRO-INTERACTIONS - ICONS, BADGES, STATS
+   ============================================ */
+
+/* Icon bounce micro-interaction */
+.service-icon,
+.advantage-icon,
+.icon-wrapper,
+.about-icon {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.service-card:hover .service-icon,
+.advantage-item:hover .advantage-icon,
+.icon-wrapper:hover,
+.about-icon:hover {
+  animation: icon-bounce-micro 0.6s ease-in-out;
+}
+
+@keyframes icon-bounce-micro {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-8px) scale(1.1);
+  }
+  50% {
+    transform: translateY(0) scale(1.05);
+  }
+  75% {
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+/* Badge pulse micro-interaction */
+.highlight-stat,
+.service-badge,
+.badge,
+.tag {
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: badge-pulse-subtle 3s ease-in-out infinite;
+}
+
+@keyframes badge-pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(206, 17, 38, 0.3);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(206, 17, 38, 0.4);
+  }
+}
+
+.highlight-stat:hover,
+.service-badge:hover,
+.badge:hover,
+.tag:hover {
+  transform: scale(1.08) rotate(-2deg);
+  animation: none;
+}
+
+/* Stat number counter animation */
+.advantage-stat-number,
+.stat-value,
+.counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.3s ease;
+}
+
+.advantage-stat-number.counting,
+.stat-value.counting,
+.counter.counting {
+  animation: number-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes number-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Star rating stagger animation */
+.star-rating .star,
+.star-rating i,
+.rating-stars .star {
+  display: inline-block;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* Individual star animations with stagger */
+.testimonial-card:hover .star-rating .star:nth-child(1),
+.testimonial-card:hover .star-rating i:nth-child(1) {
+  animation: star-twinkle 0.6s ease-in-out 0s;
+}
+
+.testimonial-card:hover .star-rating .star:nth-child(2),
+.testimonial-card:hover .star-rating i:nth-child(2) {
+  animation: star-twinkle 0.6s ease-in-out 0.1s;
+}
+
+.testimonial-card:hover .star-rating .star:nth-child(3),
+.testimonial-card:hover .star-rating i:nth-child(3) {
+  animation: star-twinkle 0.6s ease-in-out 0.2s;
+}
+
+.testimonial-card:hover .star-rating .star:nth-child(4),
+.testimonial-card:hover .star-rating i:nth-child(4) {
+  animation: star-twinkle 0.6s ease-in-out 0.3s;
+}
+
+.testimonial-card:hover .star-rating .star:nth-child(5),
+.testimonial-card:hover .star-rating i:nth-child(5) {
+  animation: star-twinkle 0.6s ease-in-out 0.4s;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  25% {
+    transform: scale(1.3) rotate(-15deg);
+    filter: brightness(1.3);
+  }
+  50% {
+    transform: scale(1.1) rotate(15deg);
+    filter: brightness(1.2);
+  }
+  75% {
+    transform: scale(1.25) rotate(-10deg);
+    filter: brightness(1.25);
+  }
+}
+
+/* Avatar hover animation */
+.testimonial-avatar,
+.user-avatar,
+.profile-image {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.testimonial-card:hover .testimonial-avatar,
+.user-avatar:hover,
+.profile-image:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 20px rgba(206, 17, 38, 0.3);
+}
+
+/* ============================================
+   4. BACKGROUND FLOATING ELEMENT ANIMATIONS
+   ============================================ */
+
+/* Floating shapes - continuous gentle movement */
+.floating-shape,
+.hero-floating-circle,
+.hero-floating-square,
+.background-shape {
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Large floating circle animation */
+.hero-floating-circle.large {
+  animation: float-large 18s ease-in-out infinite;
+}
+
+@keyframes float-large {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(-40px, 50px) scale(1.15) rotate(90deg);
+  }
+  50% {
+    transform: translate(-20px, 80px) scale(1.1) rotate(180deg);
+  }
+  75% {
+    transform: translate(40px, -30px) scale(0.9) rotate(270deg);
+  }
+}
+
+/* Medium floating circle animation */
+.hero-floating-circle.medium {
+  animation: float-medium 15s ease-in-out infinite;
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(30px, -40px) rotate(120deg);
+  }
+  66% {
+    transform: translate(-30px, 40px) rotate(240deg);
+  }
+}
+
+/* Small floating circle animation */
+.hero-floating-circle.small {
+  animation: float-small 12s ease-in-out infinite;
+}
+
+@keyframes float-small {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(20px, -25px);
+    opacity: 1;
+  }
+}
+
+/* Large floating square animation */
+.hero-floating-square.large {
+  animation: float-square-large 20s ease-in-out infinite;
+}
+
+@keyframes float-square-large {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(-35px, 45px) rotate(120deg);
+  }
+  66% {
+    transform: translate(35px, -35px) rotate(240deg);
+  }
+}
+
+/* Small floating square animation */
+.hero-floating-square.small {
+  animation: float-square-small 14s ease-in-out infinite;
+}
+
+@keyframes float-square-small {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(25px, -30px) rotate(180deg) scale(1.1);
+  }
+}
+
+
+/* Ambient background pulse */
+.about-section::before,
+.section-background {
+  animation: ambient-pulse 10s ease-in-out infinite;
+}
+
+@keyframes ambient-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Gradient shift animation for backgrounds */
+.gradient-background,
+.hero-section::before {
+  animation: gradient-shift-slow 12s ease-in-out infinite;
+}
+
+@keyframes gradient-shift-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+  33% {
+    opacity: 0.8;
+    transform: translateX(20px) translateY(-20px);
+  }
+  66% {
+    opacity: 0.9;
+    transform: translateX(-20px) translateY(20px);
+  }
+}
+
+/* Particle effect animation */
+.particle,
+.floating-particle {
+  animation: particle-float 8s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-30px) translateX(15px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-50px) translateX(-10px);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-30px) translateX(20px);
+    opacity: 0.7;
+  }
+}
+
+/* ============================================
+   5. SMOOTH THEME SWITCHING TRANSITIONS
+   ============================================ */
+
+/* Theme transition class for smooth switching */
+body.theme-transitioning,
+body.theme-transitioning * {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+/* Smooth transitions for theme-dependent elements */
+.about-section,
+.about-card,
+.service-card,
+.advantage-item,
+.gallery-card,
+.testimonial-card,
+.form-input,
+.form-control,
+textarea,
+select,
+.btn-submit,
+.slider-nav,
+.lightbox-backdrop {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Icon color transitions */
+.service-icon,
+.advantage-icon i,
+.star-rating .star,
+.overlay-icon {
+  transition: color 0.3s ease,
+              fill 0.3s ease,
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text color transitions */
+h1, h2, h3, h4, h5, h6,
+p, span, a, label {
+  transition: color 0.3s ease;
+}
+
+/* Background gradient transitions */
+.hero-section,
+.ads-section,
+.about-section {
+  transition: background 0.5s ease;
+}
+
+/* Shadow transitions for cards */
+.about-card,
+.service-card,
+.advantage-item,
+.gallery-card,
+.testimonial-card {
+  transition: box-shadow 0.3s ease,
+              transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s ease;
+}
+
+/* ============================================
+   6. GPU-ACCELERATED ANIMATIONS
+   ============================================ */
+
+/* Force GPU acceleration for animated elements */
+.service-card,
+.advantage-item,
+.gallery-card,
+.testimonial-card,
+.hero-floating-circle,
+.hero-floating-square,
+.ad-card,
+.btn-submit,
+.form-submit {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Use transform and opacity only for animations */
+@keyframes fade-in-up-optimized {
+  from {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+@keyframes fade-in-scale-optimized {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+/* Optimize hover transforms */
+.service-card:hover,
+.advantage-item:hover,
+.gallery-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-8px) translateZ(0);
+}
+
+
+/* ============================================
+   7. REDUCED MOTION SUPPORT
+   ============================================ */
+
+/* Respect user's motion preferences - disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Disable entrance animations */
+  .service-card,
+  .advantage-item,
+  .gallery-card,
+  .testimonial-card {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  
+  /* Disable hover animations */
+  .service-card:hover,
+  .advantage-item:hover,
+  .gallery-card:hover,
+  .testimonial-card:hover {
+    transform: none !important;
+    animation: none !important;
+  }
+  
+  /* Disable icon animations */
+  .service-icon,
+  .advantage-icon,
+  .icon-wrapper,
+  .about-icon {
+    animation: none !important;
+  }
+  
+  .service-card:hover .service-icon,
+  .advantage-item:hover .advantage-icon {
+    animation: none !important;
+    transform: scale(1.05) !important;
+  }
+  
+  /* Disable badge animations */
+  .highlight-stat,
+  .service-badge,
+  .badge,
+  .tag {
+    animation: none !important;
+  }
+  
+  /* Disable star animations */
+  .testimonial-card:hover .star-rating .star,
+  .testimonial-card:hover .star-rating i {
+    animation: none !important;
+    transform: scale(1.1) !important;
+  }
+  
+  /* Disable floating elements */
+  .hero-floating-circle,
+  .hero-floating-square,
+  .floating-shape,
+  .background-shape,
+  .particle,
+  .floating-particle {
+    animation: none !important;
+    transform: none !important;
+  }
+  
+  /* Disable background animations */
+  .about-section::before,
+  .hero-section::before,
+  .gradient-background {
+    animation: none !important;
+  }
+  
+  /* Disable button ripple effects */
+  .btn-submit::before,
+  .form-submit::before,
+  .submit-button::before,
+  button[type="submit"]::before,
+  .hero-cta::before {
+    display: none !important;
+  }
+  
+  /* Disable avatar animations */
+  .testimonial-avatar:hover,
+  .user-avatar:hover,
+  .profile-image:hover {
+    transform: scale(1.05) !important;
+    animation: none !important;
+  }
+  
+  /* Disable form animations */
+  .form-group:focus-within {
+    transform: none !important;
+  }
+  
+  .form-input:focus,
+  .form-control:focus,
+  textarea:focus,
+  select:focus {
+    transform: none !important;
+  }
+  
+  /* Disable gallery overlay animations */
+  .overlay-icon,
+  .image-overlay .icon {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+  
+  .overlay-text,
+  .image-overlay .text {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  
+  /* Disable lightbox animations */
+  .lightbox-content {
+    transform: scale(1) !important;
+  }
+  
+  .lightbox-nav:hover,
+  .lightbox-close:hover {
+    transform: translateY(-50%) !important;
+  }
+  
+  .lightbox-close:hover {
+    transform: none !important;
+  }
+  
+  /* Disable ads slider animations */
+  .ad-card {
+    animation: none !important;
+  }
+  
+  .ads-section::before {
+    animation: none !important;
+  }
+  
+  /* Keep essential transitions for usability */
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    transition: color 0.15s ease,
+                background-color 0.15s ease,
+                border-color 0.15s ease !important;
+  }
+}
+
+/* ============================================
+   8. ADDITIONAL MICRO-INTERACTIONS
+   ============================================ */
+
+/* Ripple effect for buttons */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple-animation 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Checkbox and radio animations */
+input[type="checkbox"],
+input[type="radio"] {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  animation: checkbox-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkbox-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Focus ring animation */
+*:focus-visible {
+  outline: 3px solid var(--about-primary-light, rgba(206, 17, 38, 0.3));
+  outline-offset: 4px;
+  animation: focus-ring-pulse 1s ease-in-out;
+}
+
+@keyframes focus-ring-pulse {
+  0%, 100% {
+    outline-offset: 4px;
+  }
+  50% {
+    outline-offset: 6px;
+  }
+}
+
+/* Loading spinner animation */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spinner-rotate 0.8s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skeleton loading animation */
+.skeleton-loading {
+  background: linear-gradient(
+    90deg,
+    var(--about-card-border, #e5e7eb) 25%,
+    var(--about-card-bg, #f3f4f6) 50%,
+    var(--about-card-border, #e5e7eb) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Progress bar animation */
+.progress-bar {
+  animation: progress-fill 1s ease-out forwards;
+}
+
+@keyframes progress-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--progress-value, 100%);
+  }
+}
+
+/* Notification slide-in animation */
+.notification,
+.toast,
+.alert {
+  animation: slide-in-notification 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slide-in-notification {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   9. PERFORMANCE OPTIMIZATIONS
+   ============================================ */
+
+/* Contain layout shifts */
+.service-card,
+.advantage-item,
+.gallery-card,
+.testimonial-card {
+  contain: layout style paint;
+}
+
+/* Optimize repaints */
+.hero-floating-circle,
+.hero-floating-square,
+.floating-shape {
+  contain: layout style;
+  will-change: transform;
+}
+
+/* Remove will-change after animation */
+.animation-complete {
+  will-change: auto !important;
+}
+
+/* Optimize images */
+img {
+  content-visibility: auto;
+}
+
+/* ============================================
+   10. PRINT STYLES - DISABLE ANIMATIONS
+   ============================================ */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .hero-floating-circle,
+  .hero-floating-square,
+  .floating-shape,
+  .background-shape {
+    display: none !important;
+  }
+  
+  .service-card,
+  .advantage-item,
+  .gallery-card,
+  .testimonial-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   END OF COMPREHENSIVE ANIMATION SYSTEM
+   ============================================ */

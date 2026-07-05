@@ -1,0 +1,140 @@
+@model StudyInEgyptMVC.ViewModels.LoginViewModel
+@{
+    var isAdmin = (bool?)ViewData["AdminLogin"] == true;
+    ViewData["Title"] = isAdmin ? "Connexion Admin" : "Connexion";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Study In Egypt</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/space-auth.css" />
+</head>
+<body>
+
+<div class="space-auth-container">
+  <div class="stars" id="stars"></div>
+  
+  <div class="space-particle" style="top: 15%; left: 25%;"></div>
+  <div class="space-particle" style="top: 40%; right: 20%; animation-delay: 1.5s;"></div>
+  <div class="space-particle" style="bottom: 25%; left: 35%; animation-delay: 2.5s;"></div>
+  <div class="space-particle" style="top: 65%; right: 30%; animation-delay: 3.5s;"></div>
+  
+  <div class="space-planet" style="bottom: -100px; left: -100px;"></div>
+  
+  <div class="space-auth-card">
+    <div class="space-brand">
+      <div class="space-brand-icon">
+        <i class="bi bi-@(isAdmin ? "shield-lock-fill" : "box-arrow-in-right")"></i>
+      </div>
+      <h1 class="space-brand-title">@(isAdmin ? "Portail Admin" : "Bienvenue")</h1>
+      <p class="space-brand-subtitle">@(isAdmin ? "Accès Admin uniquement" : "Connectez-vous pour continuer votre voyage")</p>
+    </div>
+    
+    @if(ViewData.ModelState.ErrorCount > 0)
+    {
+      <div class="space-alert space-alert-error">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <div>
+          @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+        </div>
+      </div>
+    }
+
+    <form asp-action="@(isAdmin ? "AdminLogin" : "Login")" method="post">
+      <div class="space-form-group">
+        <label class="space-label">
+          <i class="bi bi-envelope-fill"></i>
+          Adresse Email
+        </label>
+        <input asp-for="Email" type="email" class="space-input" placeholder="email@example.com" required />
+      </div>
+      
+      <div class="space-form-group">
+        <label class="space-label">
+          <i class="bi bi-lock-fill"></i>
+          Mot de passe
+        </label>
+        <input asp-for="Password" type="password" class="space-input" placeholder="••••••••" required />
+      </div>
+      
+      <div class="space-row">
+        <label class="space-checkbox">
+          <input asp-for="RememberMe" type="checkbox" />
+          Se souvenir de moi
+        </label>
+        
+        @if (!isAdmin)
+        {
+          <a href="@Url.Action("ForgotPassword","Account")" class="space-forgot">Mot de passe oublié?</a>
+        }
+      </div>
+      
+      <button type="submit" class="space-btn">
+        <span>
+          <i class="bi bi-@(isAdmin ? "shield-check" : "rocket-takeoff") me-2"></i>
+          @(isAdmin ? "Connexion Admin" : "Connexion")
+        </span>
+      </button>
+    </form>
+    
+    @if (!isAdmin)
+    {
+      <div class="space-divider">
+        <span>ou</span>
+      </div>
+      
+      <div class="space-link">
+        <p style="color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">Vous n'avez pas de compte?</p>
+        <a href="@Url.Action("Register","Account")">
+          <i class="bi bi-person-plus-fill me-2"></i>
+          S'inscrire maintenant
+        </a>
+      </div>
+    }
+    
+    <div class="space-link">
+      <a href="@Url.Action("Index","Home")">
+        <i class="bi bi-house-fill me-2"></i>
+        Retour à l'accueil
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@4.0.0/dist/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 200; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  starsContainer.appendChild(star);
+}
+
+setInterval(() => {
+  const shootingStar = document.createElement('div');
+  shootingStar.className = 'shooting-star';
+  shootingStar.style.top = Math.random() * 50 + '%';
+  shootingStar.style.right = '0';
+  starsContainer.appendChild(shootingStar);
+  
+  setTimeout(() => {
+    shootingStar.remove();
+  }, 3000);
+}, 3000);
+</script>
+
+</body>
+</html>

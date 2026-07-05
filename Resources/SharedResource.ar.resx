@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Brand" xml:space="preserve"><value>رحّال</value></data>
+  <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="About" xml:space="preserve"><value>من نحن</value></data>
+  <data name="Contact" xml:space="preserve"><value>تواصل</value></data>
+  <data name="Services" xml:space="preserve"><value>الخدمات</value></data>
+  <data name="Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="AdminEmail" xml:space="preserve"><value>بريد الأدمن</value></data>
+  <data name="ToggleTheme" xml:space="preserve"><value>الليل/النهار</value></data>
+  <data name="UniversitiesRegistration" xml:space="preserve"><value>تسجيل الجامعات</value></data>
+  <data name="UniversitiesRegistrationDesc" xml:space="preserve"><value>قدّم لبرامج البكالوريوس في الجامعات المصرية.</value></data>
+  <data name="PostgradRegistration" xml:space="preserve"><value>تسجيل الدراسات العليا (ماجستير ودكتوراه)</value></data>
+  <data name="PostgradRegistrationDesc" xml:space="preserve"><value>قدّم لبرامج الماجستير والدكتوراه.</value></data>
+  <data name="StatsUsers" xml:space="preserve"><value>إجمالي المستخدمين</value></data>
+  <data name="StatsApplications" xml:space="preserve"><value>طلبات التقديم</value></data>
+  <data name="StatsTestimonials" xml:space="preserve"><value>التعليقات الإيجابية</value></data>
+  <data name="Testimonials" xml:space="preserve"><value>آراء المستخدمين</value></data>
+  <data name="NoTestimonials" xml:space="preserve"><value>لا توجد تعليقات بعد.</value></data>
+  <data name="FeatureQuality" xml:space="preserve"><value>تعليم ذو جودة</value></data>
+  <data name="FeatureQualityDesc" xml:space="preserve"><value>جامعات رائدة وبرامج معتمدة.</value></data>
+  <data name="FeaturePartners" xml:space="preserve"><value>جامعات شريكة</value></data>
+  <data name="FeaturePartnersDesc" xml:space="preserve"><value>شبكة واسعة في مصر.</value></data>
+  <data name="FeatureSupport" xml:space="preserve"><value>دعم التقديم</value></data>
+  <data name="FeatureFollowUp" xml:space="preserve"><value>متابعة آمنة</value></data>
+  <data name="AdminPanel" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Statistics" xml:space="preserve"><value>الإحصائيات</value></data>
+  <data name="FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Phone" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="UserType" xml:space="preserve"><value>نوع المستخدم</value></data>
+  <data name="University" xml:space="preserve"><value>طالب جامعة</value></data>
+  <data name="PostGraduate" xml:space="preserve"><value>طالب دراسات عليا</value></data>
+  <data name="Message" xml:space="preserve"><value>الرسالة</value></data>
+  <data name="Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>تذكرني</value></data>
+  <data name="AdminLoginTitle" xml:space="preserve"><value>تسجيل دخول الأدمن</value></data>
+  <data name="AdminLoginBtn" xml:space="preserve"><value>دخول كأدمن</value></data>
+  <data name="Service1Title" xml:space="preserve"><value>إرشاد البرامج</value></data>
+  <data name="Service1Desc" xml:space="preserve"><value>نرشدك لأفضل البرامج في الجامعات المصرية.</value></data>
+  <data name="Service2Title" xml:space="preserve"><value>دعم التقديم</value></data>
+  <data name="Service2Desc" xml:space="preserve"><value>مساعدة في إكمال الطلبات والمستندات.</value></data>
+  <data name="Service3Title" xml:space="preserve"><value>متابعة</value></data>
+  <data name="Service3Desc" xml:space="preserve"><value>تابع حالة طلبك بأمان.</value></data>
+  <data name="Universities" xml:space="preserve"><value>الجامعات</value></data>
+  <data name="AdmissionsProcess" xml:space="preserve"><value>خطوات التقديم</value></data>
+  <data name="Users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="Applications" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="WelcomeTitle" xml:space="preserve"><value>مرحبًا بكم</value></data>
+  <data name="FeatureSupportDesc" xml:space="preserve"><value>دعم متكامل للطلاب</value></data>
+  <data name="FeatureFollowUpDesc" xml:space="preserve"><value>ومتابعة مستمرة</value></data>
+  <data name="ContactUs" xml:space="preserve"><value>اتصل بنا</value></data>
+  <data name="Address" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Ibrahim" xml:space="preserve"><value>د. إبراهيم</value></data>
+  <data name="AbuElNaga" xml:space="preserve"><value>أبو النجا</value></data>
+  <data name="NasrCity" xml:space="preserve"><value>مدينة نصر</value></data>
+  <data name="Cairo" xml:space="preserve"><value>القاهرة</value></data>
+  <data name="Hotline" xml:space="preserve"><value>الخط الساخن</value></data>
+  <data name="Fax" xml:space="preserve"><value>فاكس</value></data>
+  <data name="AboutBlurb" xml:space="preserve"><value>ادرس في مصر: بوابتك للجامعات المصرية، نسهّل رحلتك التعليمية خطوة بخطوة.</value></data>
+  <data name="QuickLinks" xml:space="preserve"><value>روابط سريعة</value></data>
+  <data name="Programs" xml:space="preserve"><value>البرامج الدراسية</value></data>
+  <data name="AboutPage" xml:space="preserve"><value>عنّا</value></data>
+  <data name="AboutNotFound" xml:space="preserve"><value>لم يتم إعداد صفحة "من نحن" بعد. يمكنك إضافتها من لوحة التحكم (الصفحات) بالـ slug = about.</value></data>
+  <data name="Gallery" xml:space="preserve"><value>معرض الصور</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>معرض الصور</value></data>
+  <data name="GallerySubtitle" xml:space="preserve"><value>استكشف لحظات مميزة من رحلة الطلاب في مصر</value></data>
+  <data name="GalleryEmpty" xml:space="preserve"><value>لا توجد صور بعد</value></data>
+  <data name="GalleryEmptyDescription" xml:space="preserve"><value>سيتم إضافة صور قريباً لعرض أجمل اللحظات والذكريات</value></data>
+  <data name="GalleryViewImage" xml:space="preserve"><value>عرض الصورة</value></data>
+  <data name="GalleryPreviousImage" xml:space="preserve"><value>الصورة السابقة</value></data>
+  <data name="GalleryNextImage" xml:space="preserve"><value>الصورة التالية</value></data>
+  <data name="GalleryCloseModal" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="NoImages" xml:space="preserve"><value>لا توجد صور حالياً.</value></data>
+  <data name="TestimonialsTitle" xml:space="preserve"><value>آراء المستخدمين</value></data>
+  <data name="TestimonialsEmpty" xml:space="preserve"><value>لا توجد تعليقات بعد</value></data>
+  <data name="TestimonialsLoginRequired" xml:space="preserve"><value>يرجى تسجيل الدخول لإضافة تعليق</value></data>
+  <data name="AddTestimonial" xml:space="preserve"><value>أضف تعليقك</value></data>
+  <data name="Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Comment" xml:space="preserve"><value>التعليق</value></data>
+  <data name="Submit" xml:space="preserve"><value>إرسال</value></data>
+  <data name="LanguageArabic" xml:space="preserve"><value>العربية</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="LanguageFrench" xml:space="preserve"><value>الفرنسية</value></data>
+  <data name="FeaturedAds" xml:space="preserve"><value>عروض وشراكات مميزة</value></data>
+  <data name="HeroTitle" xml:space="preserve"><value>اكتشف أفضل الجامعات المصرية</value></data>
+  <data name="HeroSubtitle1" xml:space="preserve"><value>نوفر لك تجربة تعليمية متميزة من خلال الجامعات الرائدة في مصر</value></data>
+  <data name="HeroSubtitle2" xml:space="preserve"><value>وإرشادات متخصصة. رحلتك نحو التعليم المثالي تبدأ هنا.</value></data>
+  <data name="UniversityStudent" xml:space="preserve"><value>طالب جامعي</value></data>
+  <data name="UniversityStudentDesc" xml:space="preserve"><value>سجل الآن كطالب وابدأ رحلتك التعليمية</value></data>
+  <data name="PostgraduateStudent" xml:space="preserve"><value>دراسات عليا</value></data>
+  <data name="PostgraduateStudentDesc" xml:space="preserve"><value>انضم لبرامج الماجستير والدكتوراه</value></data>
+  <data name="ScrollDown" xml:space="preserve"><value>مرر للأسفل</value></data>
+  <data name="FeaturedUniversities" xml:space="preserve"><value>الجامعات المميزة</value></data>
+  <data name="ExploreTopUniversities" xml:space="preserve"><value>استكشف أفضل الجامعات المصرية</value></data>
+  <data name="AccreditedUniversities" xml:space="preserve"><value>جامعات معتمدة دولياً تقدم أفضل البرامج التعليمية</value></data>
+  <data name="Reviews" xml:space="preserve"><value>التقييمات</value></data>
+  <data name="WhatStudentsSay" xml:space="preserve"><value>ماذا يقول طلابنا</value></data>
+  <data name="RealExperiences" xml:space="preserve"><value>تجارب حقيقية من طلاب نجحوا في تحقيق أحلامهم</value></data>
+  <data name="NoReviewsYet" xml:space="preserve"><value>لا توجد تقييمات بعد</value></data>
+  <data name="BeFirstToReview" xml:space="preserve"><value>كن أول من يشارك تجربته</value></data>
+  <data name="InternationalStudent" xml:space="preserve"><value>طالب دولي</value></data>
+  <data name="ActiveUser" xml:space="preserve"><value>مستخدم نشط</value></data>
+  <data name="ApplicationSubmitted" xml:space="preserve"><value>طلب مقدم</value></data>
+  <data name="OurSuccessNumbers" xml:space="preserve"><value>أرقام تعكس نجاحنا</value></data>
+  <data name="ProudOfAchievements" xml:space="preserve"><value>نفخر بما حققناه معاً</value></data>
+  <data name="Comments" xml:space="preserve"><value>التعليقات</value></data>
+  <data name="NoCommentsYet" xml:space="preserve"><value>لا توجد تعليقات بعد</value></data>
+  <data name="AddComment" xml:space="preserve"><value>أضف تعليق</value></data>
+  <data name="PleaseLoginToComment" xml:space="preserve"><value>من فضلك قم بتسجيل الدخول لإضافة تعليق.</value></data>
+  <data name="Rating" xml:space="preserve"><value>التقييم</value></data>
+  <data name="SelectCountry" xml:space="preserve"><value>اختر الدولة</value></data>
+  <data name="PhoneNumber" xml:space="preserve"><value>رقم الهاتف</value></data>
+  <data name="ChooseCountryHint" xml:space="preserve"><value>اختر الدولة أولاً ثم أدخل الرقم بدون صفر البداية</value></data>
+  <data name="Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="EgyptianUniversities" xml:space="preserve"><value>الجامعات المصرية</value></data>
+  <data name="LeadingEgyptianUniversities" xml:space="preserve"><value>الجامعات المصرية الرائدة</value></data>
+  <data name="DiscoverBestEgyptianUniversities" xml:space="preserve"><value>اكتشف أفضل الجامعات المصرية وبرامجها الأكاديمية المتميزة</value></data>
+  <data name="AllUniversities" xml:space="preserve"><value>جميع الجامعات</value></data>
+  <data name="AllEgyptianUniversities" xml:space="preserve"><value>جميع الجامعات المصرية</value></data>
+  <data name="AdmissionRequestTitle" xml:space="preserve"><value>طلب التقديم</value></data>
+  <data name="AdmissionRequestSubtitle" xml:space="preserve"><value>املأ النموذج لبدء رحلتك التعليمية</value></data>
+  <data name="PersonalInformation" xml:space="preserve"><value>المعلومات الشخصية</value></data>
+  <data name="FullNamePlaceholder" xml:space="preserve"><value>أدخل اسمك الكامل</value></data>
+  <data name="EmailPlaceholder" xml:space="preserve"><value>بريدك.الإلكتروني@example.com</value></data>
+  <data name="PassportNumber" xml:space="preserve"><value>رقم جواز السفر</value></data>
+  <data name="PassportNumberPlaceholder" xml:space="preserve"><value>أدخل رقم جواز السفر</value></data>
+  <data name="AcademicInformation" xml:space="preserve"><value>المعلومات الأكاديمية</value></data>
+  <data name="Gender" xml:space="preserve"><value>الجنس</value></data>
+  <data name="Male" xml:space="preserve"><value>ذكر</value></data>
+  <data name="Female" xml:space="preserve"><value>أنثى</value></data>
+  <data name="StudyLevel" xml:space="preserve"><value>المستوى الدراسي</value></data>
+  <data name="Undergraduate" xml:space="preserve"><value>طالب جامعي</value></data>
+  <data name="AdditionalMessage" xml:space="preserve"><value>رسالة إضافية</value></data>
+  <data name="MessageOptional" xml:space="preserve"><value>الرسالة (اختياري)</value></data>
+  <data name="MessagePlaceholder" xml:space="preserve"><value>أخبرنا المزيد عن أهدافك التعليمية...</value></data>
+  <data name="SubmitRequest" xml:space="preserve"><value>إرسال الطلب</value></data>
+  <data name="Required" xml:space="preserve"><value>*</value></data>
+
+  <!-- Admin Request Restriction Resources -->
+  <data name="AdminCannotCreateRequests" xml:space="preserve"><value>كمدير للنظام، لا يمكنك إنشاء طلبات القبول. هذه الوظيفة مخصصة للطلاب فقط.</value></data>
+  <data name="AccessRestricted" xml:space="preserve"><value>الوصول مقيد</value></data>
+  <data name="AdminRoleExplanation" xml:space="preserve"><value>دورك كمدير يسمح لك بإدارة النظام ولكن ليس بإنشاء طلبات الطلاب.</value></data>
+  <data name="GoToAdminDashboard" xml:space="preserve"><value>الذهاب إلى لوحة الإدارة</value></data>
+</root>

@@ -1,0 +1,598 @@
+@model (string UserName, bool IsFirstTime, string? AvatarUrl)
+
+<!-- خطوط عربية محسنة -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&family=Almarai:wght@300;400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/space-auth.css" />
+
+<div id="welcomeScreen" class="space-auth-container welcome-variant active">
+  <!-- نجوم متحركة -->
+  <div class="stars" id="stars"></div>
+  
+  <!-- جزيئات فضائية -->
+  <div class="space-particle" style="top: 10%; left: 20%;"></div>
+  <div class="space-particle" style="top: 30%; right: 15%; animation-delay: 1s;"></div>
+  <div class="space-particle" style="bottom: 20%; left: 30%; animation-delay: 2s;"></div>
+  <div class="space-particle" style="top: 60%; right: 25%; animation-delay: 3s;"></div>
+  
+  <!-- كوكب -->
+  <div class="space-planet" style="top: -100px; right: -100px;"></div>
+  
+  <!-- بطاقة الترحيب -->
+  <div class="space-auth-card welcome-card">
+    <!-- قسم الصورة الرمزية -->
+    <div class="welcome-avatar">
+      @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+      {
+        <img src="@Model.AvatarUrl" alt="صورة المستخدم" class="avatar-img" />
+      }
+      else
+      {
+        <div class="avatar-placeholder">
+          <i class="bi bi-person-circle"></i>
+        </div>
+      }
+      <div class="avatar-glow"></div>
+    </div>
+    
+    <!-- نص الترحيب -->
+    <div class="welcome-text-elite" dir="rtl">
+      <h1 class="welcome-title-elite" dir="rtl">
+        @if (Model.IsFirstTime)
+        {
+          <span dir="rtl">أهلا بك</span>
+        }
+        else
+        {
+          <span dir="rtl">مرحبا بعودتك</span>
+        }
+      </h1>
+      
+      <h2 class="welcome-name-elite" id="userName" dir="rtl">@Model.UserName</h2>
+      
+      <p class="welcome-subtitle-elite" dir="rtl">
+        @if (Model.IsFirstTime)
+        {
+          <span id="subtitleText" dir="rtl">نحن سعداء لانضمامك إلينا </span>
+        }
+        else
+        {
+          <span id="subtitleText" dir="rtl">لنكمل رحلتك معنا 🚀</span>
+        }
+      </p>
+    </div>
+    
+    <!-- شريط التقدم -->
+    <div class="welcome-progress">
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="progress-text" id="progressText">جاري التحميل...</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.welcome-variant {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.welcome-variant.active {
+  opacity: 1;
+}
+
+.welcome-card {
+  max-width: 520px !important;
+  padding: 3rem 2.5rem !important;
+  text-align: center;
+  background: rgba(10, 10, 30, 0.85) !important;
+  border: 2px solid rgba(206, 17, 38, 0.3);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(206, 17, 38, 0.2),
+    inset 0 0 60px rgba(206, 17, 38, 0.05);
+  backdrop-filter: blur(30px);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(206, 17, 38, 0.15), transparent 70%);
+  animation: card-glow-rotate 10s linear infinite;
+  pointer-events: none;
+}
+
+@@keyframes card-glow-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.welcome-avatar {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 2rem;
+}
+
+.welcome-avatar .avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ce1126;
+  box-shadow: 
+    0 8px 24px rgba(206, 17, 38, 0.4),
+    0 0 30px rgba(206, 17, 38, 0.3);
+  animation: avatar-glow-pulse 3s ease-in-out infinite;
+}
+
+.welcome-avatar .avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  color: #ce1126;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(206, 17, 38, 0.1), rgba(102, 126, 234, 0.1));
+  border: 3px solid #ce1126;
+  box-shadow: 
+    0 8px 24px rgba(206, 17, 38, 0.4),
+    0 0 30px rgba(206, 17, 38, 0.3);
+  animation: avatar-glow-pulse 3s ease-in-out infinite;
+}
+
+@@keyframes avatar-glow-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 8px 24px rgba(206, 17, 38, 0.4),
+      0 0 30px rgba(206, 17, 38, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 12px 36px rgba(206, 17, 38, 0.6),
+      0 0 50px rgba(206, 17, 38, 0.5),
+      0 0 80px rgba(206, 17, 38, 0.3);
+  }
+}
+
+.welcome-avatar .avatar-glow {
+  position: absolute;
+  inset: -15px;
+  background: radial-gradient(circle, rgba(206, 17, 38, 0.4), transparent 70%);
+  border-radius: 50%;
+  animation: glow-spin 8s linear infinite;
+  z-index: -1;
+}
+
+@@keyframes glow-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.welcome-text-elite {
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-title-elite {
+  font-family: 'Cairo', 'Tajawal', 'Almarai', 'Segoe UI Arabic', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(90deg, #ce1126, #ff6b6b, #667eea, #ce1126);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin: 0 0 1.5rem;
+  line-height: 1.3;
+  animation: title-shimmer 4s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(206, 17, 38, 0.5);
+  letter-spacing: 0;
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: center;
+  font-feature-settings: 'liga' on, 'calt' on, 'kern' on;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: contextual;
+}
+
+@@keyframes title-shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+}
+
+.welcome-name-elite {
+  font-family: 'Tajawal', 'Cairo', 'Almarai', 'Segoe UI Arabic', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 1.25rem;
+  line-height: 1.4;
+  position: relative;
+  display: inline-block;
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: center;
+  font-feature-settings: 'liga' on, 'calt' on, 'kern' on;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0;
+}
+
+.welcome-name-elite::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 4px;
+  color: #ce1126;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.welcome-name-elite .name-char {
+  display: inline-block;
+  opacity: 0;
+  animation: word-appear 0.6s ease forwards;
+  text-shadow: 0 0 20px currentColor;
+  transform: translateY(20px) scale(0.8);
+  filter: blur(8px);
+}
+
+@@keyframes word-appear {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8) rotateX(90deg);
+    filter: blur(8px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(5px) scale(1.05) rotateX(45deg);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+.welcome-subtitle-elite {
+  font-family: 'Tajawal', 'Cairo', 'Almarai', 'Segoe UI Arabic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.6;
+  position: relative;
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: center;
+  font-feature-settings: 'liga' on, 'calt' on, 'kern' on;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0;
+}
+
+.welcome-subtitle-elite .sub-char {
+  display: inline-block;
+  opacity: 0;
+  animation: subtitle-word-appear 0.8s ease forwards;
+  transform: translateX(30px);
+  filter: blur(6px);
+}
+
+@@keyframes subtitle-word-appear {
+  0% {
+    opacity: 0;
+    transform: translateX(30px) scale(0.9);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 0.8;
+    transform: translateX(-5px) scale(1.02);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.welcome-progress {
+  margin-top: 2rem;
+  animation: progress-show 1s ease-out 0.9s both;
+}
+
+@@keyframes progress-show {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ce1126, #ff6b6b, #667eea, #ce1126);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 0 20px rgba(206, 17, 38, 0.6),
+    0 0 40px rgba(206, 17, 38, 0.4);
+  animation: progress-glow 2s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: progress-shine 1.5s ease-in-out infinite;
+}
+
+@@keyframes progress-glow {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+}
+
+@@keyframes progress-shine {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.progress-text {
+  font-family: 'Tajawal', 'Cairo', 'Almarai', 'Segoe UI Arabic', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  font-weight: 500;
+  text-shadow: 0 0 10px rgba(206, 17, 38, 0.5);
+  animation: text-glow 2s ease-in-out infinite;
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: center;
+  font-feature-settings: 'liga' on, 'calt' on, 'kern' on;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0;
+}
+
+@@keyframes text-glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(206, 17, 38, 0.5); }
+  50% { text-shadow: 0 0 20px rgba(206, 17, 38, 0.8); }
+}
+
+/* إضافات لدعم النص العربي */
+.welcome-text-elite * {
+  font-feature-settings: 'liga' on, 'calt' on, 'kern' on;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0 !important;
+}
+
+.welcome-text-elite h1,
+.welcome-text-elite h2,
+.welcome-text-elite p {
+  direction: rtl;
+  unicode-bidi: embed;
+  text-align: center;
+}
+
+/* تحسين عرض النص العربي في الرسوم المتحركة */
+.name-char,
+.sub-char {
+  display: inline-block !important;
+  direction: rtl;
+  unicode-bidi: embed;
+  font-feature-settings: 'liga' on, 'calt' on, 'kern' on;
+  text-rendering: optimizeLegibility;
+  font-variant-ligatures: contextual;
+  letter-spacing: 0 !important;
+  position: relative;
+}
+
+/* تأثيرات إضافية للرسوم المتحركة */
+.name-char::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(206, 17, 38, 0.3), rgba(102, 126, 234, 0.3));
+  opacity: 0;
+  border-radius: 4px;
+  animation: char-glow 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@@keyframes char-glow {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.1); }
+}
+
+.sub-char {
+  position: relative;
+  overflow: hidden;
+}
+
+.sub-char::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: word-shine 3s ease-in-out infinite;
+}
+
+@@keyframes word-shine {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const welcomeScreen = document.getElementById('welcomeScreen');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  const userName = document.getElementById('userName');
+  const subtitleText = document.querySelector('.welcome-subtitle-elite span');
+  
+  const starsContainer = document.getElementById('stars');
+  if (starsContainer) {
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      starsContainer.appendChild(star);
+    }
+  }
+  
+  if (userName) {
+    const nameText = userName.textContent.trim();
+    userName.textContent = '';
+    userName.style.opacity = '1';
+    
+    // تقسيم النص إلى كلمات للحفاظ على تماسك الحروف العربية
+    const words = nameText.split(' ');
+    let wordIndex = 0;
+    
+    function typeWord() {
+      if (wordIndex < words.length) {
+        const span = document.createElement('span');
+        span.className = 'name-char';
+        span.textContent = words[wordIndex];
+        span.style.animationDelay = (wordIndex * 0.1) + 's';
+        span.style.direction = 'rtl';
+        span.style.unicodeBidi = 'embed';
+        span.style.fontFeatureSettings = '"liga" on, "calt" on, "kern" on';
+        span.style.textRendering = 'optimizeLegibility';
+        span.style.fontVariantLigatures = 'contextual';
+        span.style.marginLeft = wordIndex > 0 ? '0.3em' : '0';
+        userName.appendChild(span);
+        
+        // إضافة مسافة بين الكلمات إذا لم تكن الكلمة الأخيرة
+        if (wordIndex < words.length - 1) {
+          const space = document.createTextNode(' ');
+          userName.appendChild(space);
+        }
+        
+        wordIndex++;
+        setTimeout(typeWord, 200);
+      }
+    }
+    
+    setTimeout(typeWord, 800);
+  }
+  
+  if (subtitleText) {
+    const text = subtitleText.textContent.trim();
+    subtitleText.textContent = '';
+    
+    // تقسيم النص إلى كلمات للحفاظ على تماسك الحروف العربية مع رسوم متحركة احترافية
+    const words = text.split(' ');
+    let wordIndex = 0;
+    
+    function typeSubtitleWord() {
+      if (wordIndex < words.length) {
+        const span = document.createElement('span');
+        span.className = 'sub-char';
+        span.textContent = words[wordIndex];
+        span.style.animationDelay = (wordIndex * 0.05) + 's';
+        span.style.direction = 'rtl';
+        span.style.unicodeBidi = 'embed';
+        span.style.fontFeatureSettings = '"liga" on, "calt" on, "kern" on';
+        span.style.textRendering = 'optimizeLegibility';
+        span.style.fontVariantLigatures = 'contextual';
+        span.style.marginLeft = wordIndex > 0 ? '0.25em' : '0';
+        subtitleText.appendChild(span);
+        
+        // إضافة مسافة بين الكلمات إذا لم تكن الكلمة الأخيرة
+        if (wordIndex < words.length - 1) {
+          const space = document.createTextNode(' ');
+          subtitleText.appendChild(space);
+        }
+        
+        wordIndex++;
+        setTimeout(typeSubtitleWord, 150);
+      }
+    }
+    
+    setTimeout(typeSubtitleWord, 2500);
+  }
+  
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.random() * 6 + 3;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      
+      progressText.textContent = 'اكتمل ✓';
+      progressText.style.color = '#00ff88';
+      
+      setTimeout(() => {
+        welcomeScreen.style.opacity = '0';
+        setTimeout(() => {
+          welcomeScreen.remove();
+        }, 1000);
+      }, 1200);
+    }
+    progressBar.style.width = progress + '%';
+    
+    if (progress < 30) {
+      progressText.textContent = 'جاري التهيئة...';
+    } else if (progress < 60) {
+      progressText.textContent = 'جاري التحميل...';
+    } else if (progress < 90) {
+      progressText.textContent = 'جاري الإعداد...';
+    } else if (progress < 100) {
+      progressText.textContent = 'تقريباً انتهى...';
+    }
+  }, 250);
+});
+</script>

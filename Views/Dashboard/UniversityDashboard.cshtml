@@ -1,0 +1,18 @@
+@model IEnumerable<StudyInEgyptMVC.Models.ApplicationForm>
+<h2>University Dashboard</h2>
+<table class="table">
+<thead><tr><th>#</th><th>Name</th><th>Email</th><th>Program</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>
+@foreach(var a in Model)
+{
+    <tr>
+        <td>@a.Id</td>
+        <td>@a.StudentName</td>
+        <td>@a.Email</td>
+        <td>@a.Program</td>
+        <td>@a.Status</td>
+        <td>@a.CreatedAt.ToLocalTime()</td>
+    </tr>
+}
+</tbody>
+</table>

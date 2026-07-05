@@ -1,0 +1,1041 @@
+/* ===== LIQUID GLASS DESIGN SYSTEM ===== */
+/* Core utilities for creating liquid glass effects */
+
+/* ===== CSS CUSTOM PROPERTIES FOR GLASS EFFECTS ===== */
+:root {
+  /* Egyptian Flag Color Palette Integration */
+  --egyptian-red: #DC143C;
+  --egyptian-white: #FFFFFF;
+  --egyptian-black: #000000;
+  --egyptian-red-light: rgba(220, 20, 60, 0.1);
+  --egyptian-red-medium: rgba(220, 20, 60, 0.3);
+  --egyptian-red-strong: rgba(220, 20, 60, 0.6);
+  
+  /* Glass Blur Levels - Responsive Scaling */
+  --glass-blur-light: blur(8px);
+  --glass-blur-medium: blur(16px);
+  --glass-blur-heavy: blur(24px);
+  --glass-blur-mobile: blur(6px);
+  --glass-blur-tablet: blur(12px);
+  --glass-blur-desktop: blur(20px);
+  
+  /* Glass Opacity Levels - Responsive Scaling */
+  --glass-opacity-subtle: 0.1;
+  --glass-opacity-medium: 0.2;
+  --glass-opacity-strong: 0.3;
+  --glass-opacity-mobile: 0.15;
+  --glass-opacity-tablet: 0.25;
+  --glass-opacity-desktop: 0.35;
+  
+  /* Glass Background Colors - Light Mode with Egyptian Palette */
+  --glass-bg-primary: rgba(255, 255, 255, 0.35);
+  --glass-bg-secondary: rgba(248, 249, 250, 0.4);
+  --glass-bg-accent: var(--egyptian-red-light);
+  --glass-bg-accent-medium: var(--egyptian-red-medium);
+  --glass-bg-neutral: rgba(233, 236, 239, 0.3);
+  --glass-bg-egyptian-white: rgba(255, 255, 255, 0.3);
+  
+  /* Enhanced Light Mode Text Colors for Better Contrast */
+  --glass-text-primary: rgba(33, 37, 41, 0.95);
+  --glass-text-secondary: rgba(73, 80, 87, 0.9);
+  --glass-text-accent: rgba(220, 20, 60, 0.9);
+  --glass-text-muted: rgba(108, 117, 125, 0.8);
+  
+  /* Timing and Easing Custom Properties for Consistent Animations */
+  --glass-timing-fast: 0.2s;
+  --glass-timing-medium: 0.3s;
+  --glass-timing-slow: 0.4s;
+  --glass-timing-extra-slow: 0.6s;
+  
+  --glass-easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --glass-easing-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --glass-easing-ios: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --glass-easing-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* Responsive Scaling Variables */
+  --glass-scale-mobile: 0.9;
+  --glass-scale-tablet: 0.95;
+  --glass-scale-desktop: 1.0;
+  --glass-border-radius-mobile: 12px;
+  --glass-border-radius-tablet: 16px;
+  --glass-border-radius-desktop: 20px;
+  
+  /* Glass Border Colors - Enhanced for Light Mode */
+  --glass-border-light: rgba(255, 255, 255, 0.4);
+  --glass-border-medium: rgba(220, 20, 60, 0.15);
+  --glass-border-dark: rgba(33, 37, 41, 0.1);
+  --glass-border-accent: rgba(220, 20, 60, 0.3);
+  
+  /* Glass Shadow Effects - Enhanced for Light Mode */
+  --glass-shadow-light: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --glass-shadow-medium: 0 16px 48px rgba(0, 0, 0, 0.18);
+  --glass-shadow-heavy: 0 24px 64px rgba(0, 0, 0, 0.25);
+  --glass-shadow-colored: 0 12px 40px rgba(220, 20, 60, 0.15);
+  
+  /* Glass Highlight Effects */
+  --glass-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 100%);
+  --glass-highlight-accent: linear-gradient(135deg, rgba(220, 20, 60, 0.3) 0%, rgba(220, 20, 60, 0.1) 50%, transparent 100%);
+  
+  /* Dynamic Lighting System Variables */
+  --glass-glow-primary: 0 0 20px rgba(255, 255, 255, 0.3);
+  --glass-glow-accent: 0 0 30px rgba(220, 20, 60, 0.4);
+  --glass-glow-interactive: 0 0 40px rgba(220, 20, 60, 0.6);
+  
+  /* Multi-layered Shadow System */
+  --glass-shadow-depth-1: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --glass-shadow-depth-2: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --glass-shadow-depth-3: 0 16px 48px rgba(0, 0, 0, 0.16);
+  --glass-shadow-depth-4: 0 24px 64px rgba(0, 0, 0, 0.20);
+  
+  /* Gradient Overlays for Glass Surfaces */
+  --glass-gradient-light: linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0.02) 100%);
+  --glass-gradient-accent: linear-gradient(145deg, rgba(220, 20, 60, 0.15) 0%, rgba(220, 20, 60, 0.05) 50%, transparent 100%);
+  --glass-gradient-interactive: linear-gradient(145deg, rgba(255, 255, 255, 0.3) 0%, rgba(220, 20, 60, 0.1) 50%, rgba(0, 0, 0, 0.05) 100%);
+}
+
+/* ===== DARK MODE GLASS VARIABLES ===== */
+[data-bs-theme="dark"], [data-theme="dark"] {
+  /* Glass Background Colors - Dark Mode with Egyptian Palette */
+  --glass-bg-primary: rgba(45, 55, 72, 0.4);
+  --glass-bg-secondary: rgba(26, 32, 44, 0.45);
+  --glass-bg-accent: var(--egyptian-red-medium);
+  --glass-bg-accent-medium: var(--egyptian-red-strong);
+  --glass-bg-neutral: rgba(74, 85, 104, 0.35);
+  --glass-bg-egyptian-white: rgba(255, 255, 255, 0.15);
+  
+  /* Enhanced Dark Mode Text Colors for Better Contrast */
+  --glass-text-primary: rgba(255, 255, 255, 0.95);
+  --glass-text-secondary: rgba(226, 232, 240, 0.9);
+  --glass-text-accent: rgba(248, 113, 113, 0.95);
+  --glass-text-muted: rgba(160, 174, 192, 0.8);
+  
+  /* Enhanced Egyptian Red for Dark Mode */
+  --egyptian-red-light: rgba(220, 20, 60, 0.2);
+  --egyptian-red-medium: rgba(220, 20, 60, 0.4);
+  --egyptian-red-strong: rgba(220, 20, 60, 0.7);
+  
+  /* Glass Border Colors - Dark Mode Enhanced */
+  --glass-border-light: rgba(255, 255, 255, 0.2);
+  --glass-border-medium: rgba(248, 113, 113, 0.25);
+  --glass-border-dark: rgba(255, 255, 255, 0.08);
+  --glass-border-accent: rgba(248, 113, 113, 0.4);
+  
+  /* Glass Shadow Effects - Dark Mode Enhanced */
+  --glass-shadow-light: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-shadow-medium: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --glass-shadow-heavy: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --glass-shadow-colored: 0 12px 40px rgba(248, 113, 113, 0.2);
+  
+  /* Glass Highlight Effects - Dark Mode */
+  --glass-highlight: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+  --glass-highlight-accent: linear-gradient(135deg, rgba(220, 20, 60, 0.4) 0%, rgba(220, 20, 60, 0.15) 50%, transparent 100%);
+  
+  /* Dynamic Lighting System Variables - Dark Mode */
+  --glass-glow-primary: 0 0 25px rgba(255, 255, 255, 0.2);
+  --glass-glow-accent: 0 0 35px rgba(220, 20, 60, 0.5);
+  --glass-glow-interactive: 0 0 50px rgba(220, 20, 60, 0.7);
+  
+  /* Multi-layered Shadow System - Dark Mode */
+  --glass-shadow-depth-1: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --glass-shadow-depth-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --glass-shadow-depth-3: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --glass-shadow-depth-4: 0 24px 64px rgba(0, 0, 0, 0.7);
+  
+  /* Gradient Overlays for Glass Surfaces - Dark Mode */
+  --glass-gradient-light: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(0, 0, 0, 0.1) 100%);
+  --glass-gradient-accent: linear-gradient(145deg, rgba(220, 20, 60, 0.2) 0%, rgba(220, 20, 60, 0.08) 50%, transparent 100%);
+  --glass-gradient-interactive: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(220, 20, 60, 0.15) 50%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+/* ===== CORE GLASS EFFECT UTILITIES ===== */
+
+/* Primary glass morphism class - iOS-style liquid glass effect */
+.glass-morphism {
+  position: relative;
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow-light);
+  overflow: hidden;
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-morphism {
+    backdrop-filter: var(--glass-blur-medium) saturate(180%);
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(180%);
+  }
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.85);
+  }
+  
+  [data-bs-theme="dark"] .glass-morphism,
+  [data-theme="dark"] .glass-morphism {
+    background: rgba(45, 55, 72, 0.85);
+  }
+}
+
+/* Base glass effect class */
+.glass-base {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow-light);
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Glass effect with backdrop filter support detection */
+.glass-light {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow-light);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-light {
+    backdrop-filter: var(--glass-blur-light);
+    -webkit-backdrop-filter: var(--glass-blur-light);
+  }
+}
+
+.glass-medium {
+  background: var(--glass-bg-secondary);
+  border: 1px solid var(--glass-border-medium);
+  box-shadow: var(--glass-shadow-medium);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-medium {
+    backdrop-filter: var(--glass-blur-medium);
+    -webkit-backdrop-filter: var(--glass-blur-medium);
+  }
+}
+
+.glass-heavy {
+  background: var(--glass-bg-neutral);
+  border: 1px solid var(--glass-border-dark);
+  box-shadow: var(--glass-shadow-heavy);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-heavy {
+    backdrop-filter: var(--glass-blur-heavy);
+    -webkit-backdrop-filter: var(--glass-blur-heavy);
+  }
+}
+
+/* Glass with accent tint */
+.glass-tinted {
+  background: var(--glass-bg-accent);
+  border: 1px solid rgba(220, 20, 60, 0.3);
+  box-shadow: 0 8px 32px rgba(220, 20, 60, 0.2);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-tinted {
+    backdrop-filter: var(--glass-blur-medium);
+    -webkit-backdrop-filter: var(--glass-blur-medium);
+  }
+}
+
+/* ===== GLASS MORPHISM VARIANTS FOR COMPONENTS ===== */
+
+/* Glass morphism for cards */
+.glass-morphism-card {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow-medium);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--glass-timing-slow) var(--glass-easing-bounce);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-morphism-card {
+    backdrop-filter: var(--glass-blur-light) saturate(180%);
+    -webkit-backdrop-filter: var(--glass-blur-light) saturate(180%);
+  }
+}
+
+/* Glass morphism for overlays */
+.glass-morphism-overlay {
+  background: var(--glass-bg-secondary);
+  border: 1px solid var(--glass-border-medium);
+  border-radius: 12px;
+  box-shadow: var(--glass-shadow-heavy);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-morphism-overlay {
+    backdrop-filter: var(--glass-blur-heavy) saturate(200%);
+    -webkit-backdrop-filter: var(--glass-blur-heavy) saturate(200%);
+  }
+}
+
+/* Glass morphism for forms */
+.glass-morphism-form {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow-medium);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-morphism-form {
+    backdrop-filter: var(--glass-blur-medium) saturate(150%);
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(150%);
+  }
+}
+
+/* Glass morphism for navigation */
+.glass-morphism-nav {
+  background: var(--glass-bg-secondary);
+  border-bottom: 1px solid var(--glass-border-light);
+  box-shadow: var(--glass-shadow-light);
+  position: relative;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-morphism-nav {
+    backdrop-filter: var(--glass-blur-heavy) saturate(180%);
+    -webkit-backdrop-filter: var(--glass-blur-heavy) saturate(180%);
+  }
+}
+
+/* Fallbacks for component variants */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-morphism-card {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  
+  .glass-morphism-overlay {
+    background: rgba(248, 249, 250, 0.95);
+  }
+  
+  .glass-morphism-form {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  
+  .glass-morphism-nav {
+    background: rgba(248, 249, 250, 0.98);
+  }
+  
+  [data-bs-theme="dark"] .glass-morphism-card,
+  [data-theme="dark"] .glass-morphism-card {
+    background: rgba(45, 55, 72, 0.9);
+  }
+  
+  [data-bs-theme="dark"] .glass-morphism-overlay,
+  [data-theme="dark"] .glass-morphism-overlay {
+    background: rgba(26, 32, 44, 0.95);
+  }
+  
+  [data-bs-theme="dark"] .glass-morphism-form,
+  [data-theme="dark"] .glass-morphism-form {
+    background: rgba(45, 55, 72, 0.92);
+  }
+  
+  [data-bs-theme="dark"] .glass-morphism-nav,
+  [data-theme="dark"] .glass-morphism-nav {
+    background: rgba(26, 32, 44, 0.98);
+  }
+}
+
+/* ===== INTERACTIVE GLASS EFFECTS ===== */
+
+.glass-interactive {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-medium);
+  border-color: var(--glass-border-light);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-interactive:hover {
+    backdrop-filter: var(--glass-blur-medium);
+    -webkit-backdrop-filter: var(--glass-blur-medium);
+  }
+}
+
+.glass-interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--glass-shadow-light);
+}
+
+/* ===== GLASS HIGHLIGHT OVERLAY ===== */
+
+.glass-highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-highlight);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.glass-highlight:hover::before {
+  opacity: 1;
+}
+
+/* Glass highlight with accent color */
+.glass-highlight-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-highlight-accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.glass-highlight-accent:hover::before {
+  opacity: 1;
+}
+
+/* ===== DYNAMIC LIGHTING SYSTEM ===== */
+
+/* Gradient overlay classes for glass surfaces */
+.glass-gradient-light::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-light);
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.glass-gradient-accent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-accent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.glass-gradient-accent:hover::after {
+  opacity: 1;
+}
+
+.glass-gradient-interactive::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-interactive);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.glass-gradient-interactive:hover::after {
+  opacity: 1;
+}
+
+/* Glow effect utilities for interactive states */
+.glass-glow-primary {
+  box-shadow: var(--glass-shadow-light), var(--glass-glow-primary);
+  transition: box-shadow 0.3s ease;
+}
+
+.glass-glow-accent {
+  box-shadow: var(--glass-shadow-medium), var(--glass-glow-accent);
+  transition: box-shadow 0.3s ease;
+}
+
+.glass-glow-interactive {
+  transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-glow-interactive:hover {
+  box-shadow: var(--glass-shadow-heavy), var(--glass-glow-interactive);
+}
+
+/* Multi-layered shadow system for depth perception */
+.glass-depth-1 {
+  box-shadow: var(--glass-shadow-depth-1);
+}
+
+.glass-depth-2 {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+}
+
+.glass-depth-3 {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3);
+}
+
+.glass-depth-4 {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3), var(--glass-shadow-depth-4);
+}
+
+/* Dynamic depth changes on interaction */
+.glass-depth-interactive {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-depth-interactive:hover {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3);
+}
+
+.glass-depth-interactive:active {
+  box-shadow: var(--glass-shadow-depth-1);
+}
+
+/* Combined lighting effects */
+.glass-lighting-full {
+  position: relative;
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-lighting-full::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-light);
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.glass-lighting-full::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-interactive);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.glass-lighting-full:hover {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3), var(--glass-glow-interactive);
+}
+
+.glass-lighting-full:hover::after {
+  opacity: 1;
+}
+
+/* ===== GLASS CONTENT PROTECTION ===== */
+
+.glass-content {
+  position: relative;
+  z-index: 2;
+  color: var(--text-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+[data-bs-theme="dark"] .glass-content,
+[data-theme="dark"] .glass-content {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== ACCESSIBILITY AND PERFORMANCE ===== */
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .glass-base,
+  .glass-light,
+  .glass-medium,
+  .glass-heavy,
+  .glass-tinted,
+  .glass-interactive {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: none;
+  }
+  
+  .glass-highlight::before,
+  .glass-highlight-accent::before {
+    display: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-light,
+  .glass-medium,
+  .glass-heavy,
+  .glass-tinted {
+    background: var(--bg-primary);
+    border: 2px solid var(--text-primary);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  
+  [data-bs-theme="dark"] .glass-light,
+  [data-bs-theme="dark"] .glass-medium,
+  [data-bs-theme="dark"] .glass-heavy,
+  [data-bs-theme="dark"] .glass-tinted,
+  [data-theme="dark"] .glass-light,
+  [data-theme="dark"] .glass-medium,
+  [data-theme="dark"] .glass-heavy,
+  [data-theme="dark"] .glass-tinted {
+    background: var(--bg-primary);
+    border: 2px solid var(--text-primary);
+  }
+}
+
+/* ===== RESPONSIVE SCALING IMPLEMENTATION ===== */
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  :root {
+    --glass-blur-light: var(--glass-blur-mobile);
+    --glass-blur-medium: var(--glass-blur-mobile);
+    --glass-blur-heavy: var(--glass-blur-tablet);
+    --glass-opacity-medium: var(--glass-opacity-mobile);
+    --glass-timing-medium: var(--glass-timing-fast);
+  }
+  
+  .glass-light,
+  .glass-medium,
+  .glass-heavy,
+  .glass-morphism {
+    backdrop-filter: var(--glass-blur-mobile);
+    -webkit-backdrop-filter: var(--glass-blur-mobile);
+    border-radius: var(--glass-border-radius-mobile);
+  }
+  
+  .glass-interactive:hover {
+    transform: none;
+  }
+  
+  .glass-interactive:active {
+    transform: scale(var(--glass-scale-mobile));
+  }
+}
+
+/* Tablet Optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --glass-blur-light: var(--glass-blur-tablet);
+    --glass-blur-medium: var(--glass-blur-tablet);
+    --glass-opacity-medium: var(--glass-opacity-tablet);
+  }
+  
+  .glass-morphism,
+  .glass-morphism-card {
+    border-radius: var(--glass-border-radius-tablet);
+  }
+}
+
+/* Desktop Optimizations */
+@media (min-width: 1025px) {
+  :root {
+    --glass-blur-light: var(--glass-blur-desktop);
+    --glass-blur-medium: var(--glass-blur-desktop);
+    --glass-opacity-medium: var(--glass-opacity-desktop);
+  }
+  
+  .glass-morphism,
+  .glass-morphism-card {
+    border-radius: var(--glass-border-radius-desktop);
+  }
+}
+
+/* ===== BROWSER FALLBACKS ===== */
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-light {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  
+  .glass-medium {
+    background: rgba(248, 249, 250, 0.95);
+  }
+  
+  .glass-heavy {
+    background: rgba(233, 236, 239, 0.98);
+  }
+  
+  .glass-tinted {
+    background: rgba(220, 20, 60, 0.1);
+  }
+  
+  [data-bs-theme="dark"] .glass-light,
+  [data-theme="dark"] .glass-light {
+    background: rgba(45, 55, 72, 0.9);
+  }
+  
+  [data-bs-theme="dark"] .glass-medium,
+  [data-theme="dark"] .glass-medium {
+    background: rgba(26, 32, 44, 0.95);
+  }
+  
+  [data-bs-theme="dark"] .glass-heavy,
+  [data-theme="dark"] .glass-heavy {
+    background: rgba(74, 85, 104, 0.98);
+  }
+  
+  [data-bs-theme="dark"] .glass-tinted,
+  [data-theme="dark"] .glass-tinted {
+    background: rgba(220, 20, 60, 0.2);
+  }
+}
+/* ===== AB
+OUT PAGE SPECIFIC GLASS STYLING ===== */
+
+/* Service Cards with Enhanced Glass Effects */
+.service-card-glass {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-medium);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow-medium);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--glass-timing-slow) var(--glass-easing-ios);
+  color: var(--glass-text-primary);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .service-card-glass {
+    backdrop-filter: var(--glass-blur-medium) saturate(180%);
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(180%);
+  }
+}
+
+.service-card-glass:hover {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-accent);
+  box-shadow: var(--glass-shadow-heavy), var(--glass-shadow-colored);
+  transform: translateY(-8px);
+}
+
+.service-card-glass .service-title {
+  color: var(--glass-text-primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.service-card-glass .service-description {
+  color: var(--glass-text-secondary);
+  line-height: 1.6;
+}
+
+.service-card-glass .service-icon {
+  color: var(--glass-text-accent);
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+/* Advantage Items with Glass Effects */
+.advantage-item {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .advantage-item {
+    backdrop-filter: var(--glass-blur-light) saturate(150%);
+    -webkit-backdrop-filter: var(--glass-blur-light) saturate(150%);
+  }
+}
+
+.advantage-item:hover {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-medium);
+  box-shadow: var(--glass-shadow-medium);
+  transform: translateX(8px);
+}
+
+.advantage-item .advantage-content h4 {
+  color: var(--glass-text-primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.advantage-item .advantage-content p {
+  color: var(--glass-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.advantage-item .highlight-stat {
+  color: var(--glass-text-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.advantage-item .advantage-icon {
+  color: var(--glass-text-accent);
+  font-size: 1.8rem;
+}
+
+/* Gallery Cards with Glass Effects */
+.gallery-card {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all var(--glass-timing-medium) var(--glass-easing-ios);
+  position: relative;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .gallery-card {
+    backdrop-filter: var(--glass-blur-light) saturate(160%);
+    -webkit-backdrop-filter: var(--glass-blur-light) saturate(160%);
+  }
+}
+
+.gallery-card:hover {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-medium);
+  box-shadow: var(--glass-shadow-medium);
+  transform: translateY(-4px);
+}
+
+.gallery-card .gallery-caption {
+  background: var(--glass-bg-secondary);
+  color: var(--glass-text-primary);
+  padding: 1rem;
+  border-top: 1px solid var(--glass-border-light);
+}
+
+/* Comment Cards with Glass Effects */
+.comment-card {
+  background: var(--glass-bg-primary);
+  border: 1px solid var(--glass-border-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .comment-card {
+    backdrop-filter: var(--glass-blur-light) saturate(140%);
+    -webkit-backdrop-filter: var(--glass-blur-light) saturate(140%);
+  }
+}
+
+.comment-card:hover {
+  background: var(--glass-bg-secondary);
+  border-color: var(--glass-border-medium);
+  box-shadow: var(--glass-shadow-light);
+}
+
+.comment-card .comment-author {
+  color: var(--glass-text-primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.comment-card .comment-content {
+  color: var(--glass-text-secondary);
+  line-height: 1.6;
+}
+
+/* Action Card (Testimonial Form) with Glass Effects */
+.action-card {
+  background: var(--glass-bg-primary) !important;
+  border: 1px solid var(--glass-border-medium) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--glass-shadow-medium) !important;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .action-card {
+    backdrop-filter: var(--glass-blur-medium) saturate(170%) !important;
+    -webkit-backdrop-filter: var(--glass-blur-medium) saturate(170%) !important;
+  }
+}
+
+.action-card:hover {
+  background: var(--glass-bg-secondary) !important;
+  border-color: var(--glass-border-accent) !important;
+  box-shadow: var(--glass-shadow-heavy) !important;
+}
+
+.action-card .testimonial-label {
+  color: var(--glass-text-primary);
+  font-weight: 600;
+}
+
+.action-card .testimonial-input,
+.action-card .testimonial-textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border-light);
+  color: var(--glass-text-primary);
+  border-radius: 8px;
+}
+
+.action-card .testimonial-input:focus,
+.action-card .testimonial-textarea:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--glass-border-accent);
+  box-shadow: 0 0 0 0.2rem rgba(220, 20, 60, 0.25);
+}
+
+/* Section Titles and Content */
+.section-title {
+  color: var(--glass-text-primary);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--glass-text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.hero-headline {
+  color: var(--glass-text-primary);
+  font-weight: 800;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-subheading {
+  color: var(--glass-text-secondary);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+/* Dark Mode Specific Adjustments */
+[data-bs-theme="dark"] .service-card-glass,
+[data-theme="dark"] .service-card-glass {
+  color: var(--glass-text-primary);
+}
+
+[data-bs-theme="dark"] .advantage-item,
+[data-theme="dark"] .advantage-item {
+  color: var(--glass-text-primary);
+}
+
+[data-bs-theme="dark"] .gallery-card,
+[data-theme="dark"] .gallery-card {
+  color: var(--glass-text-primary);
+}
+
+[data-bs-theme="dark"] .comment-card,
+[data-theme="dark"] .comment-card {
+  color: var(--glass-text-primary);
+}
+
+[data-bs-theme="dark"] .action-card,
+[data-theme="dark"] .action-card {
+  color: var(--glass-text-primary) !important;
+}
+
+[data-bs-theme="dark"] .action-card .testimonial-input,
+[data-bs-theme="dark"] .action-card .testimonial-textarea,
+[data-theme="dark"] .action-card .testimonial-input,
+[data-theme="dark"] .action-card .testimonial-textarea {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--glass-text-primary);
+}
+
+[data-bs-theme="dark"] .action-card .testimonial-input:focus,
+[data-bs-theme="dark"] .action-card .testimonial-textarea:focus,
+[data-theme="dark"] .action-card .testimonial-input:focus,
+[data-theme="dark"] .action-card .testimonial-textarea:focus {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: var(--glass-border-accent);
+  box-shadow: 0 0 0 0.2rem rgba(248, 113, 113, 0.25);
+}
+
+/* Responsive Adjustments for About Page */
+@media (max-width: 768px) {
+  .service-card-glass {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .service-card-glass:hover {
+    transform: translateY(-4px);
+  }
+  
+  .advantage-item:hover {
+    transform: none;
+  }
+  
+  .gallery-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* High Contrast Mode Support for About Page */
+@media (prefers-contrast: high) {
+  .service-card-glass,
+  .advantage-item,
+  .gallery-card,
+  .comment-card,
+  .action-card {
+    background: var(--bg-primary) !important;
+    border: 2px solid var(--text-primary) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

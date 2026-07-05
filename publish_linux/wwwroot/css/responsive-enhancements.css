@@ -1,0 +1,595 @@
+/* Responsive Enhancements CSS */
+/* Advanced responsive utilities and cross-browser compatibility */
+
+/* Skip link for accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #667eea;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 1000;
+    transition: top 0.3s ease;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 6px;
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Device-specific classes */
+.is-mobile .service-card,
+.is-mobile .advantage-item {
+    -webkit-tap-highlight-color: rgba(102, 126, 234, 0.2);
+    cursor: pointer;
+}
+
+.is-mobile .service-card:active,
+.is-mobile .advantage-item:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+.no-hover .service-card:hover,
+.no-hover .advantage-item:hover {
+    transform: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.has-touch .service-card,
+.has-touch .advantage-item,
+.has-touch .hero-cta .btn {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.reduced-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Slow connection optimizations */
+.slow-connection .service-card::before,
+.slow-connection .advantage-item::before,
+.slow-connection .hero-section::before,
+.slow-connection .hero-section::after {
+    display: none !important;
+}
+
+.slow-connection .service-card,
+.slow-connection .advantage-item {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+}
+
+/* Focus enhancements */
+.focused {
+    outline: 3px solid #667eea !important;
+    outline-offset: 2px !important;
+    z-index: 10 !important;
+}
+
+/* Breakpoint-specific utilities */
+.bp-xs .hero-headline {
+    font-size: 1.4rem !important;
+    line-height: 1.2 !important;
+}
+
+.bp-xs .hero-subheading {
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+}
+
+.bp-sm .hero-headline {
+    font-size: 1.8rem !important;
+    line-height: 1.25 !important;
+}
+
+.bp-sm .hero-subheading {
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+}
+
+.bp-md .services-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+}
+
+.bp-lg .services-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2rem !important;
+}
+
+.bp-xl .services-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2.5rem !important;
+}
+
+.bp-xxl .services-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 3rem !important;
+}
+
+/* iOS specific fixes */
+.is-ios .hero-section {
+    -webkit-overflow-scrolling: touch;
+}
+
+.is-ios .service-card,
+.is-ios .advantage-item {
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
+/* Android specific fixes */
+.is-android .service-card,
+.is-android .advantage-item {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* Tablet-specific optimizations */
+.is-tablet .services-section {
+    padding: 3.5rem 0;
+}
+
+.is-tablet .why-choose-us-section {
+    padding: 3.5rem 0;
+}
+
+.is-tablet .advantage-item {
+    padding: 2rem 1.8rem;
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .service-icon,
+    .advantage-icon {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+    
+    .hero-headline,
+    .section-title,
+    .service-title,
+    .advantage-content h4 {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+}
+
+/* Landscape orientation optimizations */
+@media (orientation: landscape) and (max-height: 500px) {
+    .hero-section {
+        min-height: 90vh;
+        padding: 1rem 0;
+    }
+    
+    .services-section,
+    .why-choose-us-section {
+        padding: 2rem 0;
+    }
+    
+    .service-card {
+        padding: 1.5rem 1.2rem;
+    }
+    
+    .advantage-item {
+        padding: 1.5rem 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Portrait orientation optimizations */
+@media (orientation: portrait) and (max-width: 768px) {
+    .hero-section {
+        min-height: 50vh;
+        padding: 2.5rem 0;
+    }
+    
+    .services-section,
+    .why-choose-us-section {
+        padding: 3rem 0;
+    }
+}
+
+/* Foldable device support */
+@media (max-width: 540px) and (min-height: 720px) {
+    .hero-section {
+        min-height: 45vh;
+        padding: 2rem 0;
+    }
+    
+    .hero-headline {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-subheading {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .services-section {
+        padding: 2.5rem 0;
+    }
+    
+    .service-card {
+        padding: 1.8rem 1.2rem;
+        margin-bottom: 1.2rem;
+    }
+}
+
+/* Ultra-wide screen optimizations */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+    
+    .hero-headline {
+        font-size: 4rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-subheading {
+        font-size: 1.5rem;
+        margin-bottom: 3rem;
+        max-width: 900px;
+    }
+    
+    .services-grid {
+        gap: 3.5rem;
+    }
+    
+    .service-card {
+        padding: 3.5rem 3rem;
+    }
+    
+    .service-icon {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 3rem;
+    }
+    
+    .service-icon i {
+        font-size: 3rem;
+    }
+    
+    .advantage-item {
+        padding: 3rem 2.5rem;
+        margin-bottom: 3.5rem;
+    }
+    
+    .advantage-icon {
+        width: 90px;
+        height: 90px;
+        margin-left: 2.5rem;
+    }
+    
+    .advantage-icon i {
+        font-size: 2.2rem;
+    }
+}
+
+/* 4K and 8K display support */
+@media (min-width: 2560px) {
+    .container {
+        max-width: 2000px;
+    }
+    
+    .hero-headline {
+        font-size: 5rem;
+    }
+    
+    .hero-subheading {
+        font-size: 1.8rem;
+        max-width: 1200px;
+    }
+    
+    .section-title {
+        font-size: 3rem;
+    }
+    
+    .service-title {
+        font-size: 2rem;
+    }
+    
+    .advantage-content h4 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Network connection aware styles */
+@media (prefers-reduced-data: reduce) {
+    .hero-section::before,
+    .hero-section::after,
+    .services-section::before,
+    .why-choose-us-section::before {
+        display: none !important;
+    }
+    
+    .service-card::before,
+    .advantage-item::before {
+        display: none !important;
+    }
+    
+    .service-card,
+    .advantage-item {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .service-card:hover,
+    .advantage-item:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+}
+
+/* Battery level aware optimizations */
+@media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .advantage-item,
+    .service-icon,
+    .advantage-icon,
+    .highlight-stat,
+    .hero-cta .btn {
+        transition: none !important;
+        animation: none !important;
+        will-change: auto !important;
+    }
+    
+    .service-card:hover,
+    .advantage-item:hover {
+        transform: none !important;
+    }
+    
+    .service-icon:hover,
+    .advantage-icon:hover {
+        transform: none !important;
+    }
+}
+
+/* Contrast preference support */
+@media (prefers-contrast: high) {
+    .service-card,
+    .advantage-item {
+        border: 3px solid #000 !important;
+        background: #fff !important;
+    }
+    
+    .service-title,
+    .advantage-content h4 {
+        color: #000 !important;
+        font-weight: 900 !important;
+    }
+    
+    .service-description,
+    .advantage-content p {
+        color: #333 !important;
+        font-weight: 700 !important;
+    }
+    
+    .service-icon,
+    .advantage-icon {
+        background: #000 !important;
+        border: 3px solid #fff !important;
+    }
+    
+    .hero-section {
+        background: #000 !important;
+        color: #fff !important;
+    }
+    
+    .section-title {
+        color: #000 !important;
+        font-weight: 900 !important;
+    }
+}
+
+/* Forced colors mode (Windows High Contrast) */
+@media (forced-colors: active) {
+    .service-card,
+    .advantage-item {
+        border: 2px solid ButtonText !important;
+        background: ButtonFace !important;
+        color: ButtonText !important;
+    }
+    
+    .service-icon,
+    .advantage-icon {
+        background: ButtonText !important;
+        color: ButtonFace !important;
+        border: 2px solid ButtonText !important;
+    }
+    
+    .hero-section {
+        background: Canvas !important;
+        color: CanvasText !important;
+        border: 2px solid ButtonText !important;
+    }
+    
+    .section-title {
+        color: CanvasText !important;
+    }
+    
+    .hero-cta .btn {
+        background: ButtonFace !important;
+        color: ButtonText !important;
+        border: 2px solid ButtonText !important;
+    }
+}
+
+/* Print optimizations */
+@media print {
+    .skip-link {
+        display: none !important;
+    }
+    
+    .service-card,
+    .advantage-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 1rem !important;
+        box-shadow: none !important;
+        border: 2px solid #333 !important;
+    }
+    
+    .hero-section {
+        background: none !important;
+        color: #000 !important;
+        padding: 1rem 0 !important;
+        page-break-after: avoid;
+    }
+    
+    .services-section,
+    .why-choose-us-section {
+        page-break-inside: avoid;
+    }
+    
+    .section-title {
+        page-break-after: avoid;
+        color: #000 !important;
+    }
+    
+    .service-icon,
+    .advantage-icon {
+        background: #333 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+
+/* Safe area insets for devices with notches */
+@supports (padding: max(0px)) {
+    .hero-section,
+    .services-section,
+    .why-choose-us-section {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+    
+    .container {
+        padding-left: max(15px, env(safe-area-inset-left));
+        padding-right: max(15px, env(safe-area-inset-right));
+    }
+}
+
+/* Viewport units fallback */
+.hero-section {
+    min-height: 60vh;
+    min-height: calc(var(--vh, 1vh) * 60);
+}
+
+/* Loading states */
+.bg-loaded {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.bg-loading {
+    opacity: 0.7;
+    background-color: #f8f9fa;
+}
+
+/* Smooth scrolling enhancement */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Enhanced focus indicators */
+.service-card:focus-visible,
+.advantage-item:focus-visible,
+.hero-cta .btn:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(102, 126, 234, 0.2);
+}
+
+/* Keyboard navigation enhancements */
+.service-card[tabindex]:focus,
+.advantage-item[tabindex]:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+    z-index: 10;
+    position: relative;
+}
+
+/* Touch gesture optimizations */
+.service-card,
+.advantage-item {
+    touch-action: manipulation;
+}
+
+/* Prevent text selection on interactive elements */
+.service-card,
+.advantage-item,
+.hero-cta .btn {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Allow text selection in content areas */
+.service-description,
+.advantage-content p,
+.hero-subheading {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* Webkit scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a6fd8, #6a4190);
+}
+
+/* Firefox scrollbar styling */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #667eea #f1f1f1;
+}
+
+/* Selection styling */
+::selection {
+    background: rgba(102, 126, 234, 0.2);
+    color: #2c3e50;
+}
+
+::-moz-selection {
+    background: rgba(102, 126, 234, 0.2);
+    color: #2c3e50;
+}

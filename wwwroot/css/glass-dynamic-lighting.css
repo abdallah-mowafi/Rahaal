@@ -1,0 +1,299 @@
+/* ===== DYNAMIC LIGHTING SYSTEM ===== */
+/* Advanced gradient overlays, glow effects, and multi-layered shadows for iOS-style glass morphism */
+
+/* ===== ENHANCED GRADIENT OVERLAY CLASSES ===== */
+
+/* Primary gradient overlay for glass surfaces */
+.glass-gradient-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-gradient-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-light);
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: 1;
+  border-radius: inherit;
+  transition: opacity var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Secondary gradient overlay with accent colors */
+.glass-gradient-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-gradient-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-accent);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  border-radius: inherit;
+  transition: opacity var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+.glass-gradient-secondary:hover::before {
+  opacity: 1;
+}
+
+/* Interactive gradient overlay */
+.glass-gradient-interactive {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-gradient-interactive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-interactive);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  border-radius: inherit;
+  transition: opacity var(--glass-timing-slow) var(--glass-easing-bounce);
+}
+
+.glass-gradient-interactive:hover::before {
+  opacity: 1;
+}
+
+/* ===== ADVANCED GLOW EFFECTS ===== */
+
+/* Primary glow effect */
+.glass-glow-primary {
+  box-shadow: var(--glass-shadow-light), var(--glass-glow-primary);
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Accent glow effect */
+.glass-glow-accent {
+  box-shadow: var(--glass-shadow-medium), var(--glass-glow-accent);
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-ios);
+}
+
+/* Interactive glow effect */
+.glass-glow-interactive {
+  transition: box-shadow var(--glass-timing-slow) var(--glass-easing-bounce);
+}
+
+.glass-glow-interactive:hover {
+  box-shadow: var(--glass-shadow-heavy), var(--glass-glow-interactive);
+}
+
+/* Pulsing glow animation */
+.glass-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: var(--glass-shadow-light), var(--glass-glow-primary);
+  }
+  100% {
+    box-shadow: var(--glass-shadow-medium), var(--glass-glow-accent);
+  }
+}
+
+/* ===== MULTI-LAYERED SHADOW SYSTEM ===== */
+
+/* Depth level 1 - Subtle elevation */
+.glass-depth-1 {
+  box-shadow: var(--glass-shadow-depth-1);
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Depth level 2 - Medium elevation */
+.glass-depth-2 {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Depth level 3 - High elevation */
+.glass-depth-3 {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3);
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Depth level 4 - Maximum elevation */
+.glass-depth-4 {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3), var(--glass-shadow-depth-4);
+  transition: box-shadow var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+/* Dynamic depth changes on interaction */
+.glass-depth-interactive {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  transition: box-shadow var(--glass-timing-slow) var(--glass-easing-bounce);
+}
+
+.glass-depth-interactive:hover {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3);
+}
+
+.glass-depth-interactive:active {
+  box-shadow: var(--glass-shadow-depth-1);
+}
+
+/* ===== COMBINED LIGHTING EFFECTS ===== */
+
+/* Full lighting system with all effects */
+.glass-lighting-full {
+  position: relative;
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  transition: all var(--glass-timing-slow) var(--glass-easing-bounce);
+}
+
+.glass-lighting-full::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-light);
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 1;
+  border-radius: inherit;
+  transition: opacity var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+.glass-lighting-full::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-gradient-interactive);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  border-radius: inherit;
+  transition: opacity var(--glass-timing-slow) var(--glass-easing-ios);
+}
+
+.glass-lighting-full:hover {
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3), var(--glass-glow-interactive);
+}
+
+.glass-lighting-full:hover::after {
+  opacity: 1;
+}
+
+/* Enhanced lighting with Egyptian flag colors */
+.glass-lighting-egyptian {
+  position: relative;
+  box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  transition: all var(--glass-timing-slow) var(--glass-easing-bounce);
+}
+
+.glass-lighting-egyptian::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    var(--egyptian-red-light) 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+  opacity: 0.7;
+  z-index: 1;
+  border-radius: inherit;
+  transition: opacity var(--glass-timing-medium) var(--glass-easing-smooth);
+}
+
+.glass-lighting-egyptian:hover::before {
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE LIGHTING ADAPTATIONS ===== */
+
+/* Mobile lighting optimizations */
+@media (max-width: 768px) {
+  .glass-glow-primary,
+  .glass-glow-accent,
+  .glass-glow-interactive {
+    box-shadow: var(--glass-shadow-light);
+  }
+  
+  .glass-glow-interactive:hover {
+    box-shadow: var(--glass-shadow-medium);
+  }
+  
+  .glass-glow-pulse {
+    animation: none;
+  }
+  
+  .glass-depth-3,
+  .glass-depth-4 {
+    box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2);
+  }
+}
+
+/* Tablet lighting optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .glass-depth-4 {
+    box-shadow: var(--glass-shadow-depth-1), var(--glass-shadow-depth-2), var(--glass-shadow-depth-3);
+  }
+}
+
+/* ===== ACCESSIBILITY CONSIDERATIONS ===== */
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .glass-glow-pulse {
+    animation: none;
+  }
+  
+  .glass-gradient-primary::before,
+  .glass-gradient-secondary::before,
+  .glass-gradient-interactive::before,
+  .glass-lighting-full::before,
+  .glass-lighting-full::after,
+  .glass-lighting-egyptian::before {
+    transition: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-glow-primary,
+  .glass-glow-accent,
+  .glass-glow-interactive,
+  .glass-depth-1,
+  .glass-depth-2,
+  .glass-depth-3,
+  .glass-depth-4 {
+    box-shadow: 0 0 0 2px var(--text-primary, #000000);
+  }
+  
+  .glass-gradient-primary::before,
+  .glass-gradient-secondary::before,
+  .glass-gradient-interactive::before,
+  .glass-lighting-full::before,
+  .glass-lighting-full::after,
+  .glass-lighting-egyptian::before {
+    display: none;
+  }
+}

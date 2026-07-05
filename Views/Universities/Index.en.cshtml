@@ -1,0 +1,486 @@
+@{
+    ViewData["Title"] = "Egyptian Universities";
+}
+
+<!-- Hero Section -->
+<section class="universities-hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content" data-animate="fade-up">
+      <h1 class="display-3 fw-bold text-white mb-4" id="heroTitle"></h1>
+      <h2 class="display-5 fw-semibold text-white mb-3" id="heroSubtitle1"></h2>
+      <p class="lead text-white-50 mb-0" id="heroSubtitle2" style="opacity: 0;"></p>
+    </div>
+  </div>
+</section>
+
+<!-- All Universities Grid -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5" data-animate="heading-reveal">
+      <h2 class="display-5 fw-bold text-dark">All Universities</h2>
+      <p class="lead text-muted">All accredited Egyptian universities</p>
+    </div>
+
+    <div class="row g-4 stagger-container" data-stagger-delay="80">
+      @{
+        var json = ViewBag.UniversitiesJson as string ?? "[]";
+        var doc = System.Text.Json.JsonDocument.Parse(json);
+        var universities = doc.RootElement.ValueKind == System.Text.Json.JsonValueKind.Array 
+          ? doc.RootElement.EnumerateArray().ToList() 
+          : new List<System.Text.Json.JsonElement>();
+        
+        var imageMap = new Dictionary<string, string>
+        {
+          {"cairo", "/images/uni1.jpeg"},
+          {"alexandria", "/images/uni2.jpeg"},
+          {"ain-shams", "/images/uni3.jpeg"},
+          {"al-azhar", "/images/uni4.jpeg"},
+          {"assiut", "/images/uni4.jpeg"},
+          {"mansoura", "/images/uni5.jpeg"},
+          {"zagazig", "/images/uni8.webp"},
+          {"helwan", "/images/uni7.jpeg"},
+          {"tanta", "/images/uni8.jpeg"},
+          {"suez-canal", "/images/uni9.jpeg"},
+          {"banha", "/images/uni10.jpeg"},
+          {"minia", "/images/uni11.jpeg"},
+          {"menoufia", "/images/uni2.jpeg"},
+          {"kafr-elsheikh", "/images/uni1.jpeg"},
+          {"damietta", "/images/uni4.jpeg"},
+          {"port-said", "/images/uni5.jpeg"},
+          {"beni-suef", "/images/uni6.jpeg"},
+          {"south-valley", "/images/uni7.jpeg"},
+          {"sohag", "/images/uni8.jpeg"},
+          {"fayoum", "/images/uni9.jpeg"}
+        };
+
+        for (int i = 0; i < universities.Count; i++)
+        {
+          var uni = universities[i];
+          var id = uni.TryGetProperty("id", out var idProp) ? idProp.GetString() : "";
+          var nameEn = uni.TryGetProperty("name_en", out var nProp) ? nProp.GetString() : "University";
+          var descEn = uni.TryGetProperty("desc_en", out var dProp) ? dProp.GetString() : "";
+          var city = uni.TryGetProperty("city", out var cProp) ? cProp.GetString() : "";
+          var founded = uni.TryGetProperty("founded", out var fProp) ? fProp.GetInt32() : 0;
+          var website = uni.TryGetProperty("website", out var wProp) ? wProp.GetString() : "#";
+          var image = imageMap.ContainsKey(id) ? imageMap[id] : "/images/uni1.jpeg";
+      
+      <div class="col-12 col-md-6 col-lg-4" data-animate="fade-up" >
+        <div class="university-card h-100">
+          <div class="university-image-wrapper">
+            <img src="@image" alt="@nameEn" class="university-img" loading="lazy" />
+            <div class="university-overlay">
+              <span class="badge bg-danger">Founded @founded</span>
+            </div>
+          </div>
+          <div class="card-body p-4">
+            <h3 class="card-title h4 fw-bold mb-3 text-dark">@nameEn</h3>
+            <p class="card-text text-muted mb-3">@descEn</p>
+            <div class="d-flex gap-2 mb-3 flex-wrap">
+              <span class="badge bg-light text-dark border">
+                <i class="bi bi-geo-alt-fill text-danger me-1"></i>@city
+              </span>
+            </div>
+            <div class="d-flex gap-2">
+              <a href="@website" target="_blank" class="btn btn-danger btn-sm flex-fill">
+                <i class="bi bi-globe me-1"></i>Official Website
+              </a>
+              <button class="btn btn-outline-secondary btn-sm flex-fill">
+                <i class="bi bi-info-circle me-1"></i>Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+.universities-hero {
+  position: relative;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".3" fill="%23fff"></path></svg>') no-repeat bottom;
+  background-size: cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 80px 0;
+}
+
+.university-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.university-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(220,38,38,0.15);
+  border-color: rgba(220,38,38,0.2);
+}
+
+.university-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+}
+
+.university-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.university-card:hover .university-img {
+  transform: scale(1.05);
+}
+
+.university-overlay {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+.university-overlay .badge {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.card-title {
+  color: #1f2937;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.badge {
+  font-weight: 500;
+  padding: 6px 10px;
+}
+
+.btn {
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border: none;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #991b1b, #7f1d1d);
+  transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+  border-color: #d1d5db;
+  color: #6b7280;
+}
+
+.btn-outline-secondary:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+@@media (max-width: 768px) {
+  .hero-content {
+    padding: 60px 0;
+  }
+  
+  .university-image-wrapper {
+    height: 200px;
+  }
+}
+
+/* Light Mode (default) - Explicit styles */
+html:not([data-theme="dark"]) .university-card {
+  background: white !important;
+  border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+html:not([data-theme="dark"]) .university-card:hover {
+  box-shadow: 0 12px 24px rgba(220,38,38,0.15);
+  border-color: rgba(220,38,38,0.2);
+}
+
+html:not([data-theme="dark"]) .card-title {
+  color: #1f2937 !important;
+}
+
+html:not([data-theme="dark"]) .card-text {
+  color: #6b7280 !important;
+}
+
+html:not([data-theme="dark"]) .badge.bg-light {
+  background: #f3f4f6 !important;
+  color: #1f2937 !important;
+  border-color: #d1d5db !important;
+}
+
+html:not([data-theme="dark"]) .btn-outline-secondary {
+  background: white;
+  border-color: #d1d5db;
+  color: #6b7280;
+}
+
+html:not([data-theme="dark"]) .btn-outline-secondary:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #374151;
+}
+
+/* Dark Mode Styles */
+html[data-theme="dark"] .university-card {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .university-card:hover {
+  box-shadow: 0 12px 24px rgba(206, 17, 38, 0.3);
+  border-color: rgba(206, 17, 38, 0.4);
+}
+
+html[data-theme="dark"] .card-title {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .card-text {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .badge.bg-light {
+  background: #334155 !important;
+  color: #e5e7eb !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] .btn-outline-secondary {
+  background: #334155;
+  border-color: #475569;
+  color: #e5e7eb;
+}
+
+html[data-theme="dark"] .btn-outline-secondary:hover {
+  background: #475569;
+  border-color: #64748b;
+  color: #ffffff;
+}
+
+@@media (prefers-color-scheme: dark) {
+  .university-card {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .university-card:hover {
+    box-shadow: 0 12px 24px rgba(206, 17, 38, 0.3);
+    border-color: rgba(206, 17, 38, 0.4);
+  }
+
+  .card-title {
+    color: #ffffff;
+  }
+
+  .card-text {
+    color: #cbd5e1;
+  }
+
+  .badge.bg-light {
+    background: #334155 !important;
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+  }
+
+  .btn-outline-secondary {
+    background: #334155;
+    border-color: #475569;
+    color: #e5e7eb;
+  }
+
+  .btn-outline-secondary:hover {
+    background: #475569;
+    border-color: #64748b;
+    color: #ffffff;
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  background: white;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+#heroTitle {
+  min-height: 80px;
+}
+
+#heroSubtitle1 {
+  min-height: 60px;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+#heroSubtitle2 {
+  min-height: 40px;
+}
+</style>
+
+<script>
+function typeWriter(element, text, speed, callback) {
+  let i = 0;
+  element.innerHTML = '';
+  
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    } else if (callback) {
+      setTimeout(callback, 400);
+    }
+  }
+  
+  type();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const heroTitle = document.getElementById('heroTitle');
+  const heroSubtitle1 = document.getElementById('heroSubtitle1');
+  const heroSubtitle2 = document.getElementById('heroSubtitle2');
+  
+  // Enhanced function for character-by-character animation
+  function animateText(element, text, delay = 50) {
+    element.textContent = '';
+    element.style.opacity = '1';
+    
+    const chars = text.split('');
+    chars.forEach((char, index) => {
+      setTimeout(() => {
+        const span = document.createElement('span');
+        span.style.display = 'inline-block';
+        span.style.opacity = '0';
+        span.style.animation = `charFadeIn 0.3s ease forwards`;
+        span.style.animationDelay = `${index * 0.02}s`;
+        span.textContent = char;
+        element.appendChild(span);
+      }, index * delay);
+    });
+  }
+  
+  // Typing animation (homepage-like)
+  function typeText(el, text, speed = 50) {
+    el.textContent = '';
+    el.style.opacity = '1';
+    const cursor = document.createElement('span');
+    cursor.className = 'typing-cursor';
+    el.appendChild(cursor);
+    let i = 0;
+    function step() {
+      if (i < text.length) {
+        cursor.insertAdjacentText('beforebegin', text[i]);
+        i++;
+        setTimeout(step, speed);
+      } else {
+        el.removeChild(cursor);
+      }
+    }
+    step();
+  }
+  
+  // Start animations in sequence
+  setTimeout(() => {
+    typeText(heroTitle, 'Discover Egyptian Universities', 45);
+    
+    setTimeout(() => {
+      typeText(heroSubtitle1, 'Top Internationally Accredited Universities', 35);
+      
+      setTimeout(() => {
+        if (heroSubtitle2) {
+          heroSubtitle2.style.opacity = '1';
+          typeText(heroSubtitle2, 'Choose Your University and Start Your Academic Journey', 30);
+        }
+      }, 1300);
+    }, 1100);
+  }, 500);
+});
+</script>
+
+<style>
+/* Character/Word Animation */
+.char-animate {
+  display: inline-block;
+  opacity: 0;
+  animation: charFadeIn 0.3s ease forwards;
+}
+
+.word-animate {
+  display: inline-block;
+  opacity: 0;
+  animation: charFadeIn 0.3s ease forwards;
+}
+
+@@keyframes charFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#heroTitle {
+  color: #ffffff;
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+#heroSubtitle1, #heroSubtitle2 {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+</style>
+

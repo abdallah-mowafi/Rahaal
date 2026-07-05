@@ -1,0 +1,602 @@
+@model StudyInEgyptMVC.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "الصفحة الرئيسية";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/skeleton-loader.css" />
+}
+
+<!-- قسم البطل المتميز -->
+<section class="hero-premium">
+  <div class="hero-background">
+    <img src="/images/students.png" alt="الطلاب" class="hero-bg-image"/>
+    <div class="hero-overlay"></div>
+  </div>
+  
+  <div class="container">
+    <div class="hero-content-center">
+      <!-- محتوى نص البطل -->
+      <div class="hero-text-content" data-animate="fade-down" data-animation-duration="800" data-animation-easing="cubic-bezier(0.4, 0, 0.2, 1)">
+        <h1 class="hero-premium-title" id="heroTitle"></h1>
+        <h2 class="hero-premium-subtitle-large" id="heroSubtitle1"></h2>
+      </div>
+      
+      <!-- بطاقات التسجيل المتميزة -->
+      <div class="registration-cards stagger-container stagger-service-cards" data-stagger-delay="120">
+        <a href="@Url.Action("Create", "Admission")" class="reg-card neon-card" data-animate="fade-up">
+          <div class="card-icon">
+            <i class="bi bi-person-workspace"></i>
+          </div>
+          <h3 class="card-title">طالب جامعي</h3>
+          <p class="card-desc">سجل الآن للحصول على قبول في أفضل الجامعات المصرية المعتمدة</p>
+          <div class="card-arrow">
+            <i class="bi bi-arrow-left"></i>
+          </div>
+          <div class="card-glow"></div>
+        </a>
+        
+        <a href="@Url.Action("Create", "Admission")" class="reg-card neon-card" data-animate="fade-up">
+          <div class="card-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <h3 class="card-title">طالب دراسات عليا</h3>
+          <p class="card-desc">قدم الآن للحصول على ماجستير أو دكتوراه في الجامعات المصرية</p>
+          <div class="card-arrow">
+            <i class="bi bi-arrow-left"></i>
+          </div>
+          <div class="card-glow"></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- قسم الجامعات الحديثة -->
+<section class="modern-universities-section" data-prefetch>
+  <div class="container">
+    <div class="section-header-modern text-center" data-animate="fade-up">
+      <span class="section-tag">الجامعات المميزة</span>
+      <h2 class="section-title-modern">استكشف أفضل الجامعات</h2>
+      <p class="section-subtitle-modern">جامعات معتمدة ومعترف بها دولياً</p>
+    </div>
+    
+    <div class="universities-modern-container">
+      <!-- Skeleton Loader for Slider -->
+      <div class="d-flex gap-4 overflow-hidden py-3 skeleton-container" id="homeUniversitiesSkeleton">
+          @for(int i=0; i<3; i++) {
+              <div style="min-width: 350px; flex: 1;">
+                  <div class="skeleton-university-card h-100">
+                      <div class="skeleton-university-image"></div>
+                      <div class="skeleton-university-body">
+                          <div class="skeleton skeleton-university-title"></div>
+                          <div class="skeleton skeleton-university-text"></div>
+                          <div class="skeleton-university-badges">
+                              <div class="skeleton skeleton-badge"></div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          }
+      </div>
+
+      <div class="universities-grid actual-content" id="adsSlider" style="display:none">
+        <!-- سيتم إنشاء بطاقات الجامعات ديناميكيًا -->
+      </div>
+
+      <!-- أدوات التنقل -->
+      <button class="nav-btn nav-prev" onclick="moveSlider(-1)" aria-label="السابق">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+      <button class="nav-btn nav-next" onclick="moveSlider(1)" aria-label="التالي">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </div>
+
+    <!-- نقاط التنقل -->
+    <div class="nav-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- قسم الآراء الحديثة -->
+<section class="modern-testimonials">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-animate="heading-reveal">
+      <span class="section-badge">آراء الطلاب</span>
+      <h2 class="section-title">ماذا يقول طلابنا</h2>
+      <p class="section-description">تجارب حقيقية من طلاب دوليين</p>
+    </div>
+
+    @if (Model.LatestTestimonials.Count == 0)
+    {
+      <div class="empty-state" data-animate="fade-up">
+        <div class="empty-icon">
+          <i class="bi bi-chat-quote"></i>
+        </div>
+        <h4>لا توجد تقييمات بعد</h4>
+        <p>كن أول من يشارك تجربته معنا</p>
+      </div>
+    }
+    else
+    {
+      <div class="testimonials-modern-grid stagger-container" data-stagger-delay="100">
+        @foreach (var t in Model.LatestTestimonials)
+        {
+          <div class="testimonial-modern-card" data-animate="progressive-fade-up">
+            <div class="testimonial-header-section">
+              <div class="testimonial-avatar-section">
+                <div class="avatar-circle">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="author-details">
+                  <h5 class="author-name-modern">@t.Name</h5>
+                  <p class="author-role">طالب دولي</p>
+                </div>
+              </div>
+              
+              <div class="rating-stars">
+                @for (int i = 1; i <= 5; i++)
+                {
+                  <i class="bi @(i <= t.Rating ? "bi-star-fill" : "bi-star")"></i>
+                }
+              </div>
+            </div>
+
+            <div class="testimonial-body-section">
+              <div class="quote-mark">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p class="testimonial-text">@t.Content</p>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- قسم الإحصائيات المتميزة -->
+<section class="premium-statistics">
+  <div class="stats-animated-bg"></div>
+  <div class="container">
+    <div class="section-header text-center mb-5" data-animate="heading-reveal">
+      <span class="section-badge section-badge-light neon-glow">إحصائيات</span>
+      <h2 class="section-title text-white">أرقام نجاحنا</h2>
+      <p class="section-description text-white-50">فخورون بإنجازاتنا ونتائجنا</p>
+    </div>
+
+    <div class="stats-premium-grid stagger-container" data-stagger-delay="100">
+      <div class="stat-premium-card neon-stat" data-animate="fade-up" data-animation-easing="cubic-bezier(0.4, 0, 0.2, 1)">
+        <div class="stat-premium-icon">
+          <div class="icon-circle icon-pulse">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <div class="icon-glow"></div>
+        </div>
+        <div class="stat-premium-content">
+          <div class="stat-premium-value counter" data-count="@Model.UsersCount">0</div>
+          <div class="stat-premium-label">مستخدم نشط</div>
+          <div class="stat-premium-bar">
+            <div class="bar-fill bar-primary"></div>
+          </div>
+        </div>
+        <div class="stat-particles"></div>
+      </div>
+
+      <div class="stat-premium-card neon-stat" data-animate="fade-up" data-animation-easing="cubic-bezier(0.4, 0, 0.2, 1)">
+        <div class="stat-premium-icon">
+          <div class="icon-circle icon-pulse icon-danger">
+            <i class="bi bi-file-earmark-text-fill"></i>
+          </div>
+          <div class="icon-glow glow-danger"></div>
+        </div>
+        <div class="stat-premium-content">
+          <div class="stat-premium-value counter" data-count="@Model.ApplicationsCount">0</div>
+          <div class="stat-premium-label">طلب مقدم</div>
+          <div class="stat-premium-bar">
+            <div class="bar-fill bar-danger"></div>
+          </div>
+        </div>
+        <div class="stat-particles"></div>
+      </div>
+
+      <div class="stat-premium-card neon-stat" data-animate="fade-up" data-animation-easing="cubic-bezier(0.4, 0, 0.2, 1)">
+        <div class="stat-premium-icon">
+          <div class="icon-circle icon-pulse icon-warning">
+            <i class="bi bi-chat-quote-fill"></i>
+          </div>
+          <div class="icon-glow glow-warning"></div>
+        </div>
+        <div class="stat-premium-content">
+          <div class="stat-premium-value counter" data-count="@Model.ApprovedTestimonialsCount">0</div>
+          <div class="stat-premium-label">تقييم إيجابي</div>
+          <div class="stat-premium-bar">
+            <div class="bar-fill bar-warning"></div>
+          </div>
+        </div>
+        <div class="stat-particles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- التذييل الحديث -->
+<footer class="modern-footer">
+  <div class="footer-wave">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+    </svg>
+  </div>
+  
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4" data-animate="fade-up">
+        <div class="footer-brand">
+          <img src="/images/logo.svg" alt="رحال" class="footer-logo mb-3"/>
+          <div class="footer-social">
+            <a href="#" class="social-icon" aria-label="فيسبوك">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="تويتر">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="إنستجرام">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="#" class="social-icon" aria-label="لينكد إن">
+              <i class="bi bi-linkedin"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-4" data-animate="fade-up" data-animation-delay="100">
+        <h5 class="footer-title">روابط سريعة</h5>
+        <ul class="footer-links">
+          <li><a href="@Url.Action("Index","Home")"><i class="bi bi-chevron-left me-2"></i>الرئيسية</a></li>
+          <li><a href="@Url.Action("Services","Home")"><i class="bi bi-chevron-left me-2"></i>البرامج</a></li>
+          <li><a href="@Url.Action("Index","Universities")"><i class="bi bi-chevron-left me-2"></i>الجامعات</a></li>
+          <li><a href="@Url.Action("Contact","Home")"><i class="bi bi-chevron-left me-2"></i>اتصل بنا</a></li>
+        </ul>
+      </div>
+      
+      <div class="col-lg-4" data-animate="fade-up" data-animation-delay="200">
+        <h5 class="footer-title">تواصل معنا</h5>
+        <ul class="footer-contact">
+          <li>
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>الزقازيق - ميدان القومية<br/>شركة رحال للكوادر</span>
+          </li>
+          <li>
+            <i class="bi bi-telephone-fill"></i>
+            <span>01205624242 / 01272145255</span>
+          </li>
+          <li>
+            <i class="bi bi-envelope-fill"></i>
+            <span>w@work-link-1.com</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="mb-0">&copy; @DateTime.UtcNow.Year Code3. جميع الحقوق محفوظة.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p class="mb-0">صُنع بـ <i class="bi bi-heart-fill text-danger"></i> في مصر</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* استيراد خطوط احترافية حديثة */
+@@import url('https://fonts.googleapis.com/css2?family=Inter:wght@@300;400;500;600;700;800;900&family=Space+Grotesk:wght@@300;400;500;600;700&display=swap');
+
+/* الطباعة الحديثة */
+.hero-text-content {
+  font-family: 'Inter', 'Space Grotesk', sans-serif;
+}
+
+.hero-premium-title {
+  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -2px;
+  margin-bottom: 1rem !important;
+  line-height: 1.1;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+/* أنماط الرسوم المتحركة للكتابة */
+.hero-premium-subtitle-large {
+  font-family: 'Inter', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: white;
+  margin: 0.5rem 0 0 0;
+  min-height: 60px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  letter-spacing: -0.8px;
+  line-height: 1.3;
+}
+
+.hero-premium-subtitle {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+}
+
+#heroTitle {
+  min-height: 80px;
+  margin-bottom: 0.5rem;
+}
+
+#heroSubtitle1 {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#heroSubtitle2 {
+  display: inline;
+  font-size: inherit;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  margin-left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#heroSubtitle2.visible {
+  opacity: 1;
+}
+
+/* رسوم متحركة بألوان علم مصر لكلمة رحال */
+/* Egyptian Flag Text Animation - Optimized */
+/* Egyptian Flag Text Animation - Color Cycle */
+/* Egyptian Flag Text Animation - Gradient Flow */
+/* Egyptian Flag Text Animation - Pure Text */
+.egypt-flag-text {
+  font-weight: 800;
+  display: inline-block;
+  background: linear-gradient(90deg, #ce1126 0%, #ffffff 33%, #000000 66%, #ce1126 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: egyptFlagFlow 3s linear infinite;
+  text-shadow: none !important;
+  padding: 0;
+  margin: 0;
+}
+
+        @@keyframes egyptFlagFlow {
+          0% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  background: white;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  background: white;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+</style>
+
+<script>
+// وظيفة الرسوم المتحركة للكتابة
+function typeWriter(element, text, speed, callback) {
+  let i = 0;
+  element.innerHTML = '';
+  
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    } else if (callback) {
+      setTimeout(callback, 400);
+    }
+  }
+  
+  type();
+}
+
+// رسوم متحركة للكتابة مع أنماط علم مصر لكلمة رحال
+function typeWriterWithStyle(element, text, speed, callback) {
+  let i = 0;
+  element.innerHTML = '';
+  
+  function type() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      
+      // تطبيق رسوم متحركة بألوان علم مصر على كلمة 'رحال'
+      if (element.id === 'heroTitle') {
+        const content = element.innerHTML;
+        element.innerHTML = content.replace(/رحال/g, '<span class="rahaal-text">رحال</span>');
+      }
+      
+      i++;
+      setTimeout(type, speed);
+    } else if (callback) {
+      setTimeout(callback, 400);
+    }
+  }
+  
+  type();
+}
+
+// Animation بسيط وواضح
+document.addEventListener('DOMContentLoaded', function() {
+  const heroTitle = document.getElementById('heroTitle');
+  const heroSubtitle1 = document.getElementById('heroSubtitle1');
+
+  function typeText(el, text, speed = 50, keyword = 'رحال') {
+    el.textContent = '';
+    el.style.opacity = '1';
+    const cursor = document.createElement('span');
+    cursor.className = 'typing-cursor';
+    el.appendChild(cursor);
+    let i = 0;
+    function step() {
+      if (i < text.length) {
+        cursor.insertAdjacentText('beforebegin', text[i]);
+        i++;
+        setTimeout(step, speed);
+      } else {
+        el.removeChild(cursor);
+        el.innerHTML = el.textContent.replace(new RegExp(keyword, 'g'), '<span class="egypt-flag-text">'+keyword+'</span>');
+      }
+    }
+    step();
+  }
+
+  setTimeout(() => {
+    typeText(heroTitle, 'مرحبا بك في رحال', 45);
+    setTimeout(() => {
+      typeText(heroSubtitle1, 'رحلتك تبدأ هنا', 35, 'رحال');
+    }, 600);
+  }, 300);
+});
+</script>
+
+<style>
+/* Animation نظيف بدون blur */
+.char {
+  display: inline;
+  opacity: 0;
+  animation: show 0.3s ease forwards;
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+@@keyframes show {
+  to { opacity: 1; }
+}
+
+/* Hero Title */
+.hero-premium-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  letter-spacing: 0 !important;
+  word-spacing: 0.2em !important;
+}
+
+/* Hero Subtitle */
+.hero-premium-subtitle-large {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 1rem;
+  font-family: 'Tajawal', 'Almarai', 'Cairo', sans-serif;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+  letter-spacing: -0.02em !important;
+  word-spacing: 0.1em !important;
+  font-feature-settings: 'liga' on, 'calt' on;
+}
+
+/* علم مصر - Enhanced animation with horizontal color movement */
+/* Egyptian flag animation moved to optimized block above */
+
+/* Hero text container floating animation */
+.hero-text-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+@@keyframes heroFloat {
+  0%, 100% { 
+    transform: translateY(0px);
+  }
+  50% { 
+    transform: translateY(-12px);
+  }
+}
+
+/* Enhanced hero title styling */
+.hero-premium-title {
+  font-family: 'Cairo', 'Tajawal', 'Space Grotesk', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth transitions on all devices */
+@@media (prefers-reduced-motion: no-preference) {
+  .hero-text-content {
+    animation: heroFloat 6s ease-in-out infinite;
+  }
+}
+
+/* Respect reduced motion preference */
+@@media (prefers-reduced-motion: reduce) {
+  .hero-text-content {
+    animation: none;
+  }
+}
+
+</style>
+
+@section Scripts {
+    <script src="~/js/skeleton-loader.js"></script>
+    <script src="~/js/advanced-performance-loader.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Skeleton Loader
+            const loader = new SkeletonLoader({
+                minDisplayTime: 1000 // Give slightly more time for home page
+            });
+            
+            // Register home universities slider
+            const skeleton = document.getElementById('homeUniversitiesSkeleton');
+            const content = document.getElementById('adsSlider');
+            
+            if (skeleton && content) {
+                loader.register(skeleton, content);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,125 @@
+/* Typing Animation Styles */
+.typing-animation {
+    position: relative;
+    overflow: hidden;
+}
+
+.typing-animation h2 {
+    border-right: 3px solid var(--bs-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 4s steps(60, end), blink-caret 0.75s step-end infinite;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.4;
+}
+
+@keyframes typing {
+    from { 
+        width: 0; 
+    }
+    to { 
+        width: 100%; 
+    }
+}
+
+@keyframes blink-caret {
+    from, to { 
+        border-color: transparent; 
+    }
+    50% { 
+        border-color: var(--bs-primary); 
+    }
+}
+
+/* Service Cards Animation */
+.service-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+    border-color: var(--bs-primary);
+}
+
+.service-icon i {
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon i {
+    transform: scale(1.1);
+}
+
+/* Vision and Mission Cards */
+.vision-card, .mission-card {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.vision-card:hover {
+    border-color: var(--bs-primary);
+    transform: translateY(-3px);
+}
+
+.mission-card:hover {
+    border-color: var(--bs-success);
+    transform: translateY(-3px);
+}
+
+/* Advantage Items Animation */
+.advantage-item {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.advantage-item:hover {
+    background-color: rgba(0,0,0,0.05);
+    transform: translateY(-3px);
+}
+
+.advantage-icon i {
+    transition: all 0.3s ease;
+}
+
+.advantage-item:hover .advantage-icon i {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .typing-animation h2 {
+        font-size: 1.5rem;
+        animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+    
+    .service-card, .vision-card, .mission-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* RTL Support for Arabic */
+[dir="rtl"] .typing-animation h2 {
+    border-right: none;
+    border-left: 3px solid var(--bs-primary);
+    text-align: right;
+}
+
+/* Fade in animation for content sections */
+.about-content section {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.about-content section:nth-child(1) { animation-delay: 0.2s; }
+.about-content section:nth-child(2) { animation-delay: 0.4s; }
+.about-content section:nth-child(3) { animation-delay: 0.6s; }
+.about-content section:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

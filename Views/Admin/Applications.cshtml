@@ -1,0 +1,544 @@
+@model List<StudyInEgyptMVC.Models.ApplicationForm>
+@{
+    ViewData["Title"] = "Applications Management | إدارة الطلبات";
+}
+
+<link rel="stylesheet" href="~/css/admin-dark.css" />
+
+@if (Model == null || !Model.Any())
+{
+    <div class="container-fluid py-4">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            No applications found. | لا توجد طلبات.
+        </div>
+    </div>
+    return;
+}
+
+<div class="container-fluid py-4">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1">
+        <i class="bi bi-file-earmark-text text-primary me-2"></i>
+        Applications Management
+      </h1>
+      <p class="text-muted mb-0">إدارة ومتابعة طلبات الالتحاق</p>
+    </div>
+    <div>
+      <span class="badge bg-primary fs-6">
+        <i class="bi bi-files me-1"></i>
+        @Model.Count() Applications
+      </span>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card stats-card bg-gradient-primary text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">Total Applications</div>
+              <div class="stats-value">@Model.Count()</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-inbox-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card stats-card bg-gradient-success text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">Approved</div>
+              <div class="stats-value">@Model.Count(a => a.Status == "Approved")</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card stats-card bg-gradient-warning text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">Pending</div>
+              <div class="stats-value">@Model.Count(a => a.Status == "Pending" || a.Status == "New")</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-clock-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card stats-card bg-gradient-danger text-white animated-card stats-card-animated">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="stats-label">Rejected</div>
+              <div class="stats-value">@Model.Count(a => a.Status == "Rejected")</div>
+            </div>
+            <div class="stats-icon">
+              <i class="bi bi-x-circle-fill"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters & Search -->
+  <div class="card mb-4 glow-border">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" id="searchInput" class="form-control focus-glow" placeholder="Search by name, email, program...">
+          </div>
+        </div>
+        <div class="col-md-2">
+          <select id="statusFilter" class="form-select">
+            <option value="">All Status</option>
+            <option value="New">New</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="typeFilter" class="form-select">
+            <option value="">All Types</option>
+            <option value="Postgraduate">Postgraduate</option>
+            <option value="University">University</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select id="sortBy" class="form-select">
+            <option value="date-desc">Latest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="name-asc">Name A-Z</option>
+            <option value="name-desc">Name Z-A</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+            <i class="bi bi-arrow-clockwise me-1"></i>
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications Table -->
+  <div class="card shimmer-effect">
+    <div class="card-body p-0">
+      @if (!Model.Any())
+      {
+        <div class="text-center py-5">
+          <i class="bi bi-inbox display-1 text-muted"></i>
+          <p class="text-muted mt-3">No applications yet</p>
+        </div>
+      }
+      else
+      {
+        <div class="table-responsive">
+          <table class="table table-hover table-sm mb-0" id="applicationsTable">
+            <thead class="table-light">
+              <tr>
+                <th width="60">#</th>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Program</th>
+                <th width="120">Type</th>
+                <th width="120">Status</th>
+                <th width="150">Date</th>
+                <th width="120">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @foreach (var app in Model.OrderByDescending(a => a.CreatedAt))
+              {
+                <tr class="application-row" 
+                    data-name="@(app.StudentName?.ToLower() ?? "")" 
+                    data-email="@(app.Email?.ToLower() ?? "")" 
+                    data-program="@(app.Program?.ToLower() ?? "")" 
+                    data-status="@app.Status" 
+                    data-type="@app.UserType"
+                    data-date="@app.CreatedAt.Ticks">
+                  <td class="fw-bold text-muted">#@app.Id</td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="avatar-circle me-2">@(app.StudentName?.Substring(0, 1).ToUpper() ?? "?")</div>
+                      <div>
+                        <div class="fw-semibold">@app.StudentName</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <small class="text-muted">
+                      <i class="bi bi-envelope me-1"></i>
+                      @app.Email
+                    </small>
+                  </td>
+                  <td>
+                    <span class="badge bg-light text-dark border">
+                      <i class="bi bi-book me-1"></i>
+                      @app.Program
+                    </span>
+                  </td>
+                  <td>
+                    @if (app.UserType == "Postgraduate")
+                    {
+                      <span class="badge bg-info">
+                        <i class="bi bi-mortarboard me-1"></i>
+                        Postgraduate
+                      </span>
+                    }
+                    else
+                    {
+                      <span class="badge bg-secondary">
+                        <i class="bi bi-building me-1"></i>
+                        University
+                      </span>
+                    }
+                  </td>
+                  <td>
+                    @switch (app.Status)
+                    {
+                      case "Approved":
+                        <span class="badge bg-success">
+                          <i class="bi bi-check-circle me-1"></i>
+                          Approved
+                        </span>
+                        break;
+                      case "Rejected":
+                        <span class="badge bg-danger">
+                          <i class="bi bi-x-circle me-1"></i>
+                          Rejected
+                        </span>
+                        break;
+                      case "Pending":
+                        <span class="badge bg-warning">
+                          <i class="bi bi-clock me-1"></i>
+                          Pending
+                        </span>
+                        break;
+                      default:
+                        <span class="badge bg-primary">
+                          <i class="bi bi-stars me-1"></i>
+                          New
+                        </span>
+                        break;
+                    }
+                  </td>
+                  <td>
+                    <small class="text-muted">
+                      <i class="bi bi-calendar3 me-1"></i>
+                      @app.CreatedAt.ToString("dd MMM yyyy")
+                      <br>
+                      <i class="bi bi-clock me-1"></i>
+                      @app.CreatedAt.ToString("HH:mm")
+                    </small>
+                  </td>
+                  <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                      <button class="btn btn-outline-primary animated-btn" 
+                              data-bs-toggle="modal" 
+                              data-bs-target="#viewModal" 
+                              onclick="viewApplication(@app.Id, '@app.StudentName', '@app.Email', '@(app.Phone ?? "")', '@(app.Program ?? "N/A")', '@app.UserType', '@app.Status', '@app.CreatedAt', '@(app.SelectedPackage ?? "")')" 
+                              title="View Details">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                      <button class="btn btn-outline-danger animated-btn" 
+                              onclick="if(confirm('Are you sure?')) { /* Delete logic */ }" 
+                              title="Delete">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="mt-4">
+    <a class="btn btn-secondary" href="@Url.Action("Index","Admin")">
+      <i class="bi bi-arrow-left me-1"></i>
+      Back to Dashboard
+    </a>
+  </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-file-earmark-text me-2"></i>
+          Application Details
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Content will be populated by JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+[data-theme="dark"] .table-light { background: #1b2340 !important; color: #eef2ff !important; }
+[data-theme="dark"] .table-hover tbody tr:hover { background: #141a2e; }
+[data-theme="dark"] .application-row:hover { background: #141a2e; }
+.bg-gradient-primary { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); }
+.bg-gradient-success { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+.bg-gradient-warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+.bg-gradient-danger  { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.stats-card {
+  border: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.stats-label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+
+.stats-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stats-icon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.bg-gradient-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.bg-gradient-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.application-row {
+  transition: all 0.2s ease;
+}
+
+.application-row:hover {
+  background-color: #f8f9fa;
+}
+
+thead th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f8f9fa;
+}
+</style>
+
+<script>
+let originalRows = [];
+
+function viewApplication(id, name, email, phone, program, type, status, date, selectedPackage) {
+  document.getElementById('modalBody').innerHTML = `
+    <div class="row g-3">
+      <div class="col-12">
+        <div class="alert alert-primary d-flex align-items-center" role="alert">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          <div>
+            <strong>Application ID:</strong> #${id}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-person me-1"></i>
+          Student Name
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${name}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-envelope me-1"></i>
+          Email
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${email}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-telephone me-1"></i>
+          Phone Number
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${phone || 'Not provided'}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-book me-1"></i>
+          Program
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${program}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-tag me-1"></i>
+          Type
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${type}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-flag me-1"></i>
+          Status
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${status}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-calendar me-1"></i>
+          Submitted Date
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light">${date}</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">
+          <i class="bi bi-gift-fill me-1" style="color: #667eea;"></i>
+          Selected Package
+        </label>
+        <div class="form-control-plaintext border rounded p-2 bg-light" style="color: ${selectedPackage ? '#667eea' : '#6c757d'}; font-weight: ${selectedPackage ? '600' : 'normal'};">
+          ${selectedPackage || 'No Package Selected'}
+        </div>
+      </div>
+      <div class="col-12">
+        <hr class="my-3">
+        <div class="d-flex gap-2 justify-content-center">
+          ${phone ? `<a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}" target="_blank" class="btn btn-success">
+            <i class="bi bi-whatsapp me-2"></i>Contact on WhatsApp
+          </a>` : ''}
+          <a href="/Admin/SendMessage?applicationId=${id}" class="btn btn-primary">
+            <i class="bi bi-envelope-fill me-2"></i>Send Message
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function applyFilters() {
+  const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  const statusFilter = document.getElementById('statusFilter').value;
+  const typeFilter = document.getElementById('typeFilter').value;
+  const sortBy = document.getElementById('sortBy').value;
+  
+  let rows = Array.from(document.querySelectorAll('.application-row'));
+  
+  // Filter
+  rows.forEach(row => {
+    const name = row.dataset.name;
+    const email = row.dataset.email;
+    const program = row.dataset.program;
+    const status = row.dataset.status;
+    const type = row.dataset.type;
+    
+    const matchesSearch = !searchTerm || name.includes(searchTerm) || email.includes(searchTerm) || program.includes(searchTerm);
+    const matchesStatus = !statusFilter || status === statusFilter;
+    const matchesType = !typeFilter || type === typeFilter;
+    
+    row.style.display = (matchesSearch && matchesStatus && matchesType) ? '' : 'none';
+  });
+  
+  // Sort
+  const visibleRows = rows.filter(row => row.style.display !== 'none');
+  const tbody = document.querySelector('#applicationsTable tbody');
+  
+  visibleRows.sort((a, b) => {
+    switch(sortBy) {
+      case 'date-desc':
+        return parseInt(b.dataset.date) - parseInt(a.dataset.date);
+      case 'date-asc':
+        return parseInt(a.dataset.date) - parseInt(b.dataset.date);
+      case 'name-asc':
+        return a.dataset.name.localeCompare(b.dataset.name);
+      case 'name-desc':
+        return b.dataset.name.localeCompare(a.dataset.name);
+      default:
+        return 0;
+    }
+  });
+  
+  visibleRows.forEach(row => tbody.appendChild(row));
+}
+
+function resetFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('statusFilter').value = '';
+  document.getElementById('typeFilter').value = '';
+  document.getElementById('sortBy').value = 'date-desc';
+  applyFilters();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  originalRows = Array.from(document.querySelectorAll('.application-row'));
+  
+  document.getElementById('searchInput')?.addEventListener('input', applyFilters);
+  document.getElementById('statusFilter')?.addEventListener('change', applyFilters);
+  document.getElementById('typeFilter')?.addEventListener('change', applyFilters);
+  document.getElementById('sortBy')?.addEventListener('change', applyFilters);
+});
+</script>

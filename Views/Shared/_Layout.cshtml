@@ -1,0 +1,299 @@
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Localization
+@inject SignInManager<StudyInEgyptMVC.Models.ApplicationUser> SignInManager
+@inject UserManager<StudyInEgyptMVC.Models.ApplicationUser> UserManager
+@inject Microsoft.Extensions.Localization.IStringLocalizer<StudyInEgyptMVC.Resources.SharedResource> L
+@{
+    var two = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = two == "ar";
+}
+<!DOCTYPE html>
+<html lang="@System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Rahaal - @ViewData["Title"]</title>
+    @if (isRtl)
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/animated-border.css" />
+    <link rel="stylesheet" href="/css/welcome-animations.css" />
+    <link rel="stylesheet" href="/css/modern-home.css" />
+    <link rel="stylesheet" href="/css/premium-effects.css" />
+    <link rel="stylesheet" href="/css/modern-universities.css" />
+    <link rel="stylesheet" href="/css/packages.css" />
+    <link rel="stylesheet" href="/css/packages-popup.css" />
+    <link rel="stylesheet" href="/css/site.css?v=8.0" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/scroll-animations.css" />
+    @if (isRtl)
+    {
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    }
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="/js/site.js?v=5.0"></script>
+    <script src="/js/modern-universities.js"></script>
+    <script src="/js/welcome-screen.js"></script>
+    <script src="/js/packages-popup.js"></script>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body dir="@(isRtl ? "rtl" : "ltr")">
+    @if (SignInManager.IsSignedIn(User) && TempData["ShowWelcome"] != null)
+    {
+        var user = await UserManager.GetUserAsync(User);
+        var isFirstTime = TempData["IsFirstTime"] as bool? ?? false;
+        var culture = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+        @await Html.PartialAsync($"WelcomeScreen.{culture}", (user?.FullName ?? "User", isFirstTime, (string?)null))
+    }
+    <div class="animated-bg" aria-hidden="true"></div>
+    <!-- Success/Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 9999; max-width: 500px;" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <script>
+            setTimeout(function() {
+                var alert = document.querySelector('.alert-success');
+                if (alert) {
+                    var bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }
+            }, 5000);
+        </script>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3" style="z-index: 9999; max-width: 500px;" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <script>
+            setTimeout(function() {
+                var alert = document.querySelector('.alert-danger');
+                if (alert) {
+                    var bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }
+            }, 5000);
+        </script>
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-lg main-nav">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="@Url.Action("Index","Home")">
+                    <img src="/images/logo.svg" alt="Rahaal" class="logo me-2" />
+<span class="brand-text">Rahaal</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+@{
+                    var currCulture = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+                        var navTexts = currCulture == "ar" 
+                            ? new { Home = "الرئيسية", About = "من نحن", Universities = "الجامعات", Packages = "الباقات", Contact = "اتصل بنا", Messages = "الرسائل", Login = "تسجيل الدخول", Register = "إنشاء حساب", Logout = "تسجيل الخروج", AdminPanel = "لوحة التحكم", LanguageArabic = "العربية", LanguageEnglish = "English", LanguageFrench = "Français", ToggleTheme = "تبديل الوضع" }
+                            : currCulture == "fr"
+                            ? new { Home = "Accueil", About = "À propos", Universities = "Universités", Packages = "Forfaits", Contact = "Contact", Messages = "Messages", Login = "Connexion", Register = "S'inscrire", Logout = "Déconnexion", AdminPanel = "Panneau Admin", LanguageArabic = "العربية", LanguageEnglish = "English", LanguageFrench = "Français", ToggleTheme = "Changer thème" }
+                            : new { Home = "Home", About = "About", Universities = "Universities", Packages = "Packages", Contact = "Contact", Messages = "Messages", Login = "Login", Register = "Sign Up", Logout = "Logout", AdminPanel = "Admin Panel", LanguageArabic = "العربية", LanguageEnglish = "English", LanguageFrench = "Français", ToggleTheme = "Toggle Theme" };
+                    }
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home", new { culture = currCulture })">@navTexts.Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("About","Home", new { culture = currCulture })">@navTexts.About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Universities", new { culture = currCulture })">@navTexts.Universities</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Packages", new { culture = currCulture })">@navTexts.Packages</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Contact","Home", new { culture = currCulture })">@navTexts.Contact</a></li>
+                        @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" href="@Url.Action("Index","Messages")" title="@navTexts.Messages">
+                                    <i class="bi bi-envelope-fill"></i> @navTexts.Messages
+                                    <span class="notification-badge" id="msgBadge" style="display: none;"></span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item dropdown me-2">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-label="Language Switcher">
+                                <i class="bi bi-globe"></i> @System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName.ToUpper()
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/Localization/SetLanguage?culture=ar">
+                                    <i class="bi bi-translate"></i> @navTexts.LanguageArabic
+                                </a></li>
+                                <li><a class="dropdown-item" href="/Localization/SetLanguage?culture=en">
+                                    <i class="bi bi-translate"></i> @navTexts.LanguageEnglish
+                                </a></li>
+                                <li><a class="dropdown-item" href="/Localization/SetLanguage?culture=fr">
+                                    <i class="bi bi-translate"></i> @navTexts.LanguageFrench
+                                </a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item me-2">
+                            <button class="btn btn-icon" id="themeToggle" title="@navTexts.ToggleTheme">
+                                <i class="bi bi-moon-stars"></i>
+                            </button>
+                        </li>
+                        @if (!SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item"><a class="btn btn-primary me-2" href="@Url.Action("Login","Account")">@navTexts.Login</a></li>
+                            <li class="nav-item"><a class="btn btn-outline-primary" href="@Url.Action("Register","Account")">@navTexts.Register</a></li>
+                        }
+                        else
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Admin")">@navTexts.AdminPanel</a></li>
+                            }
+                            <li class="nav-item"><form method="post" asp-controller="Account" asp-action="Logout"><button class="btn btn-outline-danger">@navTexts.Logout</button></form></li>
+                        }
+                        <li class="nav-item ms-2">
+                            <a class="nav-link admin-link" title="@L["AdminEmail"]" href="@Url.Action("AdminLogin","Account")">⚙️</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="position-relative">
+        @RenderBody()
+    </main>
+
+    @* Packages Popup - Language Specific *@
+    @{
+        var popupCulture = System.Threading.Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+        await Html.RenderPartialAsync($"PackagesPopup.{popupCulture}");
+    }
+
+    <footer class="text-center mt-5 py-4 small text-muted">
+        <p class="mb-0">&copy; @DateTime.UtcNow.Year - Rahaal</p>
+    </footer>
+    
+    @* Clear popup session flag on language change *@
+    @if (TempData["LanguageChanged"] != null)
+    {
+        <script>
+            // Clear session storage to show popup after language change
+            sessionStorage.removeItem('packagesPopupShownThisSession');
+        </script>
+    }
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        if (window.AOS) { AOS.init({ duration: 700, easing: 'ease-out-quart', once: true, offset: 60 }); }
+        
+        // Update message notification badge
+        @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Admin"))
+        {
+          <text>
+          function updateMessageBadge() {
+            fetch('@Url.Action("GetUnreadCount", "Messages")')
+              .then(res => res.json())
+              .then(data => {
+                const badge = document.getElementById('msgBadge');
+                if (data.count > 0) {
+                  badge.textContent = data.count;
+                  badge.style.display = 'flex';
+                } else {
+                  badge.style.display = 'none';
+                }
+              })
+              .catch(err => console.error('Error fetching messages:', err));
+          }
+          
+          // Update badge on load and every 30 seconds
+          updateMessageBadge();
+          setInterval(updateMessageBadge, 30000);
+          </text>
+        }
+      });
+    </script>
+    
+    @* Scroll Animation System *@
+    <script src="/js/animation-performance.js" defer></script>
+    <script src="/js/device-detector.js" defer></script>
+    <script src="/js/animation-fallbacks.js" defer></script>
+    <script src="/js/browser-compatibility.js" defer></script>
+    <script src="/js/performance-monitor.js" defer></script>
+    <script src="/js/accessibility-manager.js" defer></script>
+    <script src="/js/animation-manager.js" defer></script>
+    <script src="/js/stagger-manager.js" defer></script>
+    <script src="/js/scroll-animation-controller.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Determine if we're in development or production
+        var isDevelopment = @(System.Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development" ? "true" : "false");
+        
+        // Initialize Scroll Animation Controller with device-adaptive configuration
+        if (typeof ScrollAnimationController !== 'undefined') {
+          window.scrollAnimationController = new ScrollAnimationController({
+            // Observer settings
+            rootMargin: '0px 0px -10% 0px',
+            threshold: 0.1,
+            
+            // Animation settings (will be overridden by device detection)
+            defaultDuration: 600,
+            defaultEasing: 'cubic-bezier(0.4, 0, 0.2, 1)', // Refined smooth easing
+            enableStagger: true,
+            staggerDelay: 100,
+            
+            // Performance settings (will be adjusted per device)
+            enablePerformanceMonitoring: true,
+            targetFPS: 60,
+            lowFPSThreshold: 30,
+            
+            // Accessibility settings
+            respectReducedMotion: true,
+            enableKeyboardFocus: true,
+            
+            // Feature flags (will be adjusted per device)
+            enableParallax: true,
+            enableMutationObserver: true,
+            
+            // Device-adaptive settings
+            enableDeviceAdaptation: true,
+            
+            // Debug mode - enabled in development, disabled in production
+            debug: isDevelopment
+          });
+          
+          // Log initialization in development mode
+          if (isDevelopment) {
+            console.log('[ScrollAnimation] System initialized');
+            console.log('[ScrollAnimation] Device type:', window.scrollAnimationController.getDeviceType());
+            console.log('[ScrollAnimation] Device config:', window.scrollAnimationController.getDeviceConfig());
+            console.log('[ScrollAnimation] Applied settings:', window.scrollAnimationController.getOptions());
+          }
+          
+          // Listen for device type changes
+          window.scrollAnimationController.on('deviceTypeChange', function(data) {
+            if (isDevelopment) {
+              console.log('[ScrollAnimation] Device type changed:', data.previousType, '→', data.currentType);
+            }
+          });
+        } else {
+          console.warn('[ScrollAnimation] ScrollAnimationController not found. Animation system not initialized.');
+        }
+      });
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

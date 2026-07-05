@@ -1,0 +1,578 @@
+@model IEnumerable<StudyInEgyptMVC.Models.ApplicationForm>
+@{
+    ViewData["Title"] = "رسائلي";
+    var user = ViewBag.User as StudyInEgyptMVC.Models.ApplicationUser;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Study In Egypt</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ce1126;
+            --dark: #0f172a;
+            --darker: #050813;
+            --card-bg: rgba(15, 23, 42, 0.95);
+            --border: rgba(206, 17, 38, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(ellipse at top, #1b2735 0%, #090a0f 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Stars Background */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star-bg {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @@keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation Bar */
+        .student-nav {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-shadow: 0 0 20px rgba(206, 17, 38, 0.6);
+        }
+
+        .nav-brand i {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse-icon 2s ease-in-out infinite;
+        }
+
+        @@keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link-custom {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-link-custom:hover {
+            color: white;
+            background: rgba(206, 17, 38, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-link-custom.active {
+            background: linear-gradient(135deg, var(--primary), #000);
+            color: white;
+            box-shadow: 0 0 20px rgba(206, 17, 38, 0.5);
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding: 3rem 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fade-in-down 1s ease-out;
+        }
+
+        @@keyframes fade-in-down {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--primary), #000);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 40px rgba(206, 17, 38, 0.4);
+            animation: float-icon 3s ease-in-out infinite;
+        }
+
+        @@keyframes float-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(206, 17, 38, 0.6);
+            animation: glow-text 2s ease-in-out infinite;
+        }
+
+        @@keyframes glow-text {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(206, 17, 38, 0.6),
+                             0 0 40px rgba(206, 17, 38, 0.4);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(206, 17, 38, 0.8),
+                             0 0 60px rgba(206, 17, 38, 0.6);
+            }
+        }
+
+        .page-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: fade-in-up 1s ease-out backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @@keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(206, 17, 38, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(206, 17, 38, 0.4);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--primary), #000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(206, 17, 38, 0.4);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(206, 17, 38, 0.6);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 0.5rem;
+        }
+
+        /* Messages Table */
+        .messages-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            animation: fade-in-up 1s ease-out 0.4s backwards;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-shadow: 0 0 15px rgba(206, 17, 38, 0.5);
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .table-custom {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.75rem;
+        }
+
+        .table-custom thead {
+            background: linear-gradient(135deg, var(--primary), #000);
+            color: white;
+        }
+
+        .table-custom th {
+            padding: 1rem;
+            text-align: right;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table-custom th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .table-custom th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .table-custom tbody tr {
+            background: rgba(30, 41, 59, 0.6);
+            transition: all 0.3s;
+        }
+
+        .table-custom tbody tr:hover {
+            background: rgba(30, 41, 59, 0.9);
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(206, 17, 38, 0.3);
+        }
+
+        .table-custom td {
+            padding: 1.25rem 1rem;
+            border: none;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .table-custom tbody tr td:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .table-custom tbody tr td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+        }
+
+        .status-approved {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid #10b981;
+        }
+
+        .status-rejected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--primary), #000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-custom {
+                font-size: 0.875rem;
+            }
+
+            .table-custom th,
+            .table-custom td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<div class="stars-bg" id="stars-bg"></div>
+
+<!-- Navigation -->
+<nav class="student-nav">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+            <a href="@Url.Action("Index", "Home")" class="nav-brand">
+                <i class="bi bi-rocket-takeoff-fill"></i>
+                Study In Egypt
+            </a>
+            <ul class="nav-menu">
+                <li><a href="@Url.Action("Index", "Home")" class="nav-link-custom"><i class="bi bi-house-fill me-2"></i>الرئيسية</a></li>
+                <li><a href="@Url.Action("StudentMessages", "Dashboard")" class="nav-link-custom active"><i class="bi bi-envelope-fill me-2"></i>رسائلي</a></li>
+                <li><a href="@Url.Action("About", "Home")" class="nav-link-custom"><i class="bi bi-info-circle-fill me-2"></i>عنا</a></li>
+                <li><a href="@Url.Action("Logout", "Account")" class="nav-link-custom"><i class="bi bi-box-arrow-left me-2"></i>خروج</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main-container">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-icon">
+                <i class="bi bi-envelope-heart-fill"></i>
+            </div>
+            <h1 class="page-title">رسائلي وطلباتي</h1>
+            <p class="page-subtitle">تابع حالة طلباتك والرسائل الخاصة بك</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-inbox-fill"></i>
+                </div>
+                <div class="stat-value">@Model.Count()</div>
+                <div class="stat-label">إجمالي الرسائل</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <div class="stat-value">@Model.Count(m => m.Status == "Pending")</div>
+                <div class="stat-label">قيد المراجعة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <div class="stat-value">@Model.Count(m => m.Status == "Approved")</div>
+                <div class="stat-label">تم الموافقة</div>
+            </div>
+        </div>
+
+        <!-- Messages Table -->
+        <div class="messages-section">
+            <h2 class="section-title">
+                <i class="bi bi-list-ul"></i>
+                جميع الرسائل والطلبات
+            </h2>
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>الاسم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>البرنامج</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderByDescending(m => m.CreatedAt))
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.StudentName</td>
+                                    <td>@item.Email</td>
+                                    <td>@item.Program</td>
+                                    <td>
+                                        @if (item.Status == "Pending")
+                                        {
+                                            <span class="status-badge status-pending">
+                                                <i class="bi bi-clock me-1"></i>قيد المراجعة
+                                            </span>
+                                        }
+                                        else if (item.Status == "Approved")
+                                        {
+                                            <span class="status-badge status-approved">
+                                                <i class="bi bi-check-circle me-1"></i>تمت الموافقة
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge status-rejected">
+                                                <i class="bi bi-x-circle me-1"></i>مرفوض
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>@item.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="bi bi-inbox"></i>
+                    </div>
+                    <p class="empty-text">لا توجد رسائل حتى الآن</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+// Generate Stars
+const starsBg = document.getElementById('stars-bg');
+for (let i = 0; i < 150; i++) {
+    const star = document.createElement('div');
+    star.className = 'star-bg';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    starsBg.appendChild(star);
+}
+
+// Initialize AOS
+AOS.init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+## Visual Studio and .NET
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Build results
+publish/
+*.rar
+*.zip
+
+## .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## NuGet Packages
+*.nupkg
+*.snupkg
+**/packages/*
+
+## Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+## Sensitive Files
+appsettings.*.json
+!appsettings.json
+!appsettings.Production.json
+.env
+*.pfx
+*.p12
+
+## Temporary Files
+*.tmp
+*.temp
+*.cache
+*.log
+*.bak
+*.swp
+*~
+
+## OS Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Documentation (keep deployment docs)
+*.md
+!README.md
+!DEPLOYMENT.md
+!DEPLOYMENT-EN.md
+!QUICKSTART.md
+!SECURITY.md
+
+## User-specific files
+users_list.txt
+users_with_hash.txt
+*.exe
+!dotnet*.exe
+
+## Test files
+test-*.html
+mobile-*.html
+browser-*.html
+performance-*.md
+
+## SQL files (keep seed data)
+*.sql
+!SeedData.sql
+!SeedGalleryData.sql
+
+## Custom directories
+.config/
+.kiro/
+backup/
+backups/
+
+## Node modules (if any)
+node_modules/
+npm-debug.log

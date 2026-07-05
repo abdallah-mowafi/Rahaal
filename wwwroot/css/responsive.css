@@ -1,0 +1,163 @@
+/* 
+ * ملف التصميم المتجاوب - Responsive Design
+ * يحتوي على كافة التعديلات اللازمة لجعل الموقع متجاوب مع جميع أحجام الشاشات
+ */
+
+/* تعديلات عامة للتصميم المتجاوب */
+html {
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* الشاشات الكبيرة - Large Screens */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+}
+
+/* الشاشات المتوسطة - Medium Screens */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .container {
+        max-width: 960px;
+        margin: 0 auto;
+    }
+    
+    /* تعديلات للقوائم والعناصر الرئيسية */
+    .hero-premium-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-premium-subtitle-large {
+        font-size: 1.8rem;
+    }
+    
+    /* تعديلات للبطاقات والأقسام */
+    .registration-cards {
+        gap: 15px;
+    }
+}
+
+/* الشاشات الصغيرة - Small Screens */
+@media (max-width: 991px) and (min-width: 768px) {
+    .container {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+    
+    /* تعديلات للقوائم والعناصر الرئيسية */
+    .hero-premium-title {
+        font-size: 2.2rem;
+    }
+    
+    .hero-premium-subtitle-large {
+        font-size: 1.5rem;
+    }
+    
+    /* تعديلات للبطاقات والأقسام */
+    .registration-cards {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .reg-card {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    /* تعديلات للقائمة العلوية */
+    .navbar-nav {
+        flex-direction: column;
+    }
+}
+
+/* الشاشات الصغيرة جداً - Extra Small Screens */
+@media (max-width: 767px) {
+    .container {
+        width: 100%;
+        padding: 0 15px;
+    }
+    
+    /* تعديلات للقوائم والعناصر الرئيسية */
+    .hero-premium-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-premium-subtitle-large {
+        font-size: 1.2rem;
+    }
+    
+    /* تعديلات للبطاقات والأقسام */
+    .registration-cards {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .reg-card {
+        width: 100%;
+    }
+    
+    /* تعديلات للقائمة العلوية */
+    .navbar-nav {
+        flex-direction: column;
+    }
+    
+    /* تعديلات للنماذج */
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    /* تعديلات للجداول */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    /* تعديلات للرسائل */
+    .messages-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .messages-stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* الشاشات الصغيرة جداً جداً - Mobile Screens */
+@media (max-width: 480px) {
+    /* تعديلات للقوائم والعناصر الرئيسية */
+    .hero-premium-title {
+        font-size: 1.5rem;
+    }
+    
+    .hero-premium-subtitle-large {
+        font-size: 1rem;
+    }
+    
+    /* تعديلات للأزرار */
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    /* تعديلات للنماذج */
+    input, select, textarea {
+        font-size: 16px; /* لمنع التكبير التلقائي في iOS */
+    }
+}
+
+/* تعديلات للوضع المظلم - Dark Mode */
+@media (prefers-color-scheme: dark) {
+    /* تعديلات الوضع المظلم هنا */
+}

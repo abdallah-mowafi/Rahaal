@@ -1,0 +1,331 @@
+@model StudyInEgyptMVC.Models.StudentMessage
+@{
+    ViewData["Title"] = "Message Details";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.message-detail-container {
+  min-height: 100vh;
+  padding: 40px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: white;
+  color: #6c757d;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: #ce1126;
+  color: white;
+  transform: translateX(5px);
+}
+
+.message-detail-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.message-detail-header {
+  background: linear-gradient(135deg, #ce1126, #a00d1e);
+  padding: 40px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.message-detail-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.1), transparent);
+  border-radius: 50%;
+}
+
+.message-type-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  margin-bottom: 20px;
+}
+
+.message-detail-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+  line-height: 1.3;
+}
+
+.message-meta {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  opacity: 0.9;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.message-detail-body {
+  padding: 40px;
+}
+
+.message-content-full {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #495057;
+  margin-bottom: 40px;
+}
+
+.message-footer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 40px;
+  background: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.admin-info-large {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-avatar-large {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ce1126, #a00d1e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(206, 17, 38, 0.3);
+}
+
+.admin-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-name {
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 1.1rem;
+}
+
+.admin-role {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.message-actions-large {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-action-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary-large {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-danger-large {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+.read-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.read-indicator.read {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.read-indicator.unread {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  animation: pulse-indicator 2s ease-in-out infinite;
+}
+
+@@keyframes pulse-indicator {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@@media (max-width: 768px) {
+  .message-detail-header {
+    padding: 30px 20px;
+  }
+  
+  .message-detail-title {
+    font-size: 1.5rem;
+  }
+  
+  .message-detail-body {
+    padding: 30px 20px;
+  }
+  
+  .message-footer-info {
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .message-actions-large {
+    width: 100%;
+  }
+  
+  .btn-action-large {
+    flex: 1;
+    justify-content: center;
+  }
+}
+</style>
+
+<div class="message-detail-container">
+  <div class="container">
+    <a href="@Url.Action("Index")" class="back-button">
+      <i class="bi bi-arrow-right"></i>
+      Back to Messages
+    </a>
+
+    <div class="message-detail-card" data-aos="fade-up">
+      <div class="message-detail-header">
+        <div class="message-type-large @(Model.Type?.ToLower() ?? "info")">
+          <i class="bi bi-@(Model.Type?.ToLower() switch {
+            "success" => "check-circle-fill",
+            "warning" => "exclamation-triangle-fill",
+            "error" => "x-circle-fill",
+            _ => "info-circle-fill"
+          })"></i>
+          @(Model.Type ?? "Info")
+        </div>
+
+        <h1 class="message-detail-title">@Model.Title</h1>
+
+        <div class="message-meta">
+          <div class="meta-item">
+            <i class="bi bi-clock"></i>
+            <span>@Model.CreatedAt.ToString("MMMM dd, yyyy 'at' hh:mm tt")</span>
+          </div>
+          
+          @if (Model.IsRead && Model.ReadAt.HasValue)
+          {
+            <div class="meta-item">
+              <i class="bi bi-eye"></i>
+              <span>Read on @Model.ReadAt.Value.ToString("MMM dd, yyyy")</span>
+            </div>
+          }
+          
+          <div class="read-indicator @(Model.IsRead ? "read" : "unread")">
+            <i class="bi bi-@(Model.IsRead ? "check-circle-fill" : "circle")"></i>
+            @(Model.IsRead ? "Read" : "Unread")
+          </div>
+        </div>
+      </div>
+
+      <div class="message-detail-body">
+        <div class="message-content-full">
+          @Model.Content
+        </div>
+      </div>
+
+      <div class="message-footer-info">
+        <div class="admin-info-large">
+          <div class="admin-avatar-large">
+            @(Model.Admin?.FullName?.Substring(0, 1).ToUpper() ?? "A")
+          </div>
+          <div class="admin-details">
+            <div class="admin-name">@(Model.Admin?.FullName ?? "Admin")</div>
+            <div class="admin-role">System Administrator</div>
+          </div>
+        </div>
+
+        <div class="message-actions-large">
+          @if (!Model.IsRead)
+          {
+            <form asp-action="MarkAsRead" asp-route-id="@Model.Id" method="post" style="display: inline;">
+              <button type="submit" class="btn-action-large btn-primary-large">
+                <i class="bi bi-check2-circle"></i>
+                Mark as Read
+              </button>
+            </form>
+          }
+          
+          <form asp-action="Delete" asp-route-id="@Model.Id" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this message?')">
+            <button type="submit" class="btn-action-large btn-danger-large">
+              <i class="bi bi-trash"></i>
+              Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

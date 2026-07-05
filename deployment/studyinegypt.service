@@ -1,0 +1,26 @@
+[Unit]
+Description=Study In Egypt ASP.NET Core Web Application
+After=network.target
+
+[Service]
+Type=notify
+# يجب تغيير المسار إلى مسار النشر الفعلي
+WorkingDirectory=/var/www/studyinegypt
+ExecStart=/usr/bin/dotnet /var/www/studyinegypt/StudyInEgyptMVC.dll
+
+# Restart service after 10 seconds if it crashes
+Restart=always
+RestartSec=10
+KillSignal=SIGINT
+SyslogIdentifier=studyinegypt
+User=www-data
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+# تكوين متغيرات البيئة للبيانات الحساسة
+Environment="ConnectionStrings__DefaultConnection=Server=localhost;Database=StudyInEgyptDB;User Id=sa;Password=YourStrong!Password123;TrustServerCertificate=True;MultipleActiveResultSets=true"
+Environment="Email__SenderEmail=your-email@gmail.com"
+Environment="Email__SenderPassword=your-app-password"
+
+[Install]
+WantedBy=multi-user.target

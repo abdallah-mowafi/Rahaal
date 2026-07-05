@@ -1,0 +1,61 @@
+<div class="packages-popup-overlay" id="packagesPopup">
+    <div class="packages-popup-container">
+        <div class="packages-popup-header">
+            <button class="packages-popup-close" onclick="closePackagesPopup()">&times;</button>
+            <h2>🎓 Nos Forfaits Premium</h2>
+            <p>Découvrez le forfait parfait pour votre parcours éducatif en Égypte</p>
+        </div>
+
+        <div class="packages-popup-body">
+            <div class="popup-packages-grid">
+                <!-- Rahaal Basic -->
+                <div class="popup-package-card">
+                    <span class="popup-package-badge">DE BASE</span>
+                    <h3 class="popup-package-title">Rahaal Basic</h3>
+                    <p class="popup-package-description">Le forfait idéal pour les étudiants recherchant un bon départ</p>
+                    <ul class="popup-package-features">
+                        <li>Consultation éducative complète</li>
+                        <li>Préparation des documents</li>
+                        <li>Suivi de candidature</li>
+                        <li>Assistance visa</li>
+                        <li>Support technique continu</li>
+                    </ul>
+                </div>
+
+                <!-- Rahaal Pro -->
+                <div class="popup-package-card">
+                    <span class="popup-package-badge">PROFESSIONNEL</span>
+                    <h3 class="popup-package-title">Rahaal Pro</h3>
+                    <p class="popup-package-description">Expérience avancée avec services supplémentaires pour un confort total</p>
+                    <ul class="popup-package-features">
+                        <li>Toutes les fonctionnalités Basic</li>
+                        <li>Procédures d'admission complètes</li>
+                        <li>Obtention des licences</li>
+                        <li>Documents de voyage</li>
+                        <li>Accueil à l'aéroport</li>
+                    </ul>
+                </div>
+
+                <!-- Rahaal Premium -->
+                <div class="popup-package-card">
+                    <span class="popup-package-badge">COMPLET</span>
+                    <h3 class="popup-package-title">Rahaal Premium</h3>
+                    <p class="popup-package-description">La solution complète couvrant tous vos besoins</p>
+                    <ul class="popup-package-features">
+                        <li>Toutes les fonctionnalités Pro</li>
+                        <li>Recherche de logement</li>
+                        <li>Procédures de demande</li>
+                        <li>Visite d'orientation</li>
+                        <li>Suivi mensuel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="packages-popup-footer">
+            <a href="@Url.Action("Index", "Packages")" class="popup-cta-button" onclick="closePackagesPopup()">
+                Voir les détails complets
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="packages-popup-overlay" id="packagesPopup">
+    <div class="packages-popup-container">
+        <div class="packages-popup-header">
+            <button class="packages-popup-close" onclick="closePackagesPopup()">&times;</button>
+            <h2>🎓 باقاتنا المميزة</h2>
+            <p>اكتشف الباقة المناسبة لرحلتك الدراسية في مصر</p>
+        </div>
+
+        <div class="packages-popup-body">
+            <div class="popup-packages-grid">
+                <!-- Rahaal Basic -->
+                <div class="popup-package-card">
+                    <span class="popup-package-badge">الأساسية</span>
+                    <h3 class="popup-package-title">Rahaal Basic</h3>
+                    <p class="popup-package-description">الباقة المثالية للطلاب الذين يبحثون عن بداية موفقة</p>
+                    <ul class="popup-package-features">
+                        <li>استشارة تعليمية شاملة</li>
+                        <li>تجهيز أوراق القبول</li>
+                        <li>متابعة التقديم</li>
+                        <li>استخراج التأشيرة</li>
+                        <li>دعم فني مستمر</li>
+                    </ul>
+                </div>
+
+                <!-- Rahaal Pro -->
+                <div class="popup-package-card">
+                    <span class="popup-package-badge">المحترفة</span>
+                    <h3 class="popup-package-title">Rahaal Pro</h3>
+                    <p class="popup-package-description">تجربة متقدمة مع خدمات إضافية للراحة الكاملة</p>
+                    <ul class="popup-package-features">
+                        <li>كل مميزات الباقة الأساسية</li>
+                        <li>إنهاء إجراءات القبول</li>
+                        <li>استخراج التراخيص</li>
+                        <li>وثائق السفر والانتقال</li>
+                        <li>استقبال المطار</li>
+                    </ul>
+                </div>
+
+                <!-- Rahaal Premium -->
+                <div class="popup-package-card">
+                    <span class="popup-package-badge">المتكاملة</span>
+                    <h3 class="popup-package-title">Rahaal Premium</h3>
+                    <p class="popup-package-description">الحل الشامل الذي يغطي كل احتياجاتك</p>
+                    <ul class="popup-package-features">
+                        <li>كل مميزات Rahaal Pro</li>
+                        <li>البحث عن السكن المناسب</li>
+                        <li>إجراءات التقديم للسكن</li>
+                        <li>جولة تعريفية بالمنطقة</li>
+                        <li>متابعة شهرية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="packages-popup-footer">
+            <a href="@Url.Action("Index", "Packages")" class="popup-cta-button" onclick="closePackagesPopup()">
+                عرض التفاصيل الكاملة
+            </a>
+        </div>
+    </div>
+</div>

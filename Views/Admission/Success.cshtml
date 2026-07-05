@@ -1,0 +1,205 @@
+@{
+    ViewData["Title"] = "Request Submitted";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.success-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 40px 20px;
+}
+
+.success-card {
+  max-width: 600px;
+  width: 100%;
+  background: white;
+  border-radius: 24px;
+  padding: 60px 40px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.success-icon {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  animation: scaleIn 0.6s ease-out;
+}
+
+@@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-icon i {
+  font-size: 4rem;
+  color: white;
+  animation: checkmark 0.8s ease-out 0.3s both;
+}
+
+@@keyframes checkmark {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.success-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 16px;
+}
+
+.success-message {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin: 0 0 40px;
+  line-height: 1.6;
+}
+
+.success-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary-action {
+  background: linear-gradient(135deg, #ce1126, #ff1744);
+  color: white;
+  box-shadow: 0 4px 12px rgba(206, 17, 38, 0.3);
+}
+
+.btn-primary-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(206, 17, 38, 0.4);
+  color: white;
+}
+
+.btn-secondary-action {
+  background: white;
+  color: #6c757d;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-secondary-action:hover {
+  background: #f8f9fa;
+  border-color: #ce1126;
+  color: #ce1126;
+}
+
+.info-box {
+  background: linear-gradient(135deg, rgba(206, 17, 38, 0.05), rgba(206, 17, 38, 0.02));
+  border: 2px solid rgba(206, 17, 38, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.info-box-title {
+  font-weight: 700;
+  color: #ce1126;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-box-content {
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@@media (max-width: 768px) {
+  .success-card {
+    padding: 40px 24px;
+  }
+  
+  .success-title {
+    font-size: 1.5rem;
+  }
+  
+  .success-actions {
+    flex-direction: column;
+  }
+  
+  .btn-action {
+    width: 100%;
+    justify-content: center;
+  }
+}
+</style>
+
+<div class="success-container">
+  <div class="success-card" data-aos="zoom-in">
+    <div class="success-icon">
+      <i class="bi bi-check-lg"></i>
+    </div>
+
+    <h1 class="success-title">Request Submitted Successfully!</h1>
+    <p class="success-message">
+      Thank you for submitting your admission request. Our team will review your application and contact you soon via email or phone.
+    </p>
+
+    <div class="success-actions">
+      <a href="@Url.Action("Index", "Home")" class="btn-action btn-primary-action">
+        <i class="bi bi-house-fill"></i>
+        Back to Home
+      </a>
+      <a href="@Url.Action("MyRequests", "Admission")" class="btn-action btn-secondary-action">
+        <i class="bi bi-list-ul"></i>
+        View My Requests
+      </a>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">
+        <i class="bi bi-info-circle-fill"></i>
+        What happens next?
+      </div>
+      <p class="info-box-content">
+        1. Our admissions team will review your request within 24-48 hours<br>
+        2. You will receive a confirmation email with next steps<br>
+        3. We may contact you via WhatsApp for additional information<br>
+        4. Check your email regularly for updates
+      </p>
+    </div>
+  </div>
+</div>

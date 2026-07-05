@@ -1,0 +1,640 @@
+@model StudyInEgyptMVC.ViewModels.AboutViewModel
+@inject Microsoft.AspNetCore.Identity.SignInManager<StudyInEgyptMVC.Models.ApplicationUser> SignInManager
+@inject Microsoft.Extensions.Localization.IStringLocalizer<StudyInEgyptMVC.Resources.SharedResource> Localizer
+@{
+    ViewData["Title"] = Model?.Page?.Title ?? "À Propos";
+}
+
+@section Styles {
+    <!-- Unified About Page Styling -->
+    <link rel="stylesheet" href="~/css/about-enhanced-unified.css" />
+}
+
+
+<!-- Animated Background Container -->
+<div class="animated-background-container about-page">
+    <!-- Hero Section -->
+    <section class="hero-section py-5 content-section" id="main-content">
+        <!-- Hero Floating Background Elements -->
+        <div class="hero-floating-elements">
+            <div class="hero-floating-circle large"></div>
+            <div class="hero-floating-circle medium"></div>
+            <div class="hero-floating-circle small"></div>
+            <div class="hero-floating-square large"></div>
+            <div class="hero-floating-square small"></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="hero-content">
+                        <h1 class="hero-headline text-gradient hero-enhanced mb-4 animate-entrance animate-delay-1">Égypte : Votre Destination Idéale pour l'Enseignement Supérieur d'Excellence</h1>
+                        <p class="hero-subheading mb-4 animate-entrance animate-delay-2">La plateforme "Rahaal" est votre passerelle de confiance pour vous inscrire dans les meilleures universités égyptiennes et obtenir une éducation de haute qualité qui vous prépare à un avenir professionnel réussi dans un environnement éducatif prestigieux alliant authenticité et modernité</p>
+                        <a href="#services" class="btn btn-primary btn-lg btn-animated animate-entrance animate-delay-3">Découvrez Nos Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section py-5 bg-light content-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title animate-entrance animate-delay-1">Nos Services Distingués</h2>
+                <p class="section-subtitle animate-entrance animate-delay-2">Nous vous offrons une gamme complète de services pour garantir un parcours éducatif réussi</p>
+            </div>
+        
+        <div class="services-grid stagger-container" data-stagger-delay="100">
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="Service de Facilitation d'Admission Universitaire"
+                 aria-describedby="service-desc-fr-1">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <h4 class="service-title">Facilitation d'Admission Universitaire</h4>
+                    <p class="service-description" id="service-desc-fr-1">Nous vous aidons à choisir la spécialisation appropriée et l'université la plus adaptée à vos aspirations académiques, en fournissant des conseils complets sur les exigences d'admission et d'inscription</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="Service de Traitement et Gestion des Candidatures"
+                 aria-describedby="service-desc-fr-2">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </div>
+                    <h4 class="service-title">Traitement et Gestion des Candidatures</h4>
+                    <p class="service-description" id="service-desc-fr-2">Nous nous occupons de toutes les procédures de soumission de votre candidature universitaire et assurons le suivi jusqu'à l'obtention de l'admission, garantissant la précision des informations et la rapidité d'exécution</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="Service de Support Multilingue"
+                 aria-describedby="service-desc-fr-3">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <h4 class="service-title">Support Multilingue</h4>
+                    <p class="service-description" id="service-desc-fr-3">Notre plateforme est disponible en arabe, anglais et français pour assurer une communication efficace avec les étudiants de différentes nationalités et origines culturelles</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="Service d'Orientation et Consultation Académique"
+                 aria-describedby="service-desc-fr-4">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <h4 class="service-title">Orientation et Consultation Académique</h4>
+                    <p class="service-description" id="service-desc-fr-4">Une équipe d'experts académiques vous fournit des conseils et une orientation pour choisir le parcours éducatif optimal selon vos intérêts et capacités</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="Service de Communication avec les Universités"
+                 aria-describedby="service-desc-fr-5">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-chat-dots"></i>
+                    </div>
+                    <h4 class="service-title">Communication avec les Universités</h4>
+                    <p class="service-description" id="service-desc-fr-5">Nous facilitons la communication directe avec les représentants des universités égyptiennes pour obtenir des informations précises et actualisées sur les programmes académiques</p>
+                </div>
+            </div>
+            
+            <div class="service-card service-card-3d service-card-glass glass-interactive glass-highlight card-animated" data-animate="glass-card" 
+                 tabindex="0" 
+                 role="button" 
+                 aria-label="Service de Garantie de Qualité et Fiabilité"
+                 aria-describedby="service-desc-fr-6">
+                <div class="service-card-shine"></div>
+                <div class="service-content">
+                    <div class="service-icon icon-animated pulse" aria-hidden="true">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4 class="service-title">Garantie de Qualité et Fiabilité</h4>
+                    <p class="service-description" id="service-desc-fr-6">Nous garantissons le traitement avec des universités accréditées et reconnues internationalement, fournissant des informations transparentes et précises sur tous les programmes et coûts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-us-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title" data-animate="heading-reveal">Pourquoi Choisir la Plateforme "Étudier en Égypte" ?</h2>
+            <p class="section-subtitle">Nous nous distinguons par un ensemble d'avantages qui font de nous le premier choix pour les étudiants internationaux</p>
+        </div>
+        
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <div class="advantage-list stagger-container" data-stagger-delay="120">
+                    <div class="advantage-item" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>Réseau Universitaire Étendu</h4>
+                            <p>Nous collaborons avec plus de 50 universités égyptiennes publiques et privées accréditées, vous offrant des options diversifiées pour les spécialisations et programmes académiques</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-lightning"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>Processus de Candidature Simplifié</h4>
+                            <p>Nous fournissons un système électronique avancé qui rend le processus de candidature facile et rapide, avec la possibilité de suivre le statut de votre candidature à tout moment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>Support Technique Spécialisé</h4>
+                            <p>Une équipe de support disponible 24h/24 pour vous aider avec toutes vos questions et résoudre tout problème technique que vous pourriez rencontrer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="advantage-list stagger-container" data-stagger-delay="120">
+                    <div class="advantage-item" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>Historique de Succès Prouvé</h4>
+                            <p>Nous avons aidé plus de 10 000 étudiants internationaux à obtenir une admission universitaire en Égypte au cours des dernières années</p>
+                            <span class="highlight-stat">+10 000 étudiants</span>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>Taux de Réussite Élevé</h4>
+                            <p>Nous atteignons un taux de réussite allant jusqu'à 95% pour l'obtention d'admissions universitaires pour les étudiants qualifiés</p>
+                            <span class="highlight-stat">95% taux de réussite</span>
+                        </div>
+                    </div>
+                    
+                    <div class="advantage-item" data-animate="advantage-item">
+                        <div class="advantage-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div class="advantage-content">
+                            <h4>Rapidité d'Exécution</h4>
+                            <p>Nous garantissons le traitement de votre candidature et la réception d'une réponse des universités dans un délai maximum de 7 à 14 jours ouvrables</p>
+                            <span class="highlight-stat">7-14 jours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 gallery-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">@Localizer["GalleryTitle"]</h2>
+            <p class="section-subtitle text-muted">@Localizer["GallerySubtitle"]</p>
+        </div>
+        
+        @if (Model!.Gallery.Count == 0)
+        {
+            <div class="gallery-empty-state">
+                <i class="bi bi-images empty-icon"></i>
+                <h4 class="mt-3 text-muted">@Localizer["GalleryEmpty"]</h4>
+                <p class="text-muted">@Localizer["GalleryEmptyDescription"]</p>
+            </div>
+        }
+        else
+        {
+            <div class="gallery-grid stagger-container" id="galleryContainer" data-stagger-delay="100">
+                @foreach (var img in Model.Gallery.OrderBy(g => g.SortOrder).ThenByDescending(g => g.CreatedAt))
+                {
+                    <div class="gallery-item" data-animate="gallery-item">
+                        <div class="gallery-card">
+                            <div class="image-container">
+                                <img src="@(img.ThumbnailPath ?? img.ImagePath)" 
+                                     alt="@img.Caption" 
+                                     class="gallery-image"
+                                     data-full-src="@img.ImagePath"
+                                     tabindex="0"
+                                     role="button"
+                                     aria-label="@Localizer["GalleryViewImage"]: @img.Caption"
+                                     onclick="openLightbox('@img.ImagePath', '@Html.Raw(Html.Encode(img.Caption))', @Model.Gallery.ToList().IndexOf(img))"
+                                     onkeydown="if(event.key==='Enter'||event.key===' ') openLightbox('@img.ImagePath', '@Html.Raw(Html.Encode(img.Caption))', @Model.Gallery.ToList().IndexOf(img))" />
+                                
+                                <div class="image-overlay">
+                                    <div class="overlay-content">
+                                        <i class="bi bi-zoom-in"></i>
+                                        <span>@Localizer["GalleryViewImage"]</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            @if (!string.IsNullOrEmpty(img.Caption))
+                            {
+                                <div class="gallery-caption">
+                                    <p class="mb-0">@img.Caption</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-body p-0 position-relative">
+                <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3 z-index-high" 
+                        data-bs-dismiss="modal" aria-label="@Localizer["GalleryCloseModal"]"></button>
+                
+                <div class="lightbox-container">
+                    <img id="lightboxImage" src="" alt="" class="img-fluid w-100 h-auto">
+                    
+                    <!-- Navigation Arrows -->
+                    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="@Localizer["GalleryPreviousImage"]">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="@Localizer["GalleryNextImage"]">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Caption -->
+                    <div class="lightbox-caption">
+                        <p id="lightboxCaption" class="mb-0"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <!-- Cross-Browser Compatibility and Testing System -->
+    <script src="~/js/browser-compatibility.js"></script>
+    <script src="~/js/animation-performance-tester.js"></script>
+    <script src="~/js/network-condition-optimizer.js"></script>
+    <script src="~/js/mobile-browser-optimizer.js"></script>
+    
+    <!-- Comprehensive Performance Testing and Validation -->
+    <script src="~/js/accessibility-tester.js"></script>
+    <script src="~/js/user-experience-validator.js"></script>
+    <script src="~/js/comprehensive-performance-tester.js"></script>
+    
+    <!-- Particle System for Dynamic Background Effects -->
+    <script src="~/js/particle-system.js"></script>
+    <script src="~/js/particle-performance-monitor.js"></script>
+    <script src="~/js/about-particle-manager.js"></script>
+    
+    <!-- Animated Background System -->
+    <script src="~/js/about-background-animations.js"></script>
+    
+    <!-- Service Card Entrance Animations -->
+    <script src="~/js/service-card-animations.js"></script>
+    
+    <!-- Enhanced 3D Card Animations -->
+    <script src="~/js/about-card-animations.js"></script>
+    
+    <!-- Interactive Animation System for Buttons and Forms -->
+    <script src="~/js/interactive-animations.js"></script>
+    
+    <!-- Essential Gallery Functionality -->
+    <script src="~/js/gallery.js"></script>
+    
+    <!-- Theme Switching for Classic Professional Design -->
+    <script src="~/js/theme-switcher.js"></script>
+    
+    <!-- Performance and Responsive Utilities -->
+    <script src="~/js/performance-optimizer.js"></script>
+    <script src="~/js/responsive-utils.js"></script>
+    
+    <!-- Keyboard Navigation Support -->
+    <script src="~/js/glass-keyboard-navigation.js"></script>
+    
+    <!-- Optional Enhancement Scripts (commented out to avoid conflicts) -->
+    <!-- <script src="~/js/responsive-enhancements.js"></script> -->
+    <!-- <script src="~/js/typing-animation.js"></script> -->
+    <!-- <script src="~/js/about-enhanced.js"></script> -->
+    <!-- <script src="~/js/about-professional.js"></script> -->
+}
+
+<!-- Recent Ads Section -->
+<section class="ads-section">
+  <div class="ads-container">
+    <h2 class="ads-title">Annonces en Vedette</h2>
+    
+    <div class="ads-slider-wrapper">
+      <div class="ads-slider" id="aboutAdsSlider">
+        <!-- Ad Cards will be dynamically generated -->
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="slider-nav prev-btn" onclick="moveAboutSlider(-1)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </div>
+      <div class="slider-nav next-btn" onclick="moveAboutSlider(1)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Dots Indicator -->
+    <div class="slider-dots" id="aboutSliderDots"></div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="testimonials-header">
+            <h2 class="section-title">Témoignages des Étudiants</h2>
+            <p class="section-subtitle">Ce que nos étudiants disent de leur expérience avec nous</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <!-- Left Column: Testimonials List -->
+            <div class="testimonials-list">
+                <h3 class="h4 mb-3">@Localizer["Comments"]</h3>
+                @if (Model!.Testimonials.Count == 0)
+                {
+                    <div class="text-muted">@Localizer["TestimonialsEmpty"]</div>
+                }
+                else
+                {
+                    @foreach (var t in Model.Testimonials)
+                    {
+                        <div class="testimonial-card" 
+                             data-animate="progressive-fade-up" 
+                             role="article" 
+                             aria-label="Témoignage de @t.Name"
+                             tabindex="0">
+                            <div class="testimonial-header">
+                                <h4 class="testimonial-author">@t.Name</h4>
+                                <div class="testimonial-rating" role="img" aria-label="Évaluation: @t.Rating sur 5 étoiles">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        @if (i <= t.Rating)
+                                        {
+                                            <i class="bi bi-star-fill" style="color: #fbbf24;" aria-hidden="true"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star" style="color: #fbbf24;" aria-hidden="true"></i>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <p class="testimonial-content">@t.Content</p>
+                        </div>
+                    }
+                }
+            </div>
+            
+            <!-- Right Column: Testimonial Form -->
+            <div class="testimonial-form-container">
+                <h3 class="h5 mb-3">@Localizer["AddTestimonial"]</h3>
+                @if (!SignInManager.IsSignedIn(User))
+                {
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        @Localizer["TestimonialsLoginRequired"] <a href="@Url.Action("Login", "Account")" class="alert-link">@Localizer["Login"]</a>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="SubmitTestimonial" method="post" class="testimonial-form" data-aos="fade-left" aria-label="Formulaire de soumission de témoignage">
+                        <div class="form-input-animated">
+                            <input class="form-control" 
+                                   id="testimonial-name-fr" 
+                                   name="Name" 
+                                   value="@(ViewBag.UserFullName ?? "User")" 
+                                   readonly 
+                                   required 
+                                   placeholder=" " 
+                                   aria-readonly="true" 
+                                   aria-describedby="name-help-fr" />
+                            <label class="form-label" for="testimonial-name-fr">Nom</label>
+                            <small id="name-help-fr" class="text-muted">Le nom est pris de votre compte et ne peut pas être modifié</small>
+                        </div>
+                        <div class="mb-3">
+                            <label id="rating-label-fr" class="form-label">Évaluation</label>
+                            <div class="star-rating" role="radiogroup" aria-labelledby="rating-label-fr" aria-required="true">
+                                <input type="radio" id="star5-fr" name="Rating" value="5" required aria-label="5 étoiles" />
+                                <label for="star5-fr" title="5 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star4-fr" name="Rating" value="4" aria-label="4 étoiles" />
+                                <label for="star4-fr" title="4 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star3-fr" name="Rating" value="3" aria-label="3 étoiles" />
+                                <label for="star3-fr" title="3 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star2-fr" name="Rating" value="2" aria-label="2 étoiles" />
+                                <label for="star2-fr" title="2 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star1-fr" name="Rating" value="1" aria-label="1 étoile" />
+                                <label for="star1-fr" title="1 étoile" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                            </div>
+                            <span id="rating-error-fr" class="error-message" role="alert" aria-live="polite" style="display: none; color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+                        </div>
+                        <div class="form-input-animated">
+                            <textarea class="form-control" 
+                                      id="testimonial-content-fr" 
+                                      name="Content" 
+                                      rows="3" 
+                                      required 
+                                      placeholder=" " 
+                                      aria-required="true" 
+                                      aria-describedby="content-error-fr"></textarea>
+                            <label class="form-label" for="testimonial-content-fr">Commentaire</label>
+                            <span id="content-error-fr" class="error-message" role="alert" aria-live="polite" style="display: none; color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+                        </div>
+                        <button type="submit" class="testimonial-submit-btn" aria-label="Soumettre le témoignage">
+                            <span class="btn-icon" aria-hidden="true">📝</span>
+                            Soumettre
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Ads Section -->
+<section class="ads-section">
+  <div class="ads-container">
+    <h2 class="ads-title">Annonces en Vedette</h2>
+    
+    <div class="ads-slider-wrapper">
+      <div class="ads-slider" id="aboutAdsSlider">
+        <!-- Ad Cards will be dynamically generated -->
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="slider-nav prev-btn" onclick="moveAboutSlider(-1)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </div>
+      <div class="slider-nav next-btn" onclick="moveAboutSlider(1)">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Dots Indicator -->
+    <div class="slider-dots" id="aboutSliderDots"></div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="testimonials-header">
+            <h2 class="section-title">Témoignages des Étudiants</h2>
+            <p class="section-subtitle">Ce que nos étudiants disent de leur expérience avec nous</p>
+        </div>
+        
+        <div class="testimonials-grid">
+            <!-- Left Column: Testimonials List -->
+            <div class="testimonials-list">
+                <h3 class="h4 mb-3">@Localizer["Comments"]</h3>
+                @if (Model!.Testimonials.Count == 0)
+                {
+                    <div class="text-muted">@Localizer["TestimonialsEmpty"]</div>
+                }
+                else
+                {
+                    @foreach (var t in Model.Testimonials)
+                    {
+                        <div class="testimonial-card" 
+                             data-animate="progressive-fade-up" 
+                             role="article" 
+                             aria-label="Témoignage de @t.Name"
+                             tabindex="0">
+                            <div class="testimonial-header">
+                                <h4 class="testimonial-author">@t.Name</h4>
+                                <div class="testimonial-rating" role="img" aria-label="Évaluation: @t.Rating sur 5 étoiles">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        @if (i <= t.Rating)
+                                        {
+                                            <i class="bi bi-star-fill" style="color: #fbbf24;" aria-hidden="true"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="bi bi-star" style="color: #fbbf24;" aria-hidden="true"></i>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <p class="testimonial-content">@t.Content</p>
+                        </div>
+                    }
+                }
+            </div>
+            
+            <!-- Right Column: Testimonial Form -->
+            <div class="testimonial-form-container">
+                <h3 class="h5 mb-3">@Localizer["AddTestimonial"]</h3>
+                @if (!SignInManager.IsSignedIn(User))
+                {
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        @Localizer["TestimonialsLoginRequired"] <a href="@Url.Action("Login", "Account")" class="alert-link">@Localizer["Login"]</a>
+                    </div>
+                }
+                else
+                {
+                    <form asp-action="SubmitTestimonial" method="post" class="testimonial-form" data-aos="fade-left" aria-label="Formulaire de soumission de témoignage">
+                        <div class="form-input-animated">
+                            <input class="form-control" 
+                                   id="testimonial-name-fr" 
+                                   name="Name" 
+                                   value="@(ViewBag.UserFullName ?? "User")" 
+                                   readonly 
+                                   required 
+                                   placeholder=" " 
+                                   aria-readonly="true" 
+                                   aria-describedby="name-help-fr" />
+                            <label class="form-label" for="testimonial-name-fr">Nom</label>
+                            <small id="name-help-fr" class="text-muted">Le nom est pris de votre compte et ne peut pas être modifié</small>
+                        </div>
+                        <div class="mb-3">
+                            <label id="rating-label-fr" class="form-label">Évaluation</label>
+                            <div class="star-rating" role="radiogroup" aria-labelledby="rating-label-fr" aria-required="true">
+                                <input type="radio" id="star5-fr" name="Rating" value="5" required aria-label="5 étoiles" />
+                                <label for="star5-fr" title="5 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star4-fr" name="Rating" value="4" aria-label="4 étoiles" />
+                                <label for="star4-fr" title="4 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star3-fr" name="Rating" value="3" aria-label="3 étoiles" />
+                                <label for="star3-fr" title="3 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star2-fr" name="Rating" value="2" aria-label="2 étoiles" />
+                                <label for="star2-fr" title="2 étoiles" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                                <input type="radio" id="star1-fr" name="Rating" value="1" aria-label="1 étoile" />
+                                <label for="star1-fr" title="1 étoile" aria-hidden="true"><i class="bi bi-star-fill"></i></label>
+                            </div>
+                            <span id="rating-error-fr" class="error-message" role="alert" aria-live="polite" style="display: none; color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+                        </div>
+                        <div class="form-input-animated">
+                            <textarea class="form-control" 
+                                      id="testimonial-content-fr" 
+                                      name="Content" 
+                                      rows="3" 
+                                      required 
+                                      placeholder=" " 
+                                      aria-required="true" 
+                                      aria-describedby="content-error-fr"></textarea>
+                            <label class="form-label" for="testimonial-content-fr">Commentaire</label>
+                            <span id="content-error-fr" class="error-message" role="alert" aria-live="polite" style="display: none; color: #ef4444; font-size: 0.875rem; margin-top: 0.25rem;"></span>
+                        </div>
+                        <button type="submit" class="testimonial-submit-btn" aria-label="Soumettre le témoignage">
+                            <span class="btn-icon" aria-hidden="true">📝</span>
+                            Soumettre
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
